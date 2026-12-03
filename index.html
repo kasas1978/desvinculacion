@@ -1935,7 +1935,7 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 30;
+var APP_VERSION = 31;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -1995,5 +1995,17 @@ var APP_VERSION = 30;
 })();
 </script>
 <!-- /instalar-app -->
+<script>
+/* auto-actualizar */
+(function(){
+  var inter=false, et=null, busy=false;
+  ['pointerdown','keydown','input','touchstart'].forEach(function(e){addEventListener(e,function(){inter=true},true)});
+  function get(){return fetch('sw.js',{method:'HEAD',cache:'no-store'}).then(function(r){return r.headers.get('etag')||r.headers.get('last-modified')}).catch(function(){return null})}
+  function chk(){ if(busy)return; busy=true; get().then(function(v){busy=false; if(!v)return; if(et===null){et=v;return} if(v!==et&&!inter){location.reload()}})}
+  get().then(function(v){ if(et===null) et=v; });
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden){ inter=false; chk(); } });
+  addEventListener('pageshow',chk);
+})();
+</script>
 </body>
 </html>
