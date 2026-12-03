@@ -1935,7 +1935,7 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 31;
+var APP_VERSION = 32;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -1963,7 +1963,6 @@ var APP_VERSION = 31;
 <!-- instalar-app -->
 <script>
 (function(){
-  if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
   var st = document.createElement('style');
   st.textContent = '#ia-btn{display:block;width:100%;box-sizing:border-box;background:linear-gradient(90deg,#7c3aed,#f97316);color:#fff;border:0;border-radius:0;padding:11px 12px;text-align:center;font:700 15px/1.2 system-ui,-apple-system,Roboto,sans-serif;cursor:pointer}'
   + '#ia-ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px}'
@@ -1991,7 +1990,6 @@ var APP_VERSION = 31;
   b.onclick = function(){ o.classList.add('on'); };
   o.querySelector('#ia-x').onclick = function(){ o.classList.remove('on'); };
   o.onclick = function(e){ if (e.target === o) o.classList.remove('on'); };
-  window.addEventListener('appinstalled', function(){ b.remove(); o.remove(); });
 })();
 </script>
 <!-- /instalar-app -->
