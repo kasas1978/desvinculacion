@@ -1935,7 +1935,7 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 29;
+var APP_VERSION = 30;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -1960,5 +1960,40 @@ var APP_VERSION = 29;
   });
 })();
 </script>
+<!-- instalar-app -->
+<script>
+(function(){
+  if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
+  var st = document.createElement('style');
+  st.textContent = '#ia-btn{display:block;width:100%;box-sizing:border-box;background:linear-gradient(90deg,#7c3aed,#f97316);color:#fff;border:0;border-radius:0;padding:11px 12px;text-align:center;font:700 15px/1.2 system-ui,-apple-system,Roboto,sans-serif;cursor:pointer}'
+  + '#ia-ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px}'
+  + '#ia-ov.on{display:flex}'
+  + '#ia-box{background:#1f2937;color:#fff;border:2px solid #f97316;border-radius:16px;max-width:420px;width:100%;max-height:88vh;overflow:auto;padding:18px;font:15px/1.45 system-ui,-apple-system,Roboto,sans-serif}'
+  + '#ia-box h2{margin:0 0 4px;font-size:20px}#ia-box h3{margin:14px 0 6px;font-size:16px;color:#a78bfa}'
+  + '#ia-box p{margin:6px 0;color:#d1d5db}#ia-box ol{margin:0;padding-left:20px}#ia-box li{margin:4px 0}'
+  + '#ia-go{display:none;width:100%;margin-top:12px;background:#f97316;color:#111;border:0;border-radius:12px;padding:12px;font:700 16px system-ui,sans-serif;cursor:pointer}'
+  + '#ia-x{width:100%;margin-top:14px;background:#374151;color:#fff;border:0;border-radius:12px;padding:12px;font:600 16px system-ui,sans-serif;cursor:pointer}';
+  document.head.appendChild(st);
+  var b = document.createElement('button');
+  b.id = 'ia-btn'; b.type = 'button'; b.textContent = '📲 Instala esta app · Ver cómo';
+  var o = document.createElement('div');
+  o.id = 'ia-ov'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Cómo instalar la app');
+  o.innerHTML = '<div id="ia-box"><h2>📲 Instala esta app</h2>'
+  + '<p>Se instala gratis, no ocupa casi espacio y se abre como una app normal.</p>'
+  + '<button id="ia-go" type="button">Instalar ahora</button>'
+  + '<h3>🤖 Android (Chrome)</h3><ol><li>Abre la app en <b>Chrome</b>.</li><li>Pulsa el menú <b>⋮</b> (arriba a la derecha).</li><li>Elige <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</li><li>Confirma con <b>Instalar</b>.</li></ol>'
+  + '<h3>🍎 iPhone y iPad (Safari)</h3><ol><li>Abre la app en <b>Safari</b> (no desde WhatsApp ni Telegram).</li><li>Pulsa <b>Compartir</b> (cuadrado con flecha hacia arriba).</li><li>Elige <b>Añadir a pantalla de inicio</b>.</li><li>Pulsa <b>Añadir</b>.</li></ol>'
+  + '<button id="ia-x" type="button">Cerrar</button></div>';
+  document.body.insertBefore(b, document.body.firstChild); document.body.appendChild(o);
+  var dp = null, go = o.querySelector('#ia-go');
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); dp = e; go.style.display = 'block'; });
+  go.onclick = function(){ if (dp) { dp.prompt(); dp = null; go.style.display = 'none'; o.classList.remove('on'); } };
+  b.onclick = function(){ o.classList.add('on'); };
+  o.querySelector('#ia-x').onclick = function(){ o.classList.remove('on'); };
+  o.onclick = function(e){ if (e.target === o) o.classList.remove('on'); };
+  window.addEventListener('appinstalled', function(){ b.remove(); o.remove(); });
+})();
+</script>
+<!-- /instalar-app -->
 </body>
 </html>
