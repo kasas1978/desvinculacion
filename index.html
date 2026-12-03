@@ -2007,5 +2007,23 @@ var APP_VERSION = 31;
   addEventListener('pageshow',chk);
 })();
 </script>
+<script>
+/* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
+(function(){
+  var NOV={id:'2026-12-03',items:["La app se actualiza sola al abrirla.", "Nuevo botón <b>«Instala esta app»</b> arriba, con los pasos para instalarla en Android e iPhone."]};
+  var key='novedades-'+location.host, last=null;
+  try{last=localStorage.getItem(key)}catch(e){}
+  if(last===NOV.id) return;
+  setTimeout(function(){
+    var o=document.createElement('div');
+    o.setAttribute('role','dialog');
+    o.style.cssText='position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:16px';
+    var li=NOV.items.map(function(t){return '<li style="margin:6px 0">'+t+'</li>'}).join('');
+    o.innerHTML='<div style="background:#1f2937;color:#fff;border:2px solid #f97316;border-radius:16px;max-width:420px;width:100%;max-height:88vh;overflow:auto;padding:18px;font:15px/1.45 system-ui,-apple-system,Roboto,sans-serif"><h2 style="margin:0 0 8px;font-size:20px">🆕 Novedades</h2><p style="margin:0 0 6px;color:#d1d5db">Se ha actualizado la app. Esto es lo nuevo:</p><ul style="margin:0;padding-left:20px">'+li+'</ul><button type="button" style="width:100%;margin-top:14px;background:#f97316;color:#111;border:0;border-radius:12px;padding:12px;font:700 16px system-ui,sans-serif;cursor:pointer">Entendido</button></div>';
+    o.querySelector('button').onclick=function(){try{localStorage.setItem(key,NOV.id)}catch(e){} o.remove()};
+    document.body.appendChild(o);
+  },700);
+})();
+</script>
 </body>
 </html>
