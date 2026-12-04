@@ -338,6 +338,11 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
 .gres a.r b { font-size: 0.95rem; }
 .gres a.r i { font-style: normal; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--purple); }
 .gres a.r span { font-size: 0.82rem; color: var(--muted); }
+.bot { display: flex; flex-direction: column; gap: 8px; background: var(--bg); border: 2px solid var(--purple); border-radius: 16px 16px 16px 4px; padding: 12px 14px; }
+.bot > i { font-style: normal; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--purple); }
+.bot > b { font-size: 1.02rem; }
+.bot p { margin: 0; font-size: 0.95rem; }
+.bot .chip.abtn { font-size: 0.85rem; padding: 6px 12px; }
 .gres mark { background: rgba(255,122,0,0.3); color: inherit; border-radius: 3px; }
 .stepcards { display: flex; flex-direction: column; gap: 12px; }
 .scard h3 { color: var(--ink) !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 1rem !important; }
@@ -364,16 +369,17 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
     <h2>¿Cómo se usa esta guía?</h2>
     <ol class="ol-how">
       <li><b>Dinos cómo termina tu compromiso</b> en «Mi compromiso», aquí abajo, y la fecha. Así ves solo lo que te toca y tus plazos.</li>
-      <li><b>Mira «Mis pasos».</b> Son los pasos en orden. Marca «Hecho» según avances. Si buscas algo concreto, escríbelo en «¿Qué buscas?».</li>
+      <li><b>Mira «Mis pasos».</b> Son los pasos en orden. Marca «Hecho» según avances. Si buscas algo concreto, pregúntalo en «Pregúntame».</li>
       <li><b>Rellena los anexos en «Papeles».</b> Los descargas en PDF y los llevas a tu unidad. Tus datos se quedan solo en este móvil.</li>
     </ol>
     <p class="note">En «Ayuda» tienes el glosario de siglas y puedes volver a ver esto. Con «A+ Letra grande» arriba a la derecha se lee mejor.</p>
     <div class="btnrow"><button type="button" class="ok" id="howtook">Entendido</button></div>
   </section>
   <section class="card" id="gsearch">
-    <h2>¿Qué buscas?</h2>
+    <h2>Pregúntame</h2>
+    <p class="note">Escribe tu duda con tus palabras y te digo dónde está.</p>
     <div class="qwrap">
-      <input class="fld" id="gq" type="text" inputmode="search" enterkeyhint="search" placeholder="Ej. paro, prima, TIM, cada año…" autocomplete="off" aria-label="Buscar en toda la app">
+      <input class="fld" id="gq" type="text" inputmode="search" enterkeyhint="search" placeholder="Ej. mi padre está ingresado" autocomplete="off" aria-label="Pregunta o busca en toda la app">
       <button type="button" class="qclear" id="gqclear" hidden aria-label="Quitar la búsqueda">✕</button>
     </div>
     <div class="qchips" id="gchips" aria-label="Búsquedas rápidas"></div>
@@ -2138,6 +2144,130 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
   }
   $("micomp").addEventListener("toggle", function () { mcTouched = true; });
 
+  /* ---------------- PREGÚNTAME: situaciones con tus palabras ---------------- */
+  var GO = function (id, txt) { return ["@" + id, txt]; };
+  var INTENTS = [
+    { t: "Un familiar ingresado o enfermo", g: [["padre", "madre", "hijo", "hija", "mujer", "marido", "pareja", "novia", "novio", "abuel", "herman", "suegr", "familiar", "bebe", "nino", "nina"], ["ingresad", "hospital", "enferm", "operad", "operacion", "uci", "urgencias", "fallec", "murio", "muerto", "cuidar", "accidente", "grave", "cancer"]],
+      a: "La guía de desvinculación no trata los permisos por un familiar ingresado o enfermo. Mientras sigas en activo, eso está en la <b>Guía de Medidas de Conciliación de las FAS</b>: ábrela en la app Guía Conciliación.",
+      l: [["https://conciliacion.appsfas.com", "Abrir Guía Conciliación ↗"], GO("itprorroga", "Si el que está de baja eres tú")] },
+    { t: "Estoy de baja al terminar el compromiso", g: [["baja medica", "de baja", "incapacidad temporal", "accidente", "lesion", "lesionad", "embaraz", "parto", "posparto", "estoy enferm", "me he roto", "operado", "operada"]],
+      a: "Si al terminar el compromiso estás de baja por accidente o enfermedad derivada del servicio, o en embarazo, parto o posparto, <b>se te prorroga el compromiso</b>, salvo que renuncies. Comunícalo a tu Jefe de Unidad.", s: "Guía §6 · pág. 6 y 7",
+      l: [GO("itprorroga", "Ver el paso")] },
+    { t: "Médico y sanidad después", g: [["medico", "sanidad", "isfas", "seguridad social", "sanitari", "asistencia medica", "receta", "mutua"]],
+      a: "Como RED puedes seguir de alta en el <b>ISFAS</b> si pagas tu cuota y la del Estado. Si ingresaste a partir del 1 de enero de 2011, estás en el Régimen General de la Seguridad Social desde tu ingreso.", s: "Guía §9.10 · pág. 12",
+      l: [GO("isfas", "Ver el paso")] },
+    { t: "Patronato de Huérfanos", g: [["huerfan", "patronato"]],
+      a: "Si has cotizado al menos 5 años al Patronato de Huérfanos de tu Ejército o Armada, puedes pedir ser asociado voluntario hasta la edad en que te correspondería el retiro.", s: "Guía §9.11 · pág. 12",
+      l: [GO("patronato", "Ver el paso")] },
+    { t: "¿RED o prima?", g: [["45", "red o prima", "prima o red", "que me conviene", "que es mejor", "elegir", "decidir", "cumplo"]],
+      a: "Al cumplir 45 años eliges: <b>ser RED</b> (con al menos 18 años de servicio, cobras la asignación mensual) <b>o cobrar la prima</b> por servicios prestados (pago único, con al menos 10 años). Son incompatibles.", s: "Guía §9 y §10",
+      l: [["#red-o-prima", "RED o prima"], ["#prima", "Calcular la prima"], ["#asignacion", "La asignación del RED"]] },
+    { t: "Quiero irme antes", g: [["irme antes", "irme ya", "dejar el ejercito", "dejar la armada", "dejar las fuerzas", "pedir la baja", "baja voluntaria", "peticion propia", "marcharme", "salirme", "dejarlo", "romper el compromiso", "resolver el compromiso"]],
+      a: "Puedes resolver el compromiso <b>a petición propia con 3 meses de preaviso</b> (Anexo I). Ojo con el paro: la guía lo reconoce cuando el compromiso termina por causas ajenas a tu voluntad, así que confírmalo en el SEPE. Si tienes 10 años de servicio, puedes cobrar la prima.", s: "Guía §5, §10 y §11",
+      l: [["#a-I", "Rellenar el Anexo I"], GO("anexoI", "Ver el paso"), ["#prima", "La prima"]] },
+    { t: "Me voy a la Guardia Civil o a la Policía", g: [["guardia civil", "policia", "academia de baeza", "cuerpos de seguridad"]],
+      a: "Tienes que <b>resolver tu compromiso antes de incorporarte</b> al centro de formación, con una instancia a la Subdirección General de Personal Militar. Además hay plazas reservadas: Guardia Civil, mínimo el 40 %; Policía Nacional, hasta el 20 %.", s: "Guía §7 y §8",
+      l: [GO("gcpn", "Ver el paso"), ["#plazas", "Plazas reservadas"]] },
+    { t: "Incapacidad permanente o pensión", g: [["incapacidad permanente", "invalidez", "pension de retiro", "pension vitalicia", "insuficiencia", "no apto", "psicofisic"]],
+      a: "La condición de RED se pierde con una incapacidad permanente o una pensión de jubilación o retiro. Si sales por insuficiencia psicofísica, la prima es incompatible con la pensión vitalicia que te corresponda por esa causa.", s: "Guía §9.8 y §10.4",
+      l: [["#condicion", "Hasta cuándo eres RED"], ["#prima", "La prima"], GO("pensiones", "Documento de pensión de retiro")] },
+    { t: "¿Cuánto cobro de prima?", g: [["prima"]],
+      a: "La prima son <b>20 sueldos-día por cada año completo de servicio</b>, con un mínimo de 10 años. Pon tus años en la calculadora.", s: "Guía §10.2",
+      l: [["#prima", "Calcular mi prima"], ["#a-IV", "Anexo IV"]] },
+    { t: "El paro", g: [["paro", "desempleo", "prestacion", "sepe"]],
+      a: "Pídelo en los <b>15 días hábiles siguientes al cese</b>. Se cobra el 70 % de tu base los primeros 180 días y el 60 % después, y dura según lo cotizado (hasta 2 años). Lleva los dos papeles: el certificado de empresa y el BOD o certificado de cese.", s: "Guía §11.3 · SEPE",
+      l: [["#ay-paro", "Cuánto y cuánto dura"], ["#sepe", "Qué llevar al SEPE"], GO("paro", "Ver el paso")] },
+    { t: "Se me acaba el paro", g: [["acaba", "termina", "agot", "sin paro", "despues del paro", "cuando acabe", "se me acabo", "ya no cobro"], ["paro", "prestacion", "desempleo"]],
+      a: "Al agotar el paro puedes pedir el <b>subsidio por agotamiento</b> (570, 540 y 480 € al mes) si tus rentas no pasan de 915,75 € al mes. Ojo: la asignación del RED cuenta como renta. Con 52 años o más mira el subsidio de mayores de 52.", s: "Consulta: SEPE",
+      l: [["#ay-agotamiento", "Subsidio por agotamiento"], ["#ay-renta", "La asignación cuenta como renta"], ["#ay-52", "Mayores de 52"]] },
+    { t: "Tengo más de 52 años", g: [["mayor de 5", "mayores de 5", "cincuenta", "sesenta"].concat(Array.apply(null, Array(15)).map(function (x, i) { return String(52 + i); }))],
+      a: "El subsidio de mayores de 52 años son <b>480 € al mes hasta la jubilación</b>. Necesitas 15 años cotizados (2 en los últimos 15), 6 años cotizados por desempleo y rentas por debajo de 915,75 € al mes.", s: "Consulta: SEPE · art. 280 LGSS",
+      l: [["#ay-52", "Ver requisitos"]] },
+    { t: "No tengo ingresos", g: [["ingresos", "dinero para vivir", "sin ingresos", "no tengo dinero", "no cobro nada", "no tengo nada", "ingreso minimo", "imv", "no llego", "ayuda economica", "ayudas"]],
+      a: "Mira el subsidio por desempleo y el <b>Ingreso Mínimo Vital</b> (733,60 € al mes para una persona sola en 2026). La asignación y el paro cuentan como ingreso.", s: "Consulta: SEPE y Seguridad Social",
+      l: [["#ay-imv", "Ingreso Mínimo Vital"], ["#ay-agotamiento", "Subsidio"], ["#ayudas", "Todas las ayudas"]] },
+    { t: "Plan de pensiones", g: [["plan de pensiones", "p-90", "p90", "bbva", "rescatar", "traspas", "plan age"]],
+      a: "Para rescatar o traspasar el Plan de Pensiones AGE pides el <b>documento P-90</b> por correo a planpensiones@oc.mde.es con tu DNI. Sale de un blog no oficial: confírmalo con Defensa.", s: "Blog no oficial",
+      l: [["#pensiones", "Cómo pedirlo"]] },
+    { t: "Hacienda e impuestos", g: [["hacienda", "irpf", "impuesto", "tributa", "declaracion de la renta", "retencion"]],
+      a: "La prima <b>tributa en el IRPF</b> como rendimiento del trabajo. Al pedir la asignación del RED indicas un correo al que te envían cada año el certificado de retenciones.", s: "Guía §9.7 y §10.8",
+      l: [["#prima", "La prima"], GO("asignacion", "La asignación")] },
+    { t: "Qué llevo al SEPE", p: 2, g: [["que llevo", "que llevar", "que papeles", "que documentos", "documentacion", "papeles", "documentos"]],
+      a: "Lleva <b>dos papeles</b>: el certificado de empresa (lo envía Defensa al SEPE, se pide con el Anexo V) y el BOD o certificado de cese.", s: "Guía §11.2 y §11.3 · RD 625/1985",
+      l: [["#sepe", "Qué llevar al SEPE"], ["#certificados", "Todos los certificados"]] },
+    { t: "El certificado de empresa no aparece", p: 3, g: [["certificado de empresa", "certificado empresa"]],
+      a: "Lo pide tu unidad con el <b>Anexo V</b> a la Subdirección General de Servicios Económicos y Pagadurías, que lo envía al SEPE. Compruébalo en la Sede Electrónica del SEPE entre el día 2 y el 15 tras el cese.", s: "Guía §11.2 · Plan",
+      l: [["#a-V", "Anexo V"], GO("certcheck", "Cómo comprobarlo")] },
+    { t: "Se me ha pasado el plazo del paro", g: [["plazo", "tarde", "se me paso", "se me ha pasado", "olvide", "olvidado", "no lo pedi"], ["paro", "desempleo", "prestacion", "sepe"]],
+      a: "Si pides el paro fuera de los 15 días hábiles <b>no pierdes el derecho</b>, pero no cobras los días de retraso. Pídelo cuanto antes.", s: "Guía §11.3 · pág. 15",
+      l: [GO("paro", "Ver el paso"), ["#fechas", "Mis fechas límite"]] },
+    { t: "Carnet de conducir militar", g: [["carnet", "permiso de conducir", "conducir", "dgt", "trafico"]],
+      a: "Canjéalo en la DGT <b>antes de 6 meses desde el cese</b>. Pide a la Plana Mayor un certificado con la fecha de cese.", s: "Plan de desvinculación, no de la guía",
+      l: [GO("canje", "Ver el paso"), GO("cesecert", "Certificado de la fecha de cese")] },
+    { t: "Tarjeta militar (TIM)", g: [["tim", "tarjeta militar", "tarjeta de identidad", "tarjeta de identificacion"]],
+      a: "Como RED tienes la <b>TIM modelo D</b>. Se pide en tu Subdelegación de Defensa y vale mientras seas RED. La de activo se anula el día del cese.", s: "Guía §9.6",
+      l: [GO("tim", "Ver el paso")] },
+    { t: "Acreditación de existencia", g: [["acreditacion", "existencia", "revista", "fe de vida"]],
+      a: "Es <b>obligatoria</b>: si no la haces puedes perder haberes. Hazla en los 2 primeros meses como RED y cada año en el mes de tu nacimiento, en tu Subdelegación, en tu unidad de adscripción o en cualquier acuartelamiento de la Guardia Civil. Si se te ha pasado, hazla cuanto antes.", s: "Guía §9.5",
+      l: [["#acreditacion", "Cómo y dónde"], GO("acred", "Ver el paso")] },
+    { t: "Me cambio de casa o de provincia", g: [["cambio de casa", "mudanza", "me mudo", "mudarme", "provincia", "cambio de domicilio", "otra ciudad", "cambiar de subdelegacion"]],
+      a: "Como RED dependes de la <b>Subdelegación de Defensa que elijas</b>, y la acreditación de existencia se hace en la de tu zona de residencia o en tu unidad de adscripción. Pregunta en tu Subdelegación cómo cambiarte.", s: "Guía §9.2 y §9.5",
+      l: [GO("subdeleg", "Tu Subdelegación"), ["#acreditacion", "Acreditación de existencia"]] },
+    { t: "Vivo en el extranjero", g: [["extranjero", "otro pais", "fuera de espana", "consulado", "embajada", "emigr"]],
+      a: "Si vives en el extranjero, la acreditación de existencia se hace <b>en persona en una embajada, consulado u oficina consular</b>.", s: "Guía §9.5",
+      l: [["#acreditacion", "Acreditación de existencia"]] },
+    { t: "Me han activado", g: [["activ", "me llaman", "me han llamado", "movilizad"]],
+      a: "Tienes que <b>incorporarte</b>: si no lo haces, salvo fuerza mayor, pierdes la asignación. Si cobras el paro, avisa al SEPE: se suspende mientras dure la activación.", s: "Guía §9.7 y §11.4",
+      l: [["#activacion", "Si te activan"]] },
+    { t: "Trabajo en una administración pública", p: 2, g: [["ayuntamiento", "administracion", "publico", "publica", "funcionari", "interino", "interina", "junta de", "diputacion", "ministerio", "hospital publico", "colegio publico", "correos"]],
+      a: "La asignación del RED es <b>incompatible con cualquier sueldo público</b>. Pide la suspensión con el Anexo III mientras dure el trabajo y la reanudas al terminar con el mismo anexo.", s: "Guía §9.7 y §9.9",
+      l: [["#empleo-publico", "Trabajar siendo RED"], ["#a-III", "Anexo III"]] },
+    { t: "Trabajo en una empresa privada", p: 1, g: [["empresa", "privad", "contrato", "trabajo", "curro", "trabajar", "oferta de empleo", "me contratan", "me han contratado"]],
+      a: "La guía solo dice que la asignación es incompatible con un sueldo <b>público</b>: con un trabajo privado la sigues cobrando. Si cobras paro o subsidio, comunica el trabajo al SEPE y confirma cómo te afecta.", s: "Guía §9.7 · confírmalo en el SEPE",
+      l: [["#asignacion", "La asignación"], ["#ayudas", "Paro y subsidios"], ["#formacion", "Ayuda para encontrar empleo"]] },
+    { t: "Dejar de ser RED", g: [["dejar de ser red", "renunciar", "renuncia", "baja de red", "hasta cuando"]],
+      a: "Eres RED <b>hasta los 65 años</b>, salvo renuncia, incapacidad permanente o pensión de jubilación o retiro. La renuncia se cursa por la Subdelegación.", s: "Guía §9.8",
+      l: [["#condicion", "Hasta cuándo eres RED"]] },
+    { t: "Uniforme y actos militares", g: [["uniforme", "actos", "desfile", "ceremonia", "adscripcion", "jura de bandera"]],
+      a: "Si pides la <b>adscripción a una unidad</b>, puedes ir a sus actos y ceremonias y usar el uniforme en actos militares y sociales solemnes.", s: "Guía §9.2",
+      l: [GO("adscripcion", "Ver el paso")] },
+    { t: "Oposiciones y plazas reservadas", g: [["oposicion", "oposiciones", "plazas", "convocatoria", "reserva de plazas", "opositar"]],
+      a: "Defensa reserva al menos el <b>50 %</b> de sus plazas al personal con 5 años de servicio y a los RED con asignación. Guardia Civil: mínimo 40 %. Policía Nacional: hasta el 20 %. Vigilancia Aduanera: mínimo 20 %.", s: "Guía §8",
+      l: [["#plazas", "Plazas reservadas"]] },
+    { t: "Estudiar, cursos y becas", g: [["estudiar", "curso", "beca", "formacion", "fp", "formacion profesional", "carrera", "universidad", "consigue"]],
+      a: "Como RED puedes seguir en SAPROMIL y ES TU FUERZA, pedir becas de Defensa, entrar en CONSIGUE+ (FP) y en cursos con el SEPE.", s: "Guía §9.4",
+      l: [["#formacion", "Formación y empleo"]] },
+    { t: "Acreditar mi experiencia", g: [["experiencia", "acreditar", "competencias", "certificado de formacion", "convalid", "titulo", "certificado profesional"]],
+      a: "Pide el <b>Certificado de Formación y Experiencia Profesional</b> (Anexo VI, hasta 5 años después de la baja) y acredita tus competencias por PEAC o ACREDITA Def.", s: "Guía §12 y §13",
+      l: [["#a-VI", "Anexo VI"], GO("competencias", "Acreditar competencias")] },
+    { t: "¿A quién escribo?", g: [["correo", "email", "a quien", "telefono", "contacto", "escribir"]],
+      a: "Tienes los correos de Defensa que da la guía, con botón para copiarlos.",
+      l: [["#contactos", "Correos de contacto"]] },
+    { t: "¿Por dónde empiezo?", g: [["empiezo", "empezar", "primer paso", "que hago ahora", "que tengo que hacer", "por donde", "no se que hacer", "perdido"]],
+      a: "Dinos en «Mi compromiso» cómo termina tu compromiso y la fecha. Luego sigue «Mis pasos», en orden.",
+      l: [["#micomp", "Mi compromiso"], ["#camino", "Mis pasos"]] }
+  ];
+  function kwHit(t, k) { return k.length <= 3 ? new RegExp("(^|[^a-z0-9])" + k + "([^a-z0-9]|$)").test(t) : t.indexOf(k) !== -1; }
+  function matchIntents(raw) {
+    var t = fold(raw).replace(/\s+/g, " ");
+    return INTENTS.map(function (it) {
+      var hits = 0, ok = it.g.every(function (grp) { var n = grp.filter(function (k) { return kwHit(t, k); }).length; hits += n; return n > 0; });
+      return ok ? { it: it, sc: it.g.length * 10 + hits + (it.p || 0) } : null;
+    }).filter(Boolean).sort(function (a, b) { return b.sc - a.sc; });
+  }
+  function linkHTML(l) {
+    if (l[0].charAt(0) === "@") { return '<a class="chip abtn" href="#camino" data-goto="' + l[0].slice(1) + '">' + l[1] + '</a>'; }
+    if (l[0].indexOf("http") === 0) { return '<a class="chip abtn" href="' + l[0] + '" target="_blank" rel="noopener noreferrer">' + l[1] + '</a>'; }
+    return '<a class="chip abtn" href="' + l[0] + '">' + l[1] + '</a>';
+  }
+  function botHTML(raw) {
+    var m = matchIntents(raw); if (!m.length) { return ""; }
+    var it = m[0].it, more = m.slice(1, 3);
+    return '<div class="bot"><i>Respuesta</i><b>' + it.t + '</b><p>' + it.a + '</p><div class="meta">' + it.l.map(linkHTML).join("") + '</div>' +
+      (it.s ? '<span class="src"><b>Fuente</b> ' + it.s + '</span>' : '') +
+      (more.length ? '<p class="note">¿O buscabas: ' + more.map(function (x, i) { return '<a href="#" data-intent="' + INTENTS.indexOf(x.it) + '">' + x.it.t + '</a>'; }).join(" · ") + '?</p>' : '') + '</div>';
+  }
+
   /* ---------------- BUSCADOR DE TODA LA APP ---------------- */
   function fold(t) { return String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
   var SYN = [
@@ -2186,9 +2316,10 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
     $("gqclear").hidden = raw === "";
     Array.prototype.forEach.call(document.querySelectorAll("#gchips .qchip"), function (c) { c.classList.toggle("on", fold(c.textContent) === fold(raw)); });
     if (raw.length < 2) { box.innerHTML = ""; return; }
+    var bot = botHTML(raw);
     GIDX = GIDX || buildIdx();
     var words = fold(raw).replace(/cada ano|todos los anos|cada vez/g, "anual").split(/\s+/).filter(function (w) { return w.length > 1 && ["de", "la", "el", "los", "las", "y", "en", "que", "me", "mi", "un", "una", "por", "para", "con", "se", "es", "como", "del", "al", "lo", "hago", "hacer", "tengo", "tener", "puedo", "quiero", "necesito", "debo", "hay", "cual", "cuales", "donde", "cuando", "si", "no", "yo", "le", "su", "sus", "mis", "han", "he", "ha", "ya", "te", "siendo", "estoy", "soy", "ser", "voy", "algo", "sobre"].indexOf(w) === -1; }).map(expand);
-    if (!words.length) { box.innerHTML = ""; return; }
+    if (!words.length) { box.innerHTML = bot; return; }
     function stem(w) { return w.length >= 8 ? w.slice(0, 6) : w.length >= 6 ? w.slice(0, 5) : w; }
     words = words.map(function (ws) { return ws.map(stem); });
     function has(t, w) { return w.length <= 3 ? new RegExp("(^|[^a-z0-9])" + w + "([^a-z0-9]|$)").test(t) : t.indexOf(w) !== -1; }
@@ -2206,19 +2337,22 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
     if (!hits.length && need > 1) { hits = sc.filter(function (h) { return h.got >= Math.ceil(need / 2); }); }
     hits.sort(function (a, b) { return b.sc - a.sc; });
     var gHits = hits.filter(function (h) { return h.e.gq; }).length, rest = hits.filter(function (h) { return !h.e.gq; }).slice(0, 10);
-    box.innerHTML = (rest.length ? rest.map(function (h) {
+    if (bot) { rest = rest.slice(0, 5); }
+    box.innerHTML = bot + (bot && (rest.length || gHits) ? '<p class="sec" style="margin:4px 0 0">También en la app</p>' : '') + (rest.length ? rest.map(function (h) {
       var e = h.e, attr = e.go ? 'href="#camino" data-goto="' + e.go + '"' : 'href="#' + e.h + '"';
       return '<a class="r" ' + attr + '><i>' + esc(e.v) + '</i><b>' + esc(e.t) + '</b><span>' + snip(e.x, words) + '</span></a>';
-    }).join("") : (gHits ? "" : '<p class="note">No hay nada con esas palabras. Prueba con otra, por ejemplo «paro», «prima» o «certificado».</p>')) +
+    }).join("") : (gHits || bot ? "" : '<p class="note">No he encontrado nada con esas palabras. Prueba a decirlo de otra forma o con una palabra clave, por ejemplo «paro», «prima» o «certificado».</p>')) +
       (gHits ? '<a class="r" href="#guia" data-gq="1"><i>Texto de la guía</i><b>Ver ' + plural(gHits, "apartado", "apartados") + ' de la guía con «' + esc(raw) + '»</b></a>' : "");
   }
   $("gq").addEventListener("input", gsearch);
   $("gqclear").addEventListener("click", function () { $("gq").value = ""; gsearch(); $("gq").focus(); });
   $("gres").addEventListener("click", function (e) {
+    var ii = e.target.closest && e.target.closest("[data-intent]");
+    if (ii) { e.preventDefault(); var it = INTENTS[+ii.getAttribute("data-intent")]; $("gq").value = it.t; gsearch(); return; }
     var a = e.target.closest && e.target.closest("[data-gq]");
     if (a) { e.preventDefault(); var tx = $("gq").value.trim(); location.hash = "#guia"; setTimeout(function () { setSearch(tx); }, 60); }
   });
-  ["paro", "prima", "asignación", "certificado", "plazos", "cada año", "TIM", "trabajar"].forEach(function (w) {
+  ["mi padre está ingresado", "cuánto cobro de paro", "me han activado", "se me pasó el plazo del paro", "me voy a la Guardia Civil", "me ofrecen trabajo", "qué hago cada año"].forEach(function (w) {
     var b = document.createElement("button"); b.type = "button"; b.className = "qchip"; b.textContent = w;
     b.addEventListener("click", function () { $("gq").value = fold($("gq").value) === fold(w) ? "" : w; gsearch(); });
     $("gchips").appendChild(b);
@@ -2273,7 +2407,7 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 35;
+var APP_VERSION = 36;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -2347,7 +2481,7 @@ var APP_VERSION = 35;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-04c',items:['La app está ordenada por temas: Mis pasos, Dinero, Papeles, Siendo RED y Ayuda.','Nuevo buscador «¿Qué buscas?» en Inicio: busca en toda la app, aunque escribas sin tildes.','Glosario con lo que significa cada sigla (RED, TIM, BOD, SEPE…), en Ayuda.','«Mi compromiso» en Inicio, y en Mis pasos una pestaña con tus fechas límite.','Subsidio de mayores de 52 años: explicado qué cotización hace falta.']};
+  var NOV={id:'2026-12-04d',items:['Nuevo «Pregúntame» en Inicio: escribe tu duda con tus palabras (por ejemplo «mi padre está ingresado» o «me han activado») y te responde con lo que te toca y dónde verlo.','Si no reconoce tu pregunta, busca en toda la app y en el texto de la guía.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
