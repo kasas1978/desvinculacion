@@ -202,7 +202,7 @@ tr.on td { background: var(--orange); color: var(--orange-ink); font-weight: 800
 .amap a span { font-size: 0.88rem; }
 
 /* navegación fija */
-.nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px max(6px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px)); z-index: 5; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(7, auto); justify-content: space-between; padding: 6px max(6px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px)); z-index: 5; }
 .nav a { display: flex; flex-direction: column; align-items: center; gap: 3px; text-decoration: none; color: var(--muted); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; padding: 6px 2px; border-radius: 10px; min-width: 0; }
 .nav a svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .nav a.on { color: var(--orange); }
@@ -309,6 +309,7 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
 .card, .alert, .step, .plazo, .al, .dest, .cal { overflow-wrap: anywhere; }
 .ff .hint { font-weight: 400; color: var(--muted); font-size: 0.72rem; letter-spacing: 0; line-height: 1.3; }
 .ff .hint.app { color: var(--purple); }
+@media (max-width: 559px) { .nav { padding-left: 2px; padding-right: 2px; } .nav a, html.bigtext .nav a { font-size: 9px; letter-spacing: 0; padding-left: 0; padding-right: 0; } }
 </style>
 <style>html{background:#12151f}</style>
 </head>
@@ -341,6 +342,7 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
     <a class="bigbtn" href="#importante"><b>Cosas superimportantes</b><span>Lo que no se puede olvidar y los plazos clave</span></a>
     <a class="bigbtn" href="#camino" style="background:linear-gradient(100deg,var(--grad-a),var(--grad-b))"><b>Mi camino a RED</b><span>Todos los pasos, en orden, del primero al último</span></a>
     <a class="bigbtn p" href="#anexos"><b>Anexos</b><span>Rellénalos aquí y descárgalos en PDF</span></a>
+    <a class="bigbtn" href="#ayudas"><b>Ayudas del Estado</b><span>Paro, subsidios, mayores de 52 e Ingreso Mínimo Vital</span></a>
   </div>
   <div id="slot1" style="display:flex;flex-direction:column;gap:16px"></div>
   <section class="card">
@@ -522,7 +524,15 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
     <p class="src">Comprobado el 14/11/2026 en las webs oficiales del SEPE, de la Seguridad Social y en el BOE. No se incluye el importe de la asignación del RED, porque no consta en la guía.</p>
   </div>
 
-  <section class="card">
+  <nav class="card quick" aria-label="Índice de ayudas">
+    <a href="#ay-paro"><span>Paro</span></a>
+    <a href="#ay-agotamiento"><span>Subsidio al agotar el paro</span></a>
+    <a href="#ay-52"><span>Mayores de 52 años</span></a>
+    <a href="#ay-renta"><span>La asignación cuenta como renta</span></a>
+    <a href="#ay-imv"><span>Ingreso Mínimo Vital</span></a>
+  </nav>
+
+  <section id="ay-paro" class="card">
     <div class="head"><h2>1. La prestación por desempleo (el paro)</h2><span class="badge p">Consulta</span></div>
     <p>Los militares de tropa y marinería figuran entre las personas que pueden cobrarla. La compatibilidad con la asignación del RED la reconoce la ley (art. 292.2 de la Ley General de la Seguridad Social, que cita la guía).</p>
     <h3>Requisitos principales</h3>
@@ -546,7 +556,7 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
     <p class="src">Plazo para solicitarla: 15 días hábiles desde el cese (guía §11.3). Fuentes: <a href="https://www.sepe.es/HomeSepe/es/prestaciones-desempleo/duracion-prestacion-contributiva.html" target="_blank" rel="noopener noreferrer">SEPE, duración</a> · <a href="https://www.sepe.es/HomeSepe/prestaciones-desempleo/prestacion-contributiva/prestacion-contributiva-mas-de-un-anyo.html" target="_blank" rel="noopener noreferrer">SEPE, requisitos y cuantía</a> · <a href="https://www.sepe.es/HomeSepe/prestaciones-desempleo/Cuantias-anuales.html" target="_blank" rel="noopener noreferrer">SEPE, cuantías 2026</a> · art. 270 LGSS</p>
   </section>
 
-  <section class="card">
+  <section id="ay-agotamiento" class="card">
     <div class="head"><h2>2. Subsidio por agotamiento del paro</h2><span class="badge p">Consulta</span></div>
     <p>Es el que se puede pedir al agotar la prestación contributiva si se sigue en desempleo. Para quien empieza el RED a los 45 años y cobra dos años de prestación, llegaría hacia los 47.</p>
     <h3>Requisitos principales</h3>
@@ -575,14 +585,20 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
     <p class="src">Plazo de solicitud: 6 meses (reforma de noviembre de 2024); el derecho nace, con carácter general, el día de la solicitud. Se presenta con el modelo oficial, el DNI, un documento bancario, el libro de familia si hay responsabilidades familiares y el IRPF del último ejercicio. Fuentes: <a href="https://www.sepe.es/HomeSepe/prestaciones-desempleo/subsidio-desempleo/subsidio-agotamiento-prestacion-contributiva.html" target="_blank" rel="noopener noreferrer">SEPE, subsidio por agotamiento</a> · <a href="https://www.sepe.es/HomeSepe/es/que-es-el-sepe/comunicacion-institucional/noticias/detalle-noticia?folder=%2FSEPE%2F2024%2FOctubre%2F&detail=La-reforma-del-nivel-asistencial-entra-en-vigor-este-1-de-noviembre-" target="_blank" rel="noopener noreferrer">SEPE, reforma del nivel asistencial</a> · <a href="https://www.sepe.es/HomeSepe/prestaciones-desempleo/Cuantias-anuales.html" target="_blank" rel="noopener noreferrer">cuantías 2026</a> · art. 275 LGSS</p>
   </section>
 
-  <section class="card">
+  <section id="ay-52" class="card">
     <div class="head"><h2>3. Subsidio para mayores de 52 años</h2><span class="badge p">Consulta</span></div>
     <p>Si tienes derecho a este subsidio, el SEPE te lo reconoce a ti en lugar del subsidio por agotamiento.</p>
     <h3>Requisitos principales</h3>
     <ul>
       <li>Tener 52 años y haber agotado la prestación o el subsidio por desempleo (o acreditar situación legal de desempleo con al menos 90 días cotizados, si es desde el 1 de noviembre de 2024).</li>
-      <li>Cumplir todos los requisitos, salvo la edad, para acceder a una pensión contributiva de jubilación.</li>
-      <li>Haber cotizado efectivamente por desempleo al menos <b>6 años</b> a lo largo de la vida laboral.</li>
+      <li><b>Tener ya cotizado lo necesario para jubilarte, aunque te falte la edad:</b>
+        <ul>
+          <li><b>15 años cotizados</b> como mínimo en toda tu vida laboral (no cuenta la parte de las pagas extra).</li>
+          <li>De ellos, <b>2 años dentro de los últimos 15</b>.</li>
+          <li>Se mira <b>en la fecha del hecho causante</b> (por ejemplo, cuando se agota el paro), no cuando llegues a jubilarte.</li>
+        </ul>
+        Compruébalo en tu vida laboral y confírmalo en el SEPE o la Seguridad Social. (Art. 280.1 y 205.1.b de la Ley General de la Seguridad Social).</li>
+      <li><b>Además, aparte:</b> haber cotizado efectivamente por desempleo al menos <b>6 años</b> a lo largo de la vida laboral.</li>
       <li>Estar en desempleo total o trabajando a tiempo parcial, inscrito como demandante y con el acuerdo de actividad firmado.</li>
       <li>Carencia de rentas: las rentas del mes anterior no pueden superar el <b>75 % del SMI</b>, que en 2026 son <b>915,75 €</b> (excluida la parte proporcional de las pagas extra).</li>
       <li>No pueden acceder quienes hayan cobrado o agotado la renta activa de inserción, la prestación por cese de actividad o el subsidio extraordinario por desempleo.</li>
@@ -597,7 +613,7 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
     <p class="src">Se solicita en los 15 días hábiles siguientes al hecho causante, con el modelo oficial, el DNI, un documento bancario y el IRPF del último ejercicio. Fuente: <a href="https://www.sepe.es/HomeSepe/es/prestaciones-desempleo/subsidio-desempleo/tengo-mas-de-52.html" target="_blank" rel="noopener noreferrer">SEPE, subsidio para mayores de 52 años</a> · <a href="https://www.sepe.es/HomeSepe/prestaciones-desempleo/Cuantias-anuales.html" target="_blank" rel="noopener noreferrer">cuantías 2026</a></p>
   </section>
 
-  <section class="card">
+  <section id="ay-renta" class="card">
     <div class="head"><h2>4. La asignación del RED cuenta como renta</h2><span class="badge p">Consulta</span></div>
     <p>La prestación y el subsidio por desempleo son compatibles con la asignación de reservista de especial disponibilidad. <b>Pero el importe de la asignación se computa como renta</b> a efectos del subsidio.</p>
     <ul>
@@ -609,7 +625,7 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
     <p class="src">Fuentes: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724" target="_blank" rel="noopener noreferrer">Ley General de la Seguridad Social, arts. 275 y 292</a> (la guía cita el 292 en el apartado 11) · <a href="https://www.sepe.es/HomeSepe/prestaciones-desempleo/Cuantias-anuales.html" target="_blank" rel="noopener noreferrer">SEPE, cuantías 2026</a></p>
   </section>
 
-  <section class="card">
+  <section id="ay-imv" class="card">
     <div class="head"><h2>5. Ingreso Mínimo Vital</h2><span class="badge p">Consulta</span></div>
     <p>Es una prestación de la Seguridad Social para quien no tiene recursos suficientes. Cuenta como ingreso cualquier pensión o prestación, contributiva o no, pública o privada, así que la asignación y el paro se tienen en cuenta.</p>
     <ul>
@@ -712,6 +728,7 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
   <a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Inicio</a>
   <a href="#camino" data-v="camino"><svg viewBox="0 0 24 24"><path d="M5 4v16M5 5h11l-2 3 2 3H5"/></svg>Camino<span class="dot" id="dot" hidden></span></a>
   <a href="#importante" data-v="importante" class="imp"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18h.01"/></svg>Importante</a>
+  <a href="#ayudas" data-v="ayudas"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9a4 4 0 100 6M7 11h6M7 13.5h5"/></svg>Ayudas</a>
   <a href="#anexos" data-v="anexos"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7V3zM15 3v4h4M10 12h6M10 16h6"/></svg>Anexos</a>
   <a href="#prima" data-v="prima"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>Prima</a>
   <a href="#guia" data-v="guia"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3V4zM5 17a3 3 0 013-3h11"/></svg>Guía</a>
@@ -1906,6 +1923,7 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
   function route() {
     var h = (location.hash || "#inicio").slice(1), view = h, anchor = null;
     if (h.indexOf("a-") === 0) { view = "anexos"; anchor = h; }
+    if (h.indexOf("ay-") === 0) { view = "ayudas"; anchor = h; }
     if (VIEWS.indexOf(view) === -1) { view = "inicio"; }
     document.body.setAttribute("data-view", view);
     VIEWS.forEach(function (v) { $("v-" + v).hidden = (v !== view); });
@@ -1935,7 +1953,7 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 33;
+var APP_VERSION = 34;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -2009,7 +2027,7 @@ var APP_VERSION = 33;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-03b',items:['Al abrir la web sale un aviso de cómo instalar la app, hasta que la instales.']};
+  var NOV={id:'2026-12-04',items:['Ayudas del Estado, más a mano: botón en Inicio y pestaña «Ayudas» abajo.','Índice dentro de Ayudas para ir directo a cada apartado.','Subsidio de mayores de 52 años: explicado qué cotización hace falta.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
