@@ -1,6 +1,6 @@
 /* Guía de desvinculación: funciona sin conexión. Sube el número de VERSION cada vez que cambies archivos. */
-var VERSION = "desvinculacion-v38";
-var ARCHIVOS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "pdf-lib.min.js"];
+var VERSION = "desvinculacion-v39";
+var ARCHIVOS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "pdf-lib.min.js", "anexos.json"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(ARCHIVOS); }).then(function () { return self.skipWaiting(); }));
 });
