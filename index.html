@@ -347,6 +347,12 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
 .stepcards { display: flex; flex-direction: column; gap: 12px; }
 .scard h3 { color: var(--ink) !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 1rem !important; }
 .must li a { font-weight: 700; }
+.bz { display: flex; flex-direction: column; gap: 10px; }
+.bz textarea.fld { font: inherit; font-size: 1rem; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 12px; padding: 12px; resize: vertical; min-height: 7rem; }
+.bz .ck span { font-size: 0.88rem; }
+.bz .ok-msg { color: var(--ok); font-weight: 700; }
+.bz .err-msg { color: var(--bad); font-weight: 700; }
+.gres .ask { font-weight: 700; }
 
 /* análisis 04/12: tamaños táctiles, letra grande en la barra, secciones plegables, avisos por caso */
 .copy { min-height: 44px; padding: 8px 12px; display: inline-flex; align-items: center; justify-content: center; }
@@ -827,11 +833,24 @@ details.tsec[open] { margin-bottom: 8px; }
   <h2 class="vt">Ayuda</h2>
   <nav class="card quick idx" aria-label="Índice de ayuda">
     <a href="#guia"><span>Texto completo de la guía<small>Con buscador</small></span></a>
+    <a href="#buzon"><span>Pregúntanos<small>Envíanos tu duda si no la encuentras</small></span></a>
     <a href="#asesora"><span>¿Quién me asesora?<small>Dónde preguntar tus dudas</small></span></a>
     <a href="#glosario"><span>Glosario<small>Qué significa cada sigla y palabra</small></span></a>
     <a href="#contactos"><span>Correos de contacto</span></a>
     <a href="#aviso"><span>Aviso importante y fuentes<small>De dónde sale cada dato y qué significa cada etiqueta</small></span></a>
   </nav>
+  <h2 class="sec2" id="buzon">Pregúntanos</h2>
+  <section class="card">
+    <p>¿No encuentras lo que buscas? Escríbenos tu duda y te responderemos lo antes posible. Las preguntas que se repitan las añadiremos a la app.</p>
+    <form id="bzform" class="bz" novalidate>
+      <label class="ff wide" for="bzq">Tu pregunta<textarea class="fld" id="bzq" rows="5" maxlength="1500" required placeholder="Escribe tu duda con tus palabras"></textarea></label>
+      <label class="ff wide" for="bzm">Correo para contestarte (opcional)<input class="fld" id="bzm" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="tucorreo@ejemplo.com"></label>
+      <label class="ck"><input type="checkbox" id="bzok"><span>He leído el aviso: no pongo datos personales en la pregunta y, si dejo mi correo, se usará solo para contestarme.</span></label>
+      <p class="note">No pongas datos personales en la pregunta (DNI, salud, unidad…). Si dejas tu correo, solo se usará para contestarte y se borrará después. Es una app informativa y no oficial: la respuesta no sustituye a lo que te digan en tu unidad o en tu Subdelegación.</p>
+      <button type="submit" class="dl-btn" id="bzsend">Enviar pregunta</button>
+      <p class="note" id="bzmsg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
   <h2 class="sec2" id="asesora">¿Quién me asesora?</h2>
   <section class="card">
     <ul>
@@ -949,6 +968,7 @@ details.tsec[open] { margin-bottom: 8px; }
       <li>Los meses y los años se suman o se restan a la fecha de fin del compromiso (3 meses antes, 2 meses después, 4 años después, etc.).</li>
       <li>Los 15 días hábiles del paro no cuentan sábados, domingos ni festivos (art. 30.2 de la Ley 39/2015, que cita la guía). La app descuenta los festivos nacionales: 1 y 6 de enero, Viernes Santo, 1 de mayo, 15 de agosto, 12 de octubre, 1 de noviembre, 6 y 8 de diciembre y 25 de diciembre. Los festivos de tu comunidad o localidad los añades tú. No contempla los festivos que se trasladan al lunes.</li>
       <li>Las fechas son orientativas. El SEPE y tu Mando de Personal tienen la última palabra.</li>
+      <li>Si usas «Pregúntanos», tu pregunta (y tu correo, si lo dejas) se envía a un formulario de Google de los responsables de la app. El correo solo se usa para contestarte y se borra después.</li>
       <li>Los perfiles, la fecha, el motivo de fin, los pasos marcados y los datos de los anexos se guardan solo en este navegador y no se envían a ningún sitio. Si borras los datos del navegador se pierden.</li>
     </ul>
   </section>
@@ -2308,8 +2328,8 @@ details.tsec[open] { margin-bottom: 8px; }
       a: "Pide el <b>Certificado de Formación y Experiencia Profesional</b> (Anexo VI, hasta 5 años después de la baja) y acredita tus competencias por PEAC o ACREDITA Def.", s: "Guía §12 y §13",
       l: [["#a-VI", "Anexo VI"], GO("competencias", "Acreditar competencias")] },
     { t: "¿A quién escribo?", g: [["correo", "email", "a quien", "telefono", "contacto", "escribir"]],
-      a: "Tienes los correos de Defensa que da la guía, con botón para copiarlos.",
-      l: [["#contactos", "Correos de contacto"]] },
+      a: "Tienes los correos de Defensa que da la guía, con botón para copiarlos. Si tu duda es sobre la app o no la encuentras, escríbenos desde «Pregúntanos».",
+      l: [["#contactos", "Correos de contacto"], ["#buzon", "Pregúntanos"]] },
     { t: "Me quedo sin trabajo", p: 3, g: [["sin trabajo", "me han echado", "me echan", "despid", "en la calle", "desemplead", "en el paro"]],
       a: "Al terminar el compromiso tienes derecho al paro si cotizaste al menos 360 días en los 6 últimos años (si lo dejas a petición propia, confírmalo antes en el SEPE). Pídelo en los <b>15 días hábiles siguientes al cese</b> y lleva el certificado de empresa y el BOD o certificado de cese.", s: "Guía §11 · SEPE",
       l: [["#ay-paro", "Cuánto y cuánto dura"], ["#sepe", "Qué llevar al SEPE"], GO("alta", "Inscríbete como demandante")] },
@@ -2446,7 +2466,7 @@ details.tsec[open] { margin-bottom: 8px; }
     var bot = botHTML(raw);
     GIDX = GIDX || buildIdx();
     var words = fold(raw).replace(/cada ano|todos los anos|cada vez/g, "anual").split(/\s+/).filter(function (w) { return w.length > 1 && ["de", "la", "el", "los", "las", "y", "en", "que", "me", "mi", "un", "una", "por", "para", "con", "se", "es", "como", "del", "al", "lo", "hago", "hacer", "tengo", "tener", "puedo", "quiero", "necesito", "debo", "hay", "cual", "cuales", "donde", "cuando", "si", "no", "yo", "le", "su", "sus", "mis", "han", "he", "ha", "ya", "te", "siendo", "estoy", "soy", "ser", "voy", "algo", "sobre"].indexOf(w) === -1; }).map(expand);
-    if (!words.length) { box.innerHTML = bot; return; }
+    if (!words.length) { box.innerHTML = bot + '<p class="note ask" style="margin-top:4px">¿No es lo que buscabas? <a href="#buzon" data-ask="1">Pregúntanos</a></p>'; return; }
     function stem(w) { return w.length >= 8 ? w.slice(0, 6) : w.length >= 6 ? w.slice(0, 5) : w; }
     words = words.map(function (ws) { return ws.map(stem); });
     function has(t, w) { return w.length <= 3 ? new RegExp("(^|[^a-z0-9])" + w + "([^a-z0-9]|$)").test(t) : t.indexOf(w) !== -1; }
@@ -2466,15 +2486,18 @@ details.tsec[open] { margin-bottom: 8px; }
     var gHits = hits.filter(function (h) { return h.e.gq; }).length, rest = hits.filter(function (h) { return !h.e.gq; }).slice(0, 10);
     if (bot) { rest = rest.slice(0, 5); }
     else if (words.length >= 2 && rest.length) { bot = '<p class="note" style="color:var(--ink)">No tengo una respuesta directa para eso. Mira si te sirve algo de esto o pregunta en tu Subdelegación (<a href="#asesora">¿Quién me asesora?</a>).</p>'; }
+    var ask = '<p class="note ask" style="margin-top:4px">¿No es lo que buscabas? <a href="#buzon" data-ask="1">Pregúntanos</a></p>';
     box.innerHTML = bot + (bot && (rest.length || gHits) ? '<p class="sec" style="margin:4px 0 0">También en la app</p>' : '') + (rest.length ? rest.map(function (h) {
       var e = h.e, attr = e.go ? 'href="#camino" data-goto="' + e.go + '"' : 'href="#' + e.h + '"';
       return '<a class="r" ' + attr + '><i>' + esc(e.v) + '</i><b>' + esc(e.t) + '</b><span>' + snip(e.x, words) + '</span></a>';
     }).join("") : (gHits || bot ? "" : '<p class="note">No he encontrado nada con esas palabras. Prueba a decirlo de otra forma o con una palabra clave, por ejemplo «paro», «prima» o «certificado».</p>')) +
-      (gHits ? '<a class="r" href="#guia" data-gq="1"><i>Texto de la guía</i><b>Ver ' + plural(gHits, "apartado", "apartados") + ' de la guía con «' + esc(raw) + '»</b></a>' : "");
+      (gHits ? '<a class="r" href="#guia" data-gq="1"><i>Texto de la guía</i><b>Ver ' + plural(gHits, "apartado", "apartados") + ' de la guía con «' + esc(raw) + '»</b></a>' : "") + ask;
   }
   $("gq").addEventListener("input", gsearch);
   $("gqclear").addEventListener("click", function () { $("gq").value = ""; gsearch(); $("gq").focus(); });
   $("gres").addEventListener("click", function (e) {
+    var ak = e.target.closest && e.target.closest("[data-ask]");
+    if (ak) { var bq = $("bzq"); if (bq && !bq.value.trim()) { bq.value = $("gq").value.trim(); } }
     var ii = e.target.closest && e.target.closest("[data-intent]");
     if (ii) { e.preventDefault(); var it = INTENTS[+ii.getAttribute("data-intent")]; $("gq").value = it.t; gsearch(); return; }
     var a = e.target.closest && e.target.closest("[data-gq]");
@@ -2487,6 +2510,27 @@ details.tsec[open] { margin-bottom: 8px; }
   });
   function flash(el) { el.classList.add("hl"); setTimeout(function () { el.classList.remove("hl"); }, 1600); }
   document.addEventListener("change", function () { GIDX = null; });
+
+  /* ---------------- BUZÓN DE PREGUNTAS (formulario de Google) ---------------- */
+  var BZ_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc4XzfWEud9PoLEq25ov28etiHOUCStXFGeSAMMOui0YPuqNQ/formResponse", BZ_APP = "Guía de desvinculación";
+  $("bzform").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var q = $("bzq").value.trim(), m = $("bzm").value.trim(), msg = $("bzmsg"), btn = $("bzsend");
+    msg.className = "note";
+    if (q.length < 5) { msg.className = "note err-msg"; msg.textContent = "Escribe tu pregunta."; $("bzq").focus(); return; }
+    if (m && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { msg.className = "note err-msg"; msg.textContent = "Revisa el correo o déjalo vacío."; $("bzm").focus(); return; }
+    if (!$("bzok").checked) { msg.className = "note err-msg"; msg.textContent = "Marca la casilla del aviso para enviar."; return; }
+    if (!navigator.onLine) { msg.className = "note err-msg"; msg.textContent = "No tienes conexión. Tu pregunta sigue escrita: envíala cuando tengas cobertura."; return; }
+    var body = new URLSearchParams();
+    body.append("entry.372053091", BZ_APP); body.append("entry.2126165734", q); body.append("entry.192458388", m);
+    btn.disabled = true; msg.textContent = "Enviando…";
+    fetch(BZ_URL, { method: "POST", mode: "no-cors", body: body }).then(function () {
+      msg.className = "note ok-msg"; msg.textContent = "Recibido, gracias. " + (m ? "Te contestaremos a tu correo." : "Si se repite, añadiremos la respuesta a la app.");
+      $("bzq").value = ""; $("bzm").value = ""; $("bzok").checked = false;
+    }, function () {
+      msg.className = "note err-msg"; msg.textContent = "No se ha podido enviar. Tu pregunta sigue escrita: inténtalo de nuevo en un rato.";
+    }).then(function () { btn.disabled = false; });
+  });
 
   /* ---------------- NAVEGACIÓN ---------------- */
   var VIEWS = ["inicio", "camino", "dinero", "papeles", "red", "ayuda", "guia", "aviso"];
@@ -2535,7 +2579,7 @@ details.tsec[open] { margin-bottom: 8px; }
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 38;
+var APP_VERSION = 39;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -2609,7 +2653,7 @@ var APP_VERSION = 38;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-04g',items:['Menos repeticiones: cada cosa está en un solo sitio, y «Mi compromiso» se rellena solo en Inicio.','Si eliges cómo termina tu compromiso, la app te avisa de lo que no te afecta y ajusta «Lo que no puedes olvidar».','«Pregúntame» entiende muchas más preguntas: requisitos del RED, paro y asignación, qué es una sigla, volver al ejército, vida laboral…','Dinero se abre por apartados, los pasos van en viñetas y los botones se leen y se pulsan mejor.','Nuevo en Ayuda: «¿Quién me asesora?» y más siglas en el glosario.']};
+  var NOV={id:'2026-12-04h',items:['Nuevo «Pregúntanos», en Ayuda y debajo de «Pregúntame»: si no encuentras tu respuesta, envíanos tu duda.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
