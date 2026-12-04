@@ -379,7 +379,7 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
     <h2>Pregúntame</h2>
     <p class="note">Escribe tu duda con tus palabras y te digo dónde está.</p>
     <div class="qwrap">
-      <input class="fld" id="gq" type="text" inputmode="search" enterkeyhint="search" placeholder="Ej. mi padre está ingresado" autocomplete="off" aria-label="Pregunta o busca en toda la app">
+      <input class="fld" id="gq" type="text" inputmode="search" enterkeyhint="search" placeholder="Ej. me han activado" autocomplete="off" aria-label="Pregunta o busca en toda la app">
       <button type="button" class="qclear" id="gqclear" hidden aria-label="Quitar la búsqueda">✕</button>
     </div>
     <div class="qchips" id="gchips" aria-label="Búsquedas rápidas"></div>
@@ -2147,9 +2147,6 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
   /* ---------------- PREGÚNTAME: situaciones con tus palabras ---------------- */
   var GO = function (id, txt) { return ["@" + id, txt]; };
   var INTENTS = [
-    { t: "Un familiar ingresado o enfermo", g: [["padre", "madre", "hijo", "hija", "mujer", "marido", "pareja", "novia", "novio", "abuel", "herman", "suegr", "familiar", "bebe", "nino", "nina"], ["ingresad", "hospital", "enferm", "operad", "operacion", "uci", "urgencias", "fallec", "murio", "muerto", "cuidar", "accidente", "grave", "cancer"]],
-      a: "La guía de desvinculación no trata los permisos por un familiar ingresado o enfermo. Mientras sigas en activo, eso está en la <b>Guía de Medidas de Conciliación de las FAS</b>: ábrela en la app Guía Conciliación.",
-      l: [["https://conciliacion.appsfas.com", "Abrir Guía Conciliación ↗"], GO("itprorroga", "Si el que está de baja eres tú")] },
     { t: "Estoy de baja al terminar el compromiso", g: [["baja medica", "de baja", "incapacidad temporal", "accidente", "lesion", "lesionad", "embaraz", "parto", "posparto", "estoy enferm", "me he roto", "operado", "operada"]],
       a: "Si al terminar el compromiso estás de baja por accidente o enfermedad derivada del servicio, o en embarazo, parto o posparto, <b>se te prorroga el compromiso</b>, salvo que renuncies. Comunícalo a tu Jefe de Unidad.", s: "Guía §6 · pág. 6 y 7",
       l: [GO("itprorroga", "Ver el paso")] },
@@ -2352,7 +2349,7 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
     var a = e.target.closest && e.target.closest("[data-gq]");
     if (a) { e.preventDefault(); var tx = $("gq").value.trim(); location.hash = "#guia"; setTimeout(function () { setSearch(tx); }, 60); }
   });
-  ["mi padre está ingresado", "cuánto cobro de paro", "me han activado", "se me pasó el plazo del paro", "me voy a la Guardia Civil", "me ofrecen trabajo", "qué hago cada año"].forEach(function (w) {
+  ["cuánto cobro de paro", "me han activado", "se me pasó el plazo del paro", "me voy a la Guardia Civil", "me ofrecen trabajo", "qué hago cada año"].forEach(function (w) {
     var b = document.createElement("button"); b.type = "button"; b.className = "qchip"; b.textContent = w;
     b.addEventListener("click", function () { $("gq").value = fold($("gq").value) === fold(w) ? "" : w; gsearch(); });
     $("gchips").appendChild(b);
@@ -2407,7 +2404,7 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 36;
+var APP_VERSION = 37;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -2481,7 +2478,7 @@ var APP_VERSION = 36;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-04d',items:['Nuevo «Pregúntame» en Inicio: escribe tu duda con tus palabras (por ejemplo «mi padre está ingresado» o «me han activado») y te responde con lo que te toca y dónde verlo.','Si no reconoce tu pregunta, busca en toda la app y en el texto de la guía.']};
+  var NOV={id:'2026-12-04e',items:['Nuevo «Pregúntame» en Inicio: escribe tu duda con tus palabras (por ejemplo «me han activado» o «se me pasó el plazo del paro») y te responde con lo que te toca y dónde verlo.','Si no reconoce tu pregunta, busca en toda la app y en el texto de la guía.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
