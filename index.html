@@ -509,8 +509,9 @@ details.tsec[open] { margin-bottom: 8px; }
     </div>
     <div class="out"><div class="lbl">Prima a percibir (bruta)</div><div class="big-n" id="primaout">0,00 €</div><div id="pmsg" class="note"></div></div>
     <div class="stat" id="pstat"></div>
-    <button class="reset" id="resetsueldo" type="button">Volver al sueldo de 749,58 €</button>
-    <p class="note">El sueldo de 749,58 € es el sueldo base mensual vigente del subgrupo C2 que se ha facilitado para esta app. La guía solo dice que se toma el de la Ley de Presupuestos Generales del Estado del año en que se resuelve o finaliza el compromiso: si cambia, escríbelo arriba.</p>
+    <p class="note" id="sueldonote"></p>
+    <button class="reset" id="resetsueldo" type="button">Volver al sueldo que pone la app</button>
+    <p class="note">La guía dice que se toma el sueldo C2 de la Ley de Presupuestos del <b>año en que termina o se resuelve tu compromiso</b>. La app usa el de ese año según la fecha que pusiste en «Mi compromiso»: <b>749,58 €</b> en 2026 y <b>783,31 €</b> en 2027 (datos facilitados para esta app). Si conoces otra cifra, escríbela arriba.</p>
     <p class="src"><b>Guía</b> §10.2 · pág. 13</p>
   </section>
   <section class="card p">
@@ -959,7 +960,7 @@ details.tsec[open] { margin-bottom: 8px; }
       <li><b>Consulta:</b> las ayudas del Estado, que no están en la guía. Se comprobaron el 14/11/2026 en las webs del SEPE y de la Seguridad Social y en el BOE (Ley General de la Seguridad Social), y el subsidio de mayores de 52 años el 04/12/2026.</li>
       <li><b>Guía de ayuda del ET 2026:</b> la <a href="https://ejercito.defensa.gob.es/documents/d/diaper/guia_ayuda_militares_temporales_2026" target="_blank" rel="noopener noreferrer">Guía de ayuda para el personal militar temporal que cesa</a> del Ejército de Tierra (2026). No es la guía de desvinculación: se usa solo en «¿Quién me asesora?» y en algunas respuestas de «Pregúntame».</li>
       <li><b>Cálculo de la app:</b> lo calcula la app con la fórmula de la guía.</li>
-      <li><b>Dato facilitado para esta app:</b> el sueldo base mensual del subgrupo C2 (749,58 €), el importe de la asignación del RED (758,93 € brutos al mes, diciembre de 2026) y que el RED se puede pedir desde que entra en vigor el compromiso de larga duración.</li>
+      <li><b>Dato facilitado para esta app:</b> el sueldo base mensual del subgrupo C2 (749,58 € en 2026 y 783,31 € en 2027), el importe de la asignación del RED (758,93 € brutos al mes, diciembre de 2026) y que el RED se puede pedir desde que entra en vigor el compromiso de larga duración.</li>
     </ul>
   </section>
   <section class="card p">
@@ -1771,6 +1772,7 @@ details.tsec[open] { margin-bottom: 8px; }
     var rt = $("camtitle"); if (rt) { rt.textContent = "Mis pasos"; }
     renderStepCards(); renderMust(); renderMiComp(); renderRouteNotes();
     renderProfiles();
+    if (typeof SUELDOS_C2 !== "undefined") { syncSueldo(); }
   }
   document.addEventListener("input", function (e) {
     var t = e.target;
@@ -1956,7 +1958,21 @@ details.tsec[open] { margin-bottom: 8px; }
   });
 
   /* ---------------- CALCULADORA DE LA PRIMA ---------------- */
-  var SUELDO_C2 = "749,58";
+  var SUELDOS_C2 = { 2026: "749,58", 2027: "783,31" }, SUELDO_C2 = "749,58", sueldoManual = false;
+  function sueldoAuto() {
+    var end = endDate(), now = new Date().getFullYear(), y = end ? end.getFullYear() : now;
+    var ys = Object.keys(SUELDOS_C2).map(Number).sort(), use = SUELDOS_C2[y] ? y : (y > ys[ys.length - 1] ? ys[ys.length - 1] : ys[0]);
+    var why = end ? "porque tu compromiso termina en " + y + " (lo pusiste en «Mi compromiso»)" : "porque aún no has puesto la fecha de fin en «Mi compromiso»: se usa el del año en curso";
+    var txt = "Se usa <b>" + SUELDOS_C2[use] + " €</b>, el sueldo C2 de " + use + ", " + why + ".";
+    if (use !== y) { txt += " La app aún no tiene el sueldo de " + y + ": confírmalo y escríbelo arriba."; }
+    return { v: SUELDOS_C2[use], txt: txt };
+  }
+  function syncSueldo() {
+    var el = $("sueldo"), nt = $("sueldonote"); if (!el || !nt) { return; }
+    var a = sueldoAuto(); SUELDO_C2 = a.v; el.placeholder = a.v;
+    if (!sueldoManual) { el.value = a.v; nt.innerHTML = a.txt; } else { nt.innerHTML = "Has escrito tu propio sueldo. La app usaría " + a.v + " €: pulsa el botón de abajo para volver a él."; }
+    calc();
+  }
   var fmt = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: 2 });
   function parseNum(s) { s = String(s).trim().replace(/\s/g, ""); if (s.indexOf(",") !== -1) { s = s.replace(/\./g, "").replace(",", "."); } if (s === "") { return null; } var n = Number(s); return isNaN(n) || n < 0 ? null : n; }
   function buildPrimaTable(sueldo, y) {
@@ -1981,11 +1997,10 @@ details.tsec[open] { margin-bottom: 8px; }
       '<span>Prima (20 sueldos-día × ' + y + ' años)</span><b>' + fmt.format(prima) + '</b>' +
       '<span>Mínimo de 10 años</span><b class="' + (y >= 10 ? "yes" : "no") + '">' + (y >= 10 ? "Lo cumples" : "No lo cumples") + '</b>';
   }
-  $("sueldo").value = SUELDO_C2;
   $("anios").addEventListener("input", calc);
-  $("sueldo").addEventListener("input", calc);
-  $("resetsueldo").addEventListener("click", function () { $("sueldo").value = SUELDO_C2; calc(); });
-  calc();
+  $("sueldo").addEventListener("input", function () { sueldoManual = $("sueldo").value.trim() !== "" && $("sueldo").value.trim() !== SUELDO_C2; syncSueldo(); });
+  $("resetsueldo").addEventListener("click", function () { sueldoManual = false; syncSueldo(); });
+  syncSueldo();
 
   /* ---------------- ANEXOS RELLENABLES ---------------- */
   var SP = window.ANNEX_SPEC, MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
@@ -2603,7 +2618,7 @@ details.tsec[open] { margin-bottom: 8px; }
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 41;
+var APP_VERSION = 42;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -2677,7 +2692,7 @@ var APP_VERSION = 41;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-05-v41',items:['Botones un poco más grandes, más fáciles de pulsar.','«Pregúntame» entiende mejor preguntas como «hasta qué edad soy RED» o «vivo en Francia».','El texto de la guía ya no se sale de la pantalla en móviles pequeños.','Ya aparece cuánto cobra un RED: 758,93 € brutos al mes (confírmalo en tu Subdelegación).','Nuevo apartado «Hacienda y la declaración» en Dinero → Asignación del RED: cuándo hay que declarar y cuánto puede salir a pagar.']};
+  var NOV={id:'2026-12-05-v42',items:['La calculadora de la prima usa el sueldo del año en que termina tu compromiso: 749,58 € si terminas en 2026 y 783,31 € si terminas en 2027. Pon tu fecha de fin en «Mi compromiso».']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
