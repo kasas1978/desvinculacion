@@ -365,6 +365,7 @@ details.txt > summary { min-height: 44px; display: flex; align-items: center; }
 .golink, .back, .foot .help-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 html.bigtext .nav a { font-size: 11.5px !important; }
 .nav a { white-space: normal; word-break: normal; }
+#hacienda th { overflow-wrap: normal; word-break: normal; } #hacienda td { white-space: nowrap; } #hacienda th, #hacienda td { padding-left: 8px; padding-right: 8px; }
 #guide { overflow-wrap: anywhere; }
 .toprow h1 { min-width: 0; }
 .fsbtn { white-space: nowrap; }
@@ -564,6 +565,24 @@ details.tsec[open] { margin-bottom: 8px; }
     </ul>
     <p class="note">La guía no dice el importe: la cifra de 758,93 € es un dato facilitado para esta app (diciembre de 2026). Confírmala en tu Subdelegación de Defensa.</p>
     <p class="src"><b>Guía</b> §9.5 · §9.7 · §9.9 · págs. 10 a 12 · <b>Dato facilitado</b> el importe</p>
+  </section>
+  <section id="hacienda" class="card">
+    <div class="head"><h2>Hacienda y la renta</h2><span class="badge p">Consulta</span></div>
+    <ul>
+      <li>La asignación cuenta para Hacienda como <b>dinero del trabajo</b>, igual que un sueldo: cada año te envían el certificado de retenciones (guía §9.7).</li>
+      <li>Si <b>solo</b> cobras la asignación (9.107 € al año), no estás obligado a declarar: el límite con un pagador es de 22.000 €.</li>
+      <li>Si además cobras de <b>otro pagador</b> (un trabajo o el paro) más de 1.500 € al año, el límite baja a <b>15.876 €</b>: si entre todo pasas de esa cifra, <b>tienes que declarar</b>.</li>
+      <li>Lo normal es que <b>salga a pagar</b>: cada pagador te retiene como si fuera el único, y la asignación suele llevar poca retención o ninguna.</li>
+    </ul>
+    <h3>Cuánto te puede salir a pagar</h3>
+    <p>Ejemplo: cobras la asignación (758,93 € brutos al mes) <b>sin retención</b> y además trabajas en una empresa que te retiene el <b>18&nbsp;%</b>. Persona sola, sin hijos.</p>
+    <div class="tw"><table><thead><tr><th>Tu sueldo bruto al año en el trabajo (€)</th><th class="r">Ya te quitan, 18&nbsp;% (€)</th><th class="r">Pagas en la renta (€)</th></tr></thead><tbody>
+      <tr><td>12.000</td><td class="r">2.160</td><td class="r">170</td></tr><tr><td>15.000</td><td class="r">2.700</td><td class="r">750</td></tr><tr><td>20.000</td><td class="r">3.600</td><td class="r">1.250</td></tr><tr><td>25.000</td><td class="r">4.500</td><td class="r">1.750</td></tr><tr><td>30.000</td><td class="r">5.400</td><td class="r">2.250</td></tr>
+    </tbody></table></div>
+    <p class="note"><b>Tu sueldo bruto al año</b> es lo que te paga la empresa en un año entero, con las pagas extra y antes de descuentos, <b>sin contar la paga RED</b>: lo ves en el certificado de retenciones de la empresa. <b>Ya te quitan</b> es lo que la empresa ha ingresado a Hacienda por ti. <b>Pagas en la renta</b> es lo que te saldría a pagar, más o menos. Son cifras orientativas, con la escala general del IRPF: cambian según tu comunidad autónoma y tu familia. Para tu caso exacto usa el <a href="https://sede.agenciatributaria.gob.es/Sede/Renta.html" target="_blank" rel="noopener noreferrer">simulador de Renta de la Agencia Tributaria</a>.</p>
+    <h3>Para no llevarte el susto</h3>
+    <p>Puedes pedir <b>por escrito</b> que te retengan un porcentaje más alto de la asignación (por ejemplo, un 25&nbsp;%: unos 190 € al mes). El pagador está obligado a aplicarlo. Pídelo a través de tu Subdelegación de Defensa.</p>
+    <p class="src"><b>Consulta</b> <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764" target="_blank" rel="noopener noreferrer">Ley del IRPF, art. 96</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820" target="_blank" rel="noopener noreferrer">Reglamento del IRPF, art. 88.5</a> · <b>Cálculo de la app</b> la tabla</p>
   </section>
   </details>
   <details class="tsec" id="ayudas">
@@ -2278,9 +2297,9 @@ details.tsec[open] { margin-bottom: 8px; }
     { t: "Plan de pensiones", g: [["plan de pensiones", "p-90", "p90", "bbva", "rescatar", "traspas", "plan age"]],
       a: "Para rescatar o traspasar el Plan de Pensiones AGE pides el <b>documento P-90</b> por correo a planpensiones@oc.mde.es con tu DNI. Sale de un blog no oficial: confírmalo con Defensa.", s: "Blog no oficial",
       l: [["#pensiones", "Cómo pedirlo"]] },
-    { t: "Hacienda e impuestos", p: 1, g: [["hacienda", "irpf", "impuesto", "tributa", "declaracion de la renta", "retencion"]],
-      a: "La prima <b>tributa en el IRPF</b> como rendimiento del trabajo. Al pedir la asignación del RED indicas un correo al que te envían cada año el certificado de retenciones.", s: "Guía §9.7 y §10.8",
-      l: [["#prima", "La prima"], GO("asignacion", "La asignación")] },
+    { t: "Hacienda e impuestos", p: 1, g: [["hacienda", "irpf", "impuesto", "tributa", "declaracion de la renta", "retencion", "declarar", "la renta", "segundo pagador", "dos pagadores", "pagar a hacienda", "sale a pagar"]],
+      a: "La prima y la asignación del RED cuentan como <b>dinero del trabajo</b> en el IRPF. Si cobras la asignación y además un sueldo o el paro, <b>es fácil que tengas que declarar y que salga a pagar</b>. Mira la tabla con ejemplos.", s: "Guía §9.7 y §10.8 · Ley del IRPF, art. 96",
+      l: [["#hacienda", "Hacienda y la declaración"], ["#prima", "La prima"]] },
     { t: "Qué llevo al SEPE", p: 2, g: [["que llevo", "que llevar", "que papeles", "que documentos", "documentacion", "papeles", "documentos"]],
       a: "Lleva <b>dos papeles</b>: el certificado de empresa (lo envía Defensa al SEPE, se pide con el Anexo V) y el BOD o certificado de cese.", s: "Guía §11.2 y §11.3 · RD 625/1985",
       l: [["#sepe", "Qué llevar al SEPE"], ["#certificados", "Todos los certificados"]] },
@@ -2658,7 +2677,7 @@ var APP_VERSION = 41;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-05-v41',items:['Botones un poco más grandes, más fáciles de pulsar.','«Pregúntame» entiende mejor preguntas como «hasta qué edad soy RED» o «vivo en Francia».','El texto de la guía ya no se sale de la pantalla en móviles pequeños.','Ya aparece cuánto cobra un RED: 758,93 € brutos al mes (confírmalo en tu Subdelegación).']};
+  var NOV={id:'2026-12-05-v41',items:['Botones un poco más grandes, más fáciles de pulsar.','«Pregúntame» entiende mejor preguntas como «hasta qué edad soy RED» o «vivo en Francia».','El texto de la guía ya no se sale de la pantalla en móviles pequeños.','Ya aparece cuánto cobra un RED: 758,93 € brutos al mes (confírmalo en tu Subdelegación).','Nuevo apartado «Hacienda y la declaración» en Dinero → Asignación del RED: cuándo hay que declarar y cuánto puede salir a pagar.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
