@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://docs.google.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12151f">
 <meta name="mobile-web-app-capable" content="yes">
@@ -83,7 +84,7 @@ body:not([data-view="inicio"]) .top p { display: none; }
 .qclear { position: absolute; top: 0; bottom: 0; right: 0; width: 2.8rem; display: flex; align-items: center; justify-content: center; font: inherit; font-size: 1.1rem; font-weight: 800; color: var(--muted); background: none; border: 0; cursor: pointer; }
 .qclear[hidden] { display: none; }
 .qchips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
-.qchip { flex-shrink: 0; font: inherit; font-size: 0.85rem; font-weight: 700; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; min-height: 38px; cursor: pointer; }
+.qchip { flex-shrink: 0; font: inherit; font-size: 0.85rem; font-weight: 700; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; min-height: 44px; cursor: pointer; }
 .qchip.on { background: var(--orange); color: var(--orange-ink); border-color: var(--orange); }
 body[data-view="dinero"] #profbar, body[data-view="red"] #profbar, body[data-view="ayuda"] #profbar, body[data-view="guia"] #profbar, body[data-view="aviso"] #profbar { display: none !important; }
 html.bigtext .nav a { font-size: 10.5px; }
@@ -98,7 +99,7 @@ html.bigtext .nav a { font-size: 10.5px; }
 .quick a { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-decoration: none; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-weight: 700; min-height: 48px; }
 .quick a::after { content: "❯"; color: var(--orange); }
 .quick a small { display: block; font-weight: 400; color: #a3a9bb; font-size: 0.8rem; }
-.inst > summary { cursor: pointer; display: flex; align-items: center; min-height: 40px; font-weight: 700; font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--purple); }
+.inst > summary { cursor: pointer; display: flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--purple); }
 .inst[open] > summary { margin-bottom: 8px; }
 .alerts.alx:empty { display: none; }
 .prog { gap: 12px; }
@@ -108,7 +109,7 @@ html.bigtext .nav a { font-size: 10.5px; }
 .prog .btnrow { display: flex; gap: 8px; flex-wrap: wrap; }
 .step.next { border-color: var(--orange); box-shadow: 0 0 0 2px rgba(255, 122, 0, 0.35); }
 .nxtbadge { align-self: flex-start; background: var(--orange); color: var(--orange-ink); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 8px; padding: 3px 8px; }
-.more > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; min-height: 40px; color: var(--purple); font-weight: 700; font-size: 0.92rem; }
+.more > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; min-height: 44px; color: var(--purple); font-weight: 700; font-size: 0.92rem; }
 .more > summary::-webkit-details-marker { display: none; }
 .more > summary::before { content: "▸"; }
 .more[open] > summary::before { content: "▾"; }
@@ -275,7 +276,7 @@ select.fld:focus-visible, textarea:focus-visible, .copy:focus-visible { outline:
 .meta { display: flex; flex-wrap: wrap; gap: 6px 8px; }
 .chip { font-size: 0.78rem; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; color: var(--muted); text-decoration: none; }
 .chip b { color: var(--purple); font-weight: 700; margin-right: 4px; }
-.chip.abtn { background: var(--orange); border-color: var(--orange); color: var(--orange-ink); font-weight: 700; min-height: 40px; display: inline-flex; align-items: center; }
+.chip.abtn { background: var(--orange); border-color: var(--orange); color: var(--orange-ink); font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
 .chip.abtn b { color: var(--orange-ink); }
 .chip.plan { border-color: var(--purple); color: var(--purple); }
 .tick { display: flex; gap: 10px; align-items: center; cursor: pointer; font-size: 0.9rem; font-weight: 600; margin-top: 2px; }
@@ -318,7 +319,7 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
 .big.two .bigbtn { padding: 14px 12px; }
 .big.two .bigbtn b { font-size: 1.02rem; }
 .big.two .bigbtn span { font-size: 0.8rem; }
-.micomp > summary { cursor: pointer; display: flex; flex-direction: column; gap: 2px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--purple); min-height: 40px; justify-content: center; }
+.micomp > summary { cursor: pointer; display: flex; flex-direction: column; gap: 2px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--purple); min-height: 44px; justify-content: center; }
 .micomp > summary small { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--muted); font-size: 0.82rem; }
 .micomp[open] > summary { margin-bottom: 6px; }
 .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 5px; }
@@ -364,6 +365,7 @@ details.txt > summary { min-height: 44px; display: flex; align-items: center; }
 .golink, .back, .foot .help-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 html.bigtext .nav a { font-size: 11.5px !important; }
 .nav a { white-space: normal; word-break: normal; }
+#guide { overflow-wrap: anywhere; }
 .toprow h1 { min-width: 0; }
 .fsbtn { white-space: nowrap; }
 html.bigtext .fsbtn { font-size: 0.72rem; padding: 6px 8px; }
@@ -2300,7 +2302,7 @@ details.tsec[open] { margin-bottom: 8px; }
     { t: "Me cambio de casa o de provincia", g: [["cambio de casa", "mudanza", "me mudo", "mudarme", "provincia", "cambio de domicilio", "otra ciudad", "otra comunidad", "vivir a", "cambiar de subdelegacion"]],
       a: "Como RED dependes de la <b>Subdelegación de Defensa que elijas</b>, y la acreditación de existencia se hace en la de tu zona de residencia o en tu unidad de adscripción. Pregunta en tu Subdelegación cómo cambiarte.", s: "Guía §9.2 y §9.5",
       l: [GO("subdeleg", "Tu Subdelegación"), ["#acreditacion", "Acreditación de existencia"]] },
-    { t: "Vivo en el extranjero", g: [["extranjero", "otro pais", "fuera de espana", "consulado", "embajada", "emigr"]],
+    { t: "Vivo en el extranjero", p: 1, g: [["extranjero", "otro pais", "fuera de espana", "consulado", "embajada", "emigr", "vivo fuera", "irme fuera", "francia", "alemania", "portugal", "italia", "suiza", "belgica", "holanda", "paises bajos", "reino unido", "inglaterra", "irlanda", "andorra", "noruega", "suecia", "estados unidos", "marruecos", "argentina", "mexico", "colombia", "venezuela", "ecuador", "peru", "uruguay", "republica dominicana", "cuba"]],
       a: "Si vives en el extranjero, la acreditación de existencia se hace <b>en persona en una embajada, consulado u oficina consular</b>.", s: "Guía §9.5",
       l: [["#acreditacion", "Acreditación de existencia"]] },
     { t: "Me han activado", g: [["activ", "me llaman", "me han llamado", "movilizad"]],
@@ -2313,6 +2315,9 @@ details.tsec[open] { margin-bottom: 8px; }
       a: "La guía solo dice que la asignación es incompatible con un sueldo <b>público</b>: con un trabajo privado la sigues cobrando. Si cobras paro o subsidio, comunica el trabajo al SEPE y confirma cómo te afecta.", s: "Guía §9.7 · confírmalo en el SEPE",
       l: [["#asignacion", "La asignación"], ["#ayudas", "Paro y subsidios"], ["#formacion", "Ayuda para encontrar empleo"]] },
     { t: "Dejar de ser RED", p: 2, g: [["dejar de ser red", "renunciar", "renuncia", "baja de red", "hasta cuando", "65", "sesenta y cinco"]],
+      a: "Eres RED <b>hasta los 65 años</b>, salvo renuncia, incapacidad permanente o pensión de jubilación o retiro. La renuncia se cursa por la Subdelegación.", s: "Guía §9.8",
+      l: [["#condicion", "Hasta cuándo eres RED"]] },
+    { t: "Dejar de ser RED", p: 5, g: [["hasta que edad", "hasta cuando", "edad maxima", "hasta los", "dejar de ser", "pierdo", "perder la condicion", "se acaba", "termina"], ["red", "reservista"]],
       a: "Eres RED <b>hasta los 65 años</b>, salvo renuncia, incapacidad permanente o pensión de jubilación o retiro. La renuncia se cursa por la Subdelegación.", s: "Guía §9.8",
       l: [["#condicion", "Hasta cuándo eres RED"]] },
     { t: "Uniforme y actos militares", g: [["uniforme", "actos", "desfile", "ceremonia", "adscripcion", "jura de bandera"]],
@@ -2579,7 +2584,7 @@ details.tsec[open] { margin-bottom: 8px; }
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 39;
+var APP_VERSION = 41;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -2653,7 +2658,7 @@ var APP_VERSION = 39;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-04h',items:['Nuevo «Pregúntanos», en Ayuda y debajo de «Pregúntame»: si no encuentras tu respuesta, envíanos tu duda.']};
+  var NOV={id:'2026-12-05-v41',items:['Botones un poco más grandes, más fáciles de pulsar.','«Pregúntame» entiende mejor preguntas como «hasta qué edad soy RED» o «vivo en Francia».','El texto de la guía ya no se sale de la pantalla en móviles pequeños.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
