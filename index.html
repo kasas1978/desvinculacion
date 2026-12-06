@@ -697,16 +697,6 @@ details.tsec[open] { margin-bottom: 8px; }
       <li>El SEPE cotiza por ti para la jubilación sobre el 125 % de la base mínima.</li>
       <li>Hay que presentar una declaración de rentas cada 12 meses, en 15 días. Si no se presenta, se interrumpe el pago.</li>
     </ul>
-    <h3 id="ay-52-clases">Si en la ventanilla del SEPE te dicen que no cuentan tus años en las FAS</h3>
-    <p>Los años de militar profesional cotizan en <b>Clases Pasivas</b> y a veces el SEPE no los tiene volcados, así que no los suma a los del Régimen General. Pasos que han seguido otras personas en esta situación:</p>
-    <ol>
-      <li><b>Pide el certificado de cómputo recíproco de cuotas</b> en la Subdelegación de Defensa de tu provincia o por la Sede Electrónica de Clases Pasivas. Es la opción «Certificado cómputo recíproco de cuotas entre regímenes de la Seguridad Social (RD 691/1991)» de la instancia de Defensa. Se adjunta el DNI y los documentos militares (solicitud de archivo militar, hojas SIPERDEF/SISEM y, si lo hiciste, la cartilla del servicio militar). Solo cuentan los años como militar profesional, no el antiguo servicio militar obligatorio (salvo el exceso en algunos casos).</li>
-      <li><b>Si el SEPE te pide un certificado del INSS</b> que confirme que cumples los requisitos, pídelo. Si el INSS tampoco tiene tus datos de Defensa, presenta allí el certificado de Clases Pasivas citando el Real Decreto 691/1991 para que emita el informe favorable.
-        <br><b>Cuando vayas al INSS</b>, hazlo en persona y con el certificado de Defensa ya en la mano. Lo que encaja con tu caso es un certificado de carencia para el subsidio de mayores de 52 años que sume tus años de Defensa por cómputo recíproco (RD 691/1991).</li>
-      <li><b>Presenta la solicitud oficial en el SEPE</b> con el certificado de Clases Pasivas y/o el informe del INSS. No te quedes con un «no» de palabra en la ventanilla: pide que quede por escrito.</li>
-      <li><b>Si te deniegan por escrito</b>, tienes 30 días hábiles para presentar la reclamación previa ante el SEPE pidiendo que se sume el tiempo de Clases Pasivas. Si aun así dicen que no, el último paso es un abogado de la Seguridad Social.</li>
-    </ol>
-    <p class="src"><b>Información de personas que han hecho el trámite, no oficial</b>, más la instancia de Defensa aportada por el usuario. Hay sentencias a favor, por ejemplo: <a href="https://teleceuta.com/el-juzgado-de-lo-social-de-ceuta-reconoce-el-tiempo-en-clases-pasivas-para-el-subsidio-de-mayores-de-52-anos/" target="_blank" rel="noopener noreferrer">el Juzgado de lo Social de Ceuta reconoce el tiempo en Clases Pasivas para este subsidio</a>. No es una garantía: confírmalo con un asesor o un abogado.</p>
     <p class="src">Se solicita en los 15 días hábiles siguientes al hecho causante, con el modelo oficial, el DNI, un documento bancario y el IRPF del último ejercicio. Fuente: <a href="https://www.sepe.es/HomeSepe/es/prestaciones-desempleo/subsidio-desempleo/tengo-mas-de-52.html" target="_blank" rel="noopener noreferrer">SEPE, subsidio para mayores de 52 años</a> · <a href="https://www.sepe.es/HomeSepe/prestaciones-desempleo/Cuantias-anuales.html" target="_blank" rel="noopener noreferrer">cuantías 2026</a></p>
   </section>
 
@@ -2340,7 +2330,7 @@ details.tsec[open] { margin-bottom: 8px; }
       l: [["#ay-agotamiento", "Subsidio por agotamiento"], ["#ay-renta", "La asignación cuenta como renta"], ["#ay-52", "Mayores de 52"]] },
     { t: "Tengo más de 52 años", g: [["mayor de 5", "mayores de 5", "cincuenta", "sesenta"].concat(Array.apply(null, Array(13)).map(function (x, i) { return String(52 + i); }))],
       a: "El subsidio de mayores de 52 años son <b>480 € al mes hasta la jubilación</b>. Necesitas 15 años cotizados (2 en los últimos 15), 6 años cotizados por desempleo y rentas por debajo de 915,75 € al mes.", s: "Consulta: SEPE · art. 280 LGSS",
-      l: [["#ay-52", "Ver requisitos"], ["#ay-52-clases", "Si el SEPE no cuenta mis años en las FAS"]] },
+      l: [["#ay-52", "Ver requisitos"]] },
     { t: "No tengo ingresos", g: [["ingresos", "dinero para vivir", "sin ingresos", "no tengo dinero", "no cobro nada", "no tengo nada", "ingreso minimo", "imv", "no llego a fin de mes", "ayuda economica", "ayudas"]],
       a: "Mira el subsidio por desempleo y el <b>Ingreso Mínimo Vital</b> (733,60 € al mes para una persona sola en 2026). La asignación y el paro cuentan como ingreso.", s: "Consulta: SEPE y Seguridad Social",
       l: [["#ay-imv", "Ingreso Mínimo Vital"], ["#ay-agotamiento", "Subsidio"], ["#ayudas", "Todas las ayudas"]] },
@@ -2730,7 +2720,7 @@ var APP_VERSION = 50;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-06-v50',items:['En «Subsidio para mayores de 52 años» se explica qué hacer si se te acaba el paro antes de cumplir los 52: seguir inscrito sin cortes.']};
+  var NOV={id:'2026-12-06-v50',items:['En «Subsidio para mayores de 52 años» se explica qué hacer si se te acaba el paro antes de cumplir los 52: seguir inscrito sin cortes. Se ha quitado el consejo sobre los años en Clases Pasivas, que no era oficial.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
