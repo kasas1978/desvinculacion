@@ -88,7 +88,7 @@ body:not([data-view="inicio"]) .top p { display: none; }
 .qchips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
 .qchip { flex-shrink: 0; font: inherit; font-size: 0.85rem; font-weight: 700; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; min-height: 44px; cursor: pointer; }
 .qchip.on { background: var(--orange); color: var(--orange-ink); border-color: var(--orange); }
-body[data-view="dinero"] #profbar, body[data-view="red"] #profbar, body[data-view="ayuda"] #profbar, body[data-view="guia"] #profbar, body[data-view="aviso"] #profbar { display: none !important; }
+body[data-view="dinero"] #profbar, body[data-view="red"] #profbar, body[data-view="ayuda"] #profbar, body[data-view="guia"] #profbar, body[data-view="aviso"] #profbar, body[data-view="indice"] #profbar { display: none !important; }
 html.bigtext .nav a { font-size: 10.5px; }
 .totop { position: fixed; right: 14px; bottom: 84px; z-index: 20; width: 48px; height: 48px; border-radius: 50%; border: 0; font-size: 1.4rem; font-weight: 800; color: var(--orange-ink); background: var(--orange); box-shadow: 0 2px 10px rgba(0,0,0,0.4); cursor: pointer; }
 .totop[hidden] { display: none; }
@@ -316,6 +316,7 @@ details.txt .paper { margin-top: 10px; font-size: 0.85rem; }
 .vt { margin: 0; font-size: 1.25rem; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; }
 .sec2 { margin: 14px 0 -4px; font-size: 1rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--orange); scroll-margin-top: 8px; }
 .idx a { padding: 10px 14px; min-height: 44px; }
+.ixh { margin: 8px 0 -4px; font-size: 1rem; color: var(--orange); text-transform: uppercase; letter-spacing: .04em; }
 .back { align-self: flex-start; font-weight: 700; text-decoration: none; }
 .big.two { grid-template-columns: 1fr 1fr; gap: 10px; }
 .big.two .bigbtn { padding: 14px 12px; }
@@ -428,6 +429,7 @@ details.tsec[open] { margin-bottom: 8px; }
     <a class="bigbtn p" href="#papeles"><b>Papeles</b><span>Anexos, certificados y qué llevar al SEPE</span></a>
     <a class="bigbtn p" href="#red"><b>Siendo RED</b><span>Cada año, si te activan, trabajar</span></a>
   </div>
+  <nav class="card quick idx" aria-label="Índice de la app"><a href="#indice"><span>Índice de la app<small>Todas las secciones en una lista</small></span></a></nav>
   <details class="card p micomp" id="micomp">
     <summary><span>Mi compromiso</span><small id="mcsum"></small></summary>
     <label class="dl" for="rt-1">¿Cómo termina tu compromiso?</label><select class="fld rt" id="rt-1"></select>
@@ -867,10 +869,66 @@ details.tsec[open] { margin-bottom: 8px; }
   <div class="stepcards" data-ids="subdeleg,tim,adscripcion,isfas,patronato"></div>
 </section>
 
+<!-- ============ ÍNDICE ============ -->
+<section class="view" id="v-indice" hidden>
+  <a class="back" href="#ayuda">‹ Ayuda</a>
+  <h2 class="vt">Índice de la app</h2>
+  <p class="note" style="text-align:left">Todas las secciones en una lista. Toca una para ir directo.</p>
+  <h3 class="ixh">Inicio</h3>
+  <nav class="card quick idx" aria-label="Índice: Inicio">
+    <a href="#gsearch"><span>Pregúntame<small>Escribe tu duda y te digo dónde está</small></span></a>
+    <a href="#micomp"><span>Mi compromiso<small>Motivo de fin, fecha y festivos</small></span></a>
+    <a href="#must"><span>Lo que no puedes olvidar</span></a>
+  </nav>
+  <h3 class="ixh">Mis pasos</h3>
+  <nav class="card quick idx" aria-label="Índice: Mis pasos">
+    <a href="#pasos"><span>Lista de pasos<small>Qué hacer, en orden</small></span></a>
+    <a href="#fechas"><span>Fechas límite<small>Plazos y calendario</small></span></a>
+  </nav>
+  <h3 class="ixh">Dinero</h3>
+  <nav class="card quick idx" aria-label="Índice: Dinero">
+    <a href="#prima"><span>Prima por servicios prestados<small>Pago único si no pasas a ser RED</small></span></a>
+    <a href="#asignacion"><span>Asignación del RED<small>La paga mensual si eres RED</small></span></a>
+    <a href="#ayudas"><span>Paro y subsidios<small>Ayudas del Estado</small></span></a>
+    <a href="#ay-paro"><span>El paro<small>Dentro de paro y subsidios</small></span></a>
+    <a href="#ay-agotamiento"><span>Subsidio al agotar el paro<small>Dentro de paro y subsidios</small></span></a>
+    <a href="#ay-52"><span>Mayores de 52 años<small>Dentro de paro y subsidios</small></span></a>
+    <a href="#ay-renta"><span>La asignación cuenta como renta<small>Dentro de paro y subsidios</small></span></a>
+    <a href="#ay-imv"><span>Ingreso Mínimo Vital<small>Dentro de paro y subsidios</small></span></a>
+    <a href="#pensiones"><span>Plan de pensiones AGE (P-90)</span></a>
+  </nav>
+  <h3 class="ixh">Papeles</h3>
+  <nav class="card quick idx" aria-label="Índice: Papeles">
+    <a href="#anexos"><span>Anexos para rellenar<small>Los descargas en PDF ya rellenos</small></span></a>
+    <a href="#sepe"><span>Qué llevar al SEPE<small>Los dos papeles para pedir el paro</small></span></a>
+    <a href="#certificados"><span>Todos los certificados<small>Qué es cada uno y dónde se pide</small></span></a>
+  </nav>
+  <h3 class="ixh">Siendo RED</h3>
+  <nav class="card quick idx" aria-label="Índice: Siendo RED">
+    <a href="#acreditacion"><span>Cada año: acreditación de existencia</span></a>
+    <a href="#empleo-publico"><span>Trabajar siendo RED</span></a>
+    <a href="#activacion"><span>Si te activan</span></a>
+    <a href="#condicion"><span>Hasta cuándo eres RED</span></a>
+    <a href="#plazas"><span>Plazas reservadas en oposiciones</span></a>
+    <a href="#formacion"><span>Formación y empleo</span></a>
+    <a href="#proteccion"><span>TIM, adscripción, ISFAS y Patronato</span></a>
+  </nav>
+  <h3 class="ixh">Ayuda</h3>
+  <nav class="card quick idx" aria-label="Índice: Ayuda">
+    <a href="#guia"><span>Texto completo de la guía<small>Con buscador</small></span></a>
+    <a href="#buzon"><span>Pregúntanos</span></a>
+    <a href="#asesora"><span>¿Quién me asesora?</span></a>
+    <a href="#glosario"><span>Glosario<small>Qué significa cada sigla y palabra</small></span></a>
+    <a href="#contactos"><span>Correos de contacto</span></a>
+    <a href="#aviso"><span>Aviso importante y fuentes</span></a>
+  </nav>
+</section>
+
 <!-- ============ AYUDA ============ -->
 <section class="view" id="v-ayuda" hidden>
   <h2 class="vt">Ayuda</h2>
   <nav class="card quick idx" aria-label="Índice de ayuda">
+    <a href="#indice"><span>Índice de la app<small>Todas las secciones en una lista</small></span></a>
     <a href="#guia"><span>Texto completo de la guía<small>Con buscador</small></span></a>
     <a href="#buzon"><span>Pregúntanos<small>Envíanos tu duda si no la encuentras</small></span></a>
     <a href="#asesora"><span>¿Quién me asesora?<small>Dónde preguntar tus dudas</small></span></a>
@@ -2600,8 +2658,8 @@ details.tsec[open] { margin-bottom: 8px; }
   });
 
   /* ---------------- NAVEGACIÓN ---------------- */
-  var VIEWS = ["inicio", "camino", "dinero", "papeles", "red", "ayuda", "guia", "aviso"];
-  var ALIAS = { importante: "must" }, TAB = { guia: "ayuda", aviso: "ayuda" };
+  var VIEWS = ["inicio", "camino", "dinero", "papeles", "red", "ayuda", "guia", "aviso", "indice"];
+  var ALIAS = { importante: "must" }, TAB = { guia: "ayuda", aviso: "ayuda", indice: "ayuda" };
   function setPane(p) {
     Array.prototype.forEach.call(document.querySelectorAll("#v-camino [data-pane]"), function (el) { el.hidden = el.getAttribute("data-pane") !== p; });
     Array.prototype.forEach.call(document.querySelectorAll("#v-camino [data-seg]"), function (b) { var on = b.getAttribute("data-seg") === p; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
@@ -2646,7 +2704,7 @@ details.tsec[open] { margin-bottom: 8px; }
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 50;
+var APP_VERSION = 51;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -2720,7 +2778,7 @@ var APP_VERSION = 50;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-06-v50',items:['En «Subsidio para mayores de 52 años» se explica qué hacer si se te acaba el paro antes de cumplir los 52: seguir inscrito sin cortes. Se ha quitado el consejo sobre los años en Clases Pasivas, que no era oficial. Los botones «A+ Letra grande» e «Instala esta app» ahora son más fáciles de pulsar.']};
+  var NOV={id:'2026-12-06-v51',items:['Nuevo «Índice de la app»: una lista con todas las secciones para ir directo a la que buscas. Lo tienes en Inicio (debajo de los cuatro botones) y al principio de Ayuda.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
