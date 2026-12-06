@@ -403,6 +403,7 @@ details.tsec[open] { margin-bottom: 8px; }
 
 <!-- ============ INICIO ============ -->
 <section class="view" id="v-inicio">
+  <div class="big"><a class="bigbtn p" href="#indice"><b>Índice de la app</b><span>Todas las secciones en una lista, para ir directo a la que buscas</span></a></div>
   <section class="card howto" id="howto" hidden>
     <h2>¿Cómo se usa esta guía?</h2>
     <ol class="ol-how">
@@ -423,7 +424,6 @@ details.tsec[open] { margin-bottom: 8px; }
     <div class="qchips" id="gchips" aria-label="Búsquedas rápidas"></div>
     <div id="gres" class="gres" aria-live="polite"></div>
   </section>
-  <div class="big" style="margin-bottom:-2px"><a class="bigbtn p" href="#indice"><b>Índice de la app</b><span>Todas las secciones en una lista, para ir directo a la que buscas</span></a></div>
   <div class="big two">
     <a class="bigbtn" href="#camino"><b>Mis pasos</b><span>Qué hacer, en orden, y tus fechas límite</span></a>
     <a class="bigbtn" href="#dinero"><b>Dinero</b><span>Prima, asignación, paro y plan de pensiones</span></a>
@@ -2704,7 +2704,7 @@ details.tsec[open] { margin-bottom: 8px; }
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 52;
+var APP_VERSION = 53;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -2778,7 +2778,7 @@ var APP_VERSION = 52;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-06-v52',items:['El «Índice de la app» ahora es un botón grande en Inicio, justo debajo de «Pregúntame». También sigue al principio de Ayuda.']};
+  var NOV={id:'2026-12-06-v53',items:['El «Índice de la app» ahora está arriba del todo en Inicio, encima de «¿Cómo se usa esta guía?». También sigue al principio de Ayuda.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
