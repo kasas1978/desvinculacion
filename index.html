@@ -672,6 +672,7 @@ details.tsec[open] { margin-bottom: 8px; }
     <h3>Requisitos principales</h3>
     <ul>
       <li>Tener 52 años y haber agotado la prestación o el subsidio por desempleo (o acreditar situación legal de desempleo con al menos 90 días cotizados, si es desde el 1 de noviembre de 2024).</li>
+      <li><b>Si agotas el paro antes de los 52 años</b> (lo normal en el RED, que empieza a los 45): no lo pierdes, pero tienes que <b>seguir inscrito como demandante de empleo sin cortes hasta cumplir los 52</b> y pedirlo entonces. Se considera «sin cortes» si cada interrupción dura <b>menos de 90 días</b> y no se cuentan los periodos en que trabajes por cuenta propia o ajena. Se pierde si has cobrado la protección por cese de actividad o la prestación para eventuales agrarios, o si se te extinguió el último derecho por una sanción firme. <span class="note">Consulta: SEPE (blog no oficial, por confirmar en el SEPE).</span></li>
       <li><b>Tener ya cotizado lo necesario para jubilarte, aunque te falte la edad:</b>
         <ul>
           <li><b>15 años cotizados</b> como mínimo en toda tu vida laboral (no cuenta la parte de las pagas extra).</li>
@@ -2650,7 +2651,7 @@ details.tsec[open] { margin-bottom: 8px; }
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 49;
+var APP_VERSION = 50;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -2724,7 +2725,7 @@ var APP_VERSION = 49;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-06-v49',items:['En «Subsidio para mayores de 52 años» se explica qué trámite pedir en el INSS para que cuenten tus años de Defensa.']};
+  var NOV={id:'2026-12-06-v50',items:['En «Subsidio para mayores de 52 años» se explica qué hacer si se te acaba el paro antes de cumplir los 52: seguir inscrito sin cortes.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
