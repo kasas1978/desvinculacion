@@ -2650,7 +2650,7 @@ details.tsec[open] { margin-bottom: 8px; }
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 45;
+var APP_VERSION = 46;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -2724,7 +2724,7 @@ var APP_VERSION = 45;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-06-v45',items:['En «Subsidio para mayores de 52 años» hay un apartado nuevo con los pasos si el SEPE no cuenta tus años en las FAS (certificado de Clases Pasivas, INSS, reclamación previa).','En «Asignación del RED» hay una tabla nueva con lo que sube la asignación cada año (2025 a 2028) y los atrasos estimados.','Las barras de búsqueda tienen ahora un botón «Buscar»: al pulsarlo se quita el teclado y ves los resultados con claridad.','La calculadora de la prima usa el sueldo del año en que termina tu compromiso: 749,58 € si terminas en 2026 y 783,31 € si terminas en 2027. Pon tu fecha de fin en «Mi compromiso».']};
+  var NOV={id:'2026-12-06-v46',items:['En «Subsidio para mayores de 52 años» hay un consejo nuevo para ir al INSS: qué certificado pedir exactamente (certificado de carencia con cómputo recíproco del RD 691/1991) y que lleves ya el de Defensa.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
