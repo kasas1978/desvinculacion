@@ -566,7 +566,16 @@ details.tsec[open] { margin-bottom: 8px; }
       <li>Si te activan y no te incorporas, salvo fuerza mayor, la pierdes. <a href="#activacion">Si te activan</a></li>
       <li>Si no haces la acreditación de existencia, puedes perder haberes. <a href="#acreditacion">Acreditación de existencia</a></li>
     </ul>
-    <p class="note">La guía no dice el importe: la cifra de 758,93 € es un dato facilitado para esta app (diciembre de 2026). Confírmala en tu Subdelegación de Defensa.</p>
+    <h3>Cómo sube la asignación año a año</h3>
+    <div class="tw"><table><thead><tr><th>Año</th><th class="r">Asignación al mes (€)</th></tr></thead><tbody>
+      <tr><td>2025 (+2,5&nbsp;%)</td><td class="r">747,71</td></tr>
+      <tr><td>2026 (+1,5&nbsp;%)</td><td class="r">758,92</td></tr>
+      <tr><td>2027 (+4,5&nbsp;%)</td><td class="r">793,07</td></tr>
+      <tr><td>2027, si la inflación de 2026 es igual o superior al 1,5&nbsp;%</td><td class="r">797,04</td></tr>
+      <tr><td>2028 (+2&nbsp;%)</td><td class="r">812,92</td></tr>
+    </tbody></table></div>
+    <p class="note"><b>Atrasos:</b> la subida de 2025 dejó unos <b>255,31 €</b> de atrasos. Si la inflación de 2026 es igual o superior al 1,5&nbsp;%, habría otros <b>53,12 €</b> de atrasos de 2026, a cobrar en el primer trimestre de 2027. Son cifras estimadas, no oficiales.</p>
+    <p class="note">La guía no dice el importe: las cifras de 758,93 € y de la tabla son datos facilitados para esta app (diciembre de 2026). Confírmalas en tu Subdelegación de Defensa.</p>
     <p class="src"><b>Guía</b> §9.5 · §9.7 · §9.9 · págs. 10 a 12 · <b>Dato facilitado</b> el importe</p>
   </section>
   <section id="hacienda" class="card">
@@ -2385,7 +2394,7 @@ details.tsec[open] { margin-bottom: 8px; }
       a: "<b>Sí</b>: la asignación del RED es compatible con el paro y con el subsidio. Pero para el subsidio la asignación cuenta como renta: tus rentas del mes no pueden pasar de 915,75 €. Con una asignación de 758,93 €, el resto de tus ingresos del mes no puede pasar de unos <b>156,82 €</b>.", s: "Guía §9.7 · art. 275 y 292 LGSS · Cálculo de la app",
       l: [["#ay-renta", "Cómo cuenta como renta"], ["#asignacion", "La asignación"]] },
     { t: "¿Cuánto cobra un RED?", p: 3, g: [["cuanto", "importe", "sueldo", "paga", "cobra", "dinero"], ["red", "asignacion", "reservista"]],
-      a: "La asignación es de <b>758,93 € brutos al mes</b>, en 12 mensualidades, y se actualiza cada año con la Ley de Presupuestos. La guía no da la cifra: es un dato facilitado para esta app (diciembre de 2026), confírmalo en tu Subdelegación de Defensa.", s: "Guía §9.7 · Dato facilitado",
+      a: "La asignación es de <b>758,93 € brutos al mes</b>, en 12 mensualidades, y se actualiza cada año con la Ley de Presupuestos. La guía no da la cifra: es un dato facilitado para esta app (diciembre de 2026), confírmalo en tu Subdelegación de Defensa.<br>Subidas estimadas: <b>747,71 €</b> en 2025, <b>758,92 €</b> en 2026, <b>793,07 €</b> en 2027 (797,04 € si la inflación de 2026 es igual o superior al 1,5 %) y <b>812,92 €</b> en 2028.", s: "Guía §9.7 · Dato facilitado",
       l: [["#asignacion", "La asignación del RED"], ["#red-o-prima", "RED o prima"]] },
     { t: "Requisitos para ser RED", p: 2, g: [["red", "reservista"], ["pedir", "cuando", "requisit", "edad", "18", "43", "44", "45", "faltan", "llego", "puedo ser"]],
       a: "Puedes ser RED si terminas el compromiso <b>al cumplir 45 años con al menos 18 años de servicio</b>. Se pide con el Anexo II; la guía recomienda hacerlo 3 meses antes del fin. Si no llegas a 18 años, no puedes ser RED: mira la prima (desde 10 años).", s: "Guía §9 y §9.1",
@@ -2630,7 +2639,7 @@ details.tsec[open] { margin-bottom: 8px; }
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 43;
+var APP_VERSION = 44;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -2704,7 +2713,7 @@ var APP_VERSION = 43;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-05-v43',items:['Las barras de búsqueda tienen ahora un botón «Buscar»: al pulsarlo se quita el teclado y ves los resultados con claridad.','La calculadora de la prima usa el sueldo del año en que termina tu compromiso: 749,58 € si terminas en 2026 y 783,31 € si terminas en 2027. Pon tu fecha de fin en «Mi compromiso».']};
+  var NOV={id:'2026-12-06-v44',items:['En «Asignación del RED» hay una tabla nueva con lo que sube la asignación cada año (2025 a 2028) y los atrasos estimados.','Las barras de búsqueda tienen ahora un botón «Buscar»: al pulsarlo se quita el teclado y ves los resultados con claridad.','La calculadora de la prima usa el sueldo del año en que termina tu compromiso: 749,58 € si terminas en 2026 y 783,31 € si terminas en 2027. Pon tu fecha de fin en «Mi compromiso».']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
