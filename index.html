@@ -1590,7 +1590,7 @@ details.tsec[open] { margin-bottom: 8px; }
     { id: "meses", t: "Tus primeros meses", d: "Trámites con plazo de semanas o de meses" },
     { id: "despues", t: "Después, mientras seas RED", d: "Lo que se repite o puede surgir" }
   ];
-  var W_DES = "Ojo: la guía (§11, art. 292 de la Ley General de la Seguridad Social) solo da situación legal de desempleo cuando el compromiso termina o se resuelve por causas independientes de tu voluntad. Si te vas a petición propia, en principio no tienes paro por este cese: confírmalo en el SEPE antes de contar con él.";
+  var W_DES = "Ojo: en principio no tienes paro por este cese. ¿Por qué? Para cobrar el paro hay que estar en «situación legal de desempleo». Según el art. 292 de la Ley General de la Seguridad Social, que cita la guía (§11), un militar de tropa y marinería solo lo está cuando su compromiso termina o se resuelve por causas independientes de su voluntad. Si pides tú la baja, es por tu voluntad. Confírmalo en el SEPE antes de contar con el paro.";
   var CHK = [
     /* ---- Antes de pedir nada ---- */
     { id: "requisitos", ph: "antes", f: ["r45"], k: "Comprueba que cumples los requisitos del RED", t: "Se adquiere voluntariamente al finalizar el compromiso de larga duración por cumplir la edad establecida (45 años) y acreditar al menos 18 años de servicio.", s: "Guía §9 · pág. 9", r: null },
@@ -1609,6 +1609,7 @@ details.tsec[open] { margin-bottom: 8px; }
     /* ---- Último mes ---- */
     { id: "certemp", ph: "mes", f: ["r45", "p45", "pet", "insuf"], k: "Pide el certificado de empresa", t: "El certificado de empresa acredita ante el SEPE la situación legal de desempleo y su causa. Hay que rellenar la ficha (Anexo V) con tus datos y las fechas de inicio y finalización del contrato, y enviarla por mensajería oficial a la Subdirección General de Servicios Económicos y Pagadurías. Esa Subdirección expide el certificado y lo remite al SEPE.", w: "Por tu unidad de destino, por mensajería oficial", a: "V", n: "El plan da por hecho que el cese ya está en el SEPE entre el día 2 y el día 15 tras el cese, por eso conviene enviarla antes de salir.", s: "Guía §11.2 · pág. 15", r: null },
     { id: "prima", ph: "mes", f: ["pet", "p45", "insuf"], w: { insuf: "Si por la insuficiencia psicofísica te corresponde pensión vitalicia, la prima es incompatible con ella (§10.4)." }, k: "Pide la prima por servicios prestados antes de tu liquidación", t: "La reconoce de oficio el Jefe de Personal de tu Ejército o Armada, pero puedes pedirla tú con la ficha del Anexo IV, y es lo más seguro. Se paga por la pagaduría de haberes junto con tus últimas retribuciones, al hacer la liquidación. Si no la pides antes de la liquidación, aún tienes 4 años desde el fin del compromiso. Tributa en el IRPF como rendimiento del trabajo.", wh: "Jefe de Personal de tu Ejército o Armada", a: "IV", s: "Guía §10.5, 10.6, 10.7 y 10.8 · pág. 14", r: null },
+    { id: "noparo", ph: "cese", f: ["ingr"], k: "Ten en cuenta que, en principio, no tienes paro", t: "Para cobrar el paro hay que estar en «situación legal de desempleo». Según el art. 292 de la Ley General de la Seguridad Social, que cita la guía, un militar de tropa y marinería solo lo está cuando su compromiso termina o se resuelve por causas independientes de su voluntad. Al entrar en la Guardia Civil, la Policía o como funcionario o laboral fijo, la baja es por tu voluntad y además pasas a otro puesto. Si no llegas a completar el acceso, con compromiso de larga duración puedes volver a las Fuerzas Armadas en las mismas condiciones (guía §7). Ante cualquier duda, consúltalo en el SEPE.", s: "Guía §7 y §11 · pág. 7, 8 y 14", r: null },
     { id: "pensiones", ph: "mes", f: ["r45", "p45", "pet", "insuf"], o: PLAN, k: "Pide el documento de pensión de retiro", t: "Envía un correo a pensiones@oc.mde.es con tu DNI por anverso y reverso, pidiendo el «documento que acredite si reúno o no los requisitos para generar derecho a pensión de retiro». Guárdalo tú: te lo pedirán al solicitar el paro.", w: "pensiones@oc.mde.es", s: "Plan de desvinculación (enero-febrero para un cese en marzo)", r: null },
     { id: "cesecert", ph: "mes", f: null, o: PLAN, k: "Pide el certificado de la fecha de cese (opcional pero útil)", t: "Pide a la Plana Mayor (S-1) un certificado oficial con la fecha exacta de tu cese en servicio activo. Te lo pedirán para el canje del permiso de conducción.", w: "Plana Mayor (S-1) de tu unidad", s: "Plan de desvinculación (febrero para un cese en marzo)", r: null },
     /* ---- Cese y 15 días ---- */
@@ -2265,7 +2266,8 @@ details.tsec[open] { margin-bottom: 8px; }
      inR(["pet", "p45", "insuf"]) ? "Prima por servicios prestados: 10 años de servicio y los 2 últimos en activo. Pídela con el Anexo IV antes de la liquidación; si no, tienes 4 años desde el fin del compromiso." : "",
      inR(["ingr"]) ? "Si vas a la Guardia Civil o a la Policía Nacional, resuelve tu compromiso antes de la fecha de incorporación al centro de formación: envía cuanto antes la instancia de baja a la Subdirección General de Personal Militar." : "",
      inR(["ingr"]) ? "Pide el certificado de trienios en REPEMI antes de irte. En tu nueva administración, pide el reconocimiento de servicios previos para cobrar esos trienios." : "",
-     inR(["pet"]) ? "A petición propia, en principio no hay paro (art. 292 de la Ley General de la Seguridad Social): confírmalo en el SEPE." : "",
+     inR(["pet"]) ? "A petición propia, en principio no hay paro: solo hay situación legal de desempleo cuando el compromiso termina o se resuelve por causas independientes de tu voluntad (art. 292 de la Ley General de la Seguridad Social). Confírmalo en el SEPE." : "",
+     inR(["ingr"]) ? "En principio no hay paro: la baja es por tu voluntad y pasas a otro puesto (art. 292 de la Ley General de la Seguridad Social). Si no completas el acceso, con compromiso de larga duración puedes volver a las Fuerzas Armadas." : "",
      inR(["r45", "p45", "pet", "insuf"]) ? "El certificado de empresa se pide con la ficha del Anexo V, por la unidad de destino. Antes de ir al SEPE, comprueba que ya está en su Sede Electrónica: https://sede.sepe.gob.es/portalSede/es/procedimientos-y-servicios/personas/proteccion-por-desempleo/solicitud-de-prestaciones/sede-virtual/sv00B" : "",
      inR(["r45"]) ? "La acreditación de existencia es obligatoria: en los 2 primeros meses y cada año en el mes de nacimiento. Si no, puedes perder haberes." : "",
      inR(["r45"]) ? "La asignación no se puede cobrar con otra retribución del sector público: pide la suspensión (Anexo III)." : "",
@@ -2336,8 +2338,9 @@ details.tsec[open] { margin-bottom: 8px; }
     [["r45"], "empleo-publico", "La asignación no se cobra con un empleo público: suspéndela con el Anexo III."],
     [["pet", "p45", "insuf"], "prima", "Pide la prima por servicios prestados (Anexo IV) antes de tu liquidación. Si no, tienes 4 años desde el fin del compromiso."],
     [["pet"], "st-reqprima", "Antes de pedir la baja, comprueba si tienes la prima: 10 años de servicio y los 2 últimos en activo."],
-    [["pet"], "st-paro", "Al irte a petición propia, en principio no tienes paro: confírmalo en el SEPE antes."],
+    [["pet"], "st-paro", "Al irte a petición propia, en principio no tienes paro, porque la baja es por tu voluntad (art. 292 de la Ley General de la Seguridad Social). Confírmalo en el SEPE."],
     [["pet"], "fechas", "Pide la resolución de tu compromiso con 3 meses de preaviso (Anexo I)."],
+    [["ingr"], "st-noparo", "En principio no tienes paro: la baja es por tu voluntad y pasas a otro puesto (art. 292 de la Ley General de la Seguridad Social)."],
     [["ingr"], "st-gcpn", "Resuelve tu compromiso antes de incorporarte al centro de formación de la Guardia Civil o de la Policía."],
     [["ingr"], "plazas", "Hay plazas reservadas para ti: Guardia Civil, mínimo el 40 %; Policía Nacional, hasta el 20 %."],
     [["insuf"], "prima", "Si te corresponde pensión vitalicia por la insuficiencia psicofísica, la prima es incompatible con ella."],
@@ -2715,7 +2718,7 @@ details.tsec[open] { margin-bottom: 8px; }
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 56;
+var APP_VERSION = 57;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -2789,7 +2792,7 @@ var APP_VERSION = 56;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-07-v56',items:['Si entras en la Guardia Civil, la Policía o como funcionario o laboral fijo, en «Mis pasos» ya no salen los pasos del paro: solo los que te tocan.','En el paso del certificado de trienios: si entras en una administración, pide allí el reconocimiento de servicios previos para cobrar esos trienios.']};
+  var NOV={id:'2026-12-07-v57',items:['Si te vas a petición propia o entras en la Guardia Civil, la Policía o como funcionario o laboral fijo, ahora se explica por qué en principio no hay paro: la ley solo lo da cuando la baja no depende de tu voluntad.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
