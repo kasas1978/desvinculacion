@@ -2263,6 +2263,8 @@ details.tsec[open] { margin-bottom: 8px; }
     if (rr) { y -= 2; text("Motivo de fin: " + rr[1], { bold: true, size: 9.5, after: 2 }); }
     [inR(["r45", "p45"]) ? "RED y prima por servicios prestados son incompatibles: hay que elegir." : "",
      inR(["pet", "p45", "insuf"]) ? "Prima por servicios prestados: 10 años de servicio y los 2 últimos en activo. Pídela con el Anexo IV antes de la liquidación; si no, tienes 4 años desde el fin del compromiso." : "",
+     inR(["ingr"]) ? "Si vas a la Guardia Civil o a la Policía Nacional, resuelve tu compromiso antes de la fecha de incorporación al centro de formación: envía cuanto antes la instancia de baja a la Subdirección General de Personal Militar." : "",
+     inR(["ingr"]) ? "Pide el certificado de trienios en REPEMI antes de irte. En tu nueva administración, pide el reconocimiento de servicios previos para cobrar esos trienios." : "",
      inR(["pet"]) ? "A petición propia, en principio no hay paro (art. 292 de la Ley General de la Seguridad Social): confírmalo en el SEPE." : "",
      inR(["r45", "p45", "pet", "insuf"]) ? "El certificado de empresa se pide con la ficha del Anexo V, por la unidad de destino. Antes de ir al SEPE, comprueba que ya está en su Sede Electrónica: https://sede.sepe.gob.es/portalSede/es/procedimientos-y-servicios/personas/proteccion-por-desempleo/solicitud-de-prestaciones/sede-virtual/sv00B" : "",
      inR(["r45"]) ? "La acreditación de existencia es obligatoria: en los 2 primeros meses y cada año en el mes de nacimiento. Si no, puedes perder haberes." : "",
@@ -2270,6 +2272,7 @@ details.tsec[open] { margin-bottom: 8px; }
      inR(["r45", "p45", "pet", "insuf"]) ? "El paro se solicita en los 15 días hábiles siguientes al cese. Fuera de plazo se pierden los días de retraso." : "",
      inR(["r45", "p45", "pet", "insuf"]) ? "Antes de ir al SEPE, comprueba en su Sede Electrónica (https://sede.sepe.gob.es/portalSede/es/procedimientos-y-servicios/personas/proteccion-por-desempleo/solicitud-de-prestaciones/sede-virtual/sv00B) que ya está el certificado de empresa. Ve al SEPE con los dos papeles para pedir el paro: el certificado de empresa y copia del documento acreditativo de la situación legal de desempleo (en las Fuerzas Armadas, el BOD de finalización del compromiso o el certificado de cese). Si el SEPE lo pide, copia de los documentos oficiales de cotización y salarios. En caso de fuerza mayor basta cualquier medio de prueba admitido en derecho." : ""].filter(Boolean).forEach(function (t) { text("- " + t, { size: 9, indent: 6, after: 1 }); });
     y -= 4;
+    if (R === "ingr") { return await doc.save(); }
     head("Ayudas del Estado (solo consulta)");
     text("No es de la guía. Cada persona debe comprobar su caso en el SEPE, en la Seguridad Social o en su oficina de empleo. Cifras de 2026, comprobadas el 14/11/2026.", { size: 8.5, color: GREY, after: 2 });
     ["Prestación por desempleo: 70 % los primeros 180 días y 60 % después; mínimo 560 o 749 euros y máximo 1.225, 1.400 o 1.575 euros.",
