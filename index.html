@@ -1597,7 +1597,7 @@ details.tsec[open] { margin-bottom: 8px; }
   var CHK = [
     /* ---- Antes de pedir nada ---- */
     { id: "requisitos", ph: "antes", f: ["r45"], k: "Comprueba que cumples los requisitos del RED", t: "Se adquiere voluntariamente al finalizar el compromiso de larga duración por cumplir la edad establecida (45 años) y acreditar al menos 18 años de servicio.", s: "Guía §9 · pág. 9", r: null },
-    { id: "decidir", ph: "antes", f: ["r45", "p45"], k: "Decide: RED o prima por servicios prestados", t: "Son incompatibles: quien finaliza el compromiso al cumplir la edad y obtiene la condición de RED no tiene derecho a la prima.", s: "Guía §10.4 · pág. 14", r: null },
+    { id: "decidir", ph: "antes", f: ["r45"], k: "Decide: RED o prima por servicios prestados", t: "Son incompatibles: quien finaliza el compromiso al cumplir la edad y obtiene la condición de RED no tiene derecho a la prima.", s: "Guía §10.4 · pág. 14", r: null },
     { id: "red", ph: "antes", f: ["r45"], k: "Presenta la solicitud para ser RED", t: "Se puede pedir desde que entra en vigor tu compromiso de larga duración. La guía recomienda cursarla con 3 meses de antelación a la finalización del compromiso, a través de la unidad de destino o de adscripción. Rellena el Anexo II: incluye la fecha en que cumples 45 años, tu residencia y la unidad de incorporación si te activan.", w: "Tu unidad de destino o de adscripción", a: "II", n: "Lo de poder pedirlo desde que entra en vigor el compromiso de larga duración es un dato facilitado para esta app, no de la guía. La guía (§9.1) solo recomienda hacerlo con 3 meses de antelación.", s: "Guía §9.1 · pág. 9", r: { d: 0 } },
     { id: "bod", ph: "antes", f: ["r45"], k: "Comprueba que se publica la resolución del RED en el BOD", t: "Se resuelve mediante una resolución publicada en el BOD, donde figuran las unidades de destino para incorporación en caso de activación y la Subdelegación de Defensa de la que pasas a depender.", s: "Guía §9.1 · pág. 9", r: null },
     { id: "trienios", ph: "antes", f: SALE, k: "Obtén tu certificado de trienios perfeccionados", t: "Se obtiene antes de la desvinculación en REPEMI, desde tu Portal Personal. Sirve para acreditar la antigüedad previa y sus efectos retributivos si accedes a puestos en empresas u organismos públicos. Allí puedes descargar también tu expediente personal, tu expediente académico y tu vida profesional. Si ya eres RED y no los tienes, pídelos a través de tu Subdelegación de Defensa.", w: "REPEMI, en tu Portal Personal", s: "Guía §8.1 · pág. 9", r: { d: 0 } },
@@ -2326,7 +2326,7 @@ details.tsec[open] { margin-bottom: 8px; }
   var MUST = [
     [PARO, "sepe", "Al SEPE lleva los dos papeles: el certificado de empresa y el BOD o certificado de cese."],
     [PARO, "fechas", "Pide el paro en los 15 días hábiles siguientes al cese."],
-    [["r45", "p45"], "red-o-prima", "Ser RED y cobrar la prima no son compatibles: decide antes."],
+    [["r45"], "red-o-prima", "Ser RED y cobrar la prima no son compatibles: decide antes."],
     [["r45"], "acreditacion", "Haz la acreditación de existencia en 2 meses y después cada año, en el mes de tu nacimiento."],
     [["r45"], "empleo-publico", "La asignación no se cobra con un empleo público: suspéndela con el Anexo III."],
     [["pet", "p45", "insuf"], "prima", "Tienes 4 años para pedir la prima por servicios prestados."],
