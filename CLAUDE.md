@@ -36,6 +36,9 @@ con `entry.372053091` = app («Guía de desvinculación»), `entry.2126165734` =
 ## Cola del buzón (v59)
 Si no hay conexión o falla el envío, la pregunta se guarda en `localStorage` (`bzajCola`, máximo 20) y se envía sola al volver la conexión (evento `online`, al abrir la app y al volver a ella). Funciones `bzEncolar`, `bzVaciar`, `bzEnviar`.
 
+## Buscador «Pregúntame» (v60)
+El buscador general (`gsearch`, índice `GIDX`) puntúa con MiniSearch (`lib/minisearch.min.js`, v7.2.0, MIT, servido desde la propia web y en la caché de `sw.js`). Índice `MSI` creado en `buildIdx()`; cada grupo de sinónimos (`SYN`/`expand`) cuenta una sola vez, con el mejor sinónimo, y la palabra escrita por la persona pesa x3. Al buscar se quitan las terminaciones de verbos (`msQ`). Las respuestas de `INTENTS`, el glosario y los avisos no cambian. Si la librería no carga, se usa la puntuación antigua (`score`). Batería de 79 frases: de 68 a 70 aciertos en primer lugar, de 72 a 73 entre las tres primeras.
+
 ## En cada versión nueva
 1. Subir `APP_VERSION` en index.html y `VERSION` en `sw.js`.
 2. Cambiar `NOV.id` y `NOV.items` en el script `/* novedades */` (lenguaje sencillo).
