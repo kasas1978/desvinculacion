@@ -1097,7 +1097,6 @@ details.tsec[open] { margin-bottom: 8px; }
   <a href="#ayuda" data-v="ayuda"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .6-1.5 1.2-1.5 2.5M12 17h.01"/></svg>Ayuda</a>
 </nav>
 
-<script src="pdf-lib.min.js" defer></script>
 <script src="lib/minisearch.min.js"></script>
 <script>
 /* date-fns 4.4.0 (MIT, © Sasha Koss y Lesha Koss; ver lib/date-fns/LICENSE.md): solo addDays, addMonths, addYears, addBusinessDays, isWeekend y differenceInCalendarDays. Va dentro de la página para no añadir una petición. */
@@ -2278,11 +2277,25 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
     var dl = t.getAttribute && t.getAttribute("data-dl");
     if (dl) { makePdf(dl, t); }
   });
+  /* pdf-lib (513 KB) solo se carga al pulsar un botón de PDF; el service worker ya lo guarda, así que va rápido y sin conexión */
+  var pdfLibP = null;
+  function cargarPdfLib() {
+    if (window.PDFLib) { return Promise.resolve(true); }
+    if (!pdfLibP) {
+      pdfLibP = new Promise(function (ok) {
+        var sc = document.createElement("script"); sc.src = "pdf-lib.min.js";
+        sc.onload = function () { ok(!!window.PDFLib); };
+        sc.onerror = function () { pdfLibP = null; ok(false); };
+        document.head.appendChild(sc);
+      });
+    }
+    return pdfLibP;
+  }
   function alert_(msg) { var el = document.getElementById("amsg"); if (el) { el.textContent = msg; el.hidden = false; } }
   async function makePdf(id, btn) {
     var a = SP.ANNEX.filter(function (x) { return x.id === id; })[0], msg = $("dm-" + id);
-    if (!window.PDFLib || !window.AnnexFill) { msg.textContent = "No se ha podido cargar el generador de PDF (necesita conexión la primera vez). Vuelve a abrir la app con internet."; return; }
     btn.disabled = true; msg.textContent = "Preparando el PDF…";
+    if (!(await cargarPdfLib()) || !window.AnnexFill) { btn.disabled = false; msg.textContent = "No se ha podido cargar el generador de PDF (necesita conexión la primera vez). Vuelve a abrir la app con internet."; return; }
     try {
       var vals = {}; Object.keys(S.forms).forEach(function (k) { vals[k] = S.forms[k]; });
       var notes = [], out = await window.AnnexFill.fillPdf(window.PDFLib, await pdfBytes(a.pdf), a, vals, notes);
@@ -2378,8 +2391,8 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
   document.addEventListener("click", async function (e) {
     var b = e.target.closest && e.target.closest("[data-schema]"); if (!b) { return; }
     var m = document.querySelector('[data-schemamsg="' + b.getAttribute("data-schema") + '"]');
-    if (!window.PDFLib || !window.AnnexFill) { if (m) { m.textContent = "No se ha podido cargar el generador de PDF (necesita conexión la primera vez)."; } return; }
     b.disabled = true; if (m) { m.textContent = "Preparando el PDF…"; }
+    if (!(await cargarPdfLib()) || !window.AnnexFill) { b.disabled = false; if (m) { m.textContent = "No se ha podido cargar el generador de PDF (necesita conexión la primera vez)."; } return; }
     try {
       var out = await buildSchema(), r = await saveFile(S.route === "r45" ? "Esquema-camino-a-RED.pdf" : "Esquema-desvinculacion.pdf", out, "application/pdf");
       avm(m, r === "ok" ? "PDF listo. Si no se ha guardado, vuelve a pulsar el botón." : (r === "declined" ? "Descarga cancelada." : "No se pudo guardar el PDF en este navegador."), r === "ok" ? "success" : (r === "declined" ? "info" : "error"));
@@ -2850,7 +2863,7 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 68;
+var APP_VERSION = 69;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -2928,7 +2941,7 @@ var APP_VERSION = 68;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-08-v68',items:['La app carga un poco más ligera: la librería de fechas va dentro de la propia página, sin pedir un archivo aparte. Los plazos y fechas salen igual que siempre.']};
+  var NOV={id:'2026-12-08-v69',items:['La app abre mucho más rápido: el generador de PDF solo se carga cuando pulsas un botón de PDF. Los anexos y el esquema salen igual, también sin conexión.','La app carga un poco más ligera: la librería de fechas va dentro de la propia página, sin pedir un archivo aparte. Los plazos y fechas salen igual que siempre.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;

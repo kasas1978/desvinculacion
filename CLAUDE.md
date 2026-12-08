@@ -12,7 +12,7 @@ No es oficial: basada en la Guía de desvinculación del Ministerio de Defensa (
 
 ## Archivos
 - `index.html`: toda la app. `anexos.json`: los PDF oficiales de los anexos (base64), se carga al generar un anexo.
-- `pdf-lib.min.js` (defer), `sw.js` (lista `ARCHIVOS` incluye `anexos.json`), `manifest.json`, iconos.
+- `pdf-lib.min.js` (se carga solo al pulsar un botón de PDF, con `cargarPdfLib()`; no lo vuelvas a poner en el `<head>`, pesa 513 KB), `sw.js` (lista `ARCHIVOS` incluye `anexos.json`), `manifest.json`, iconos.
 
 ## Estructura (desde la v35, 04/12/2026)
 Barra inferior de 6 pestañas: Inicio · Mis pasos (`#camino`) · Dinero · Papeles · Siendo RED (`#red`) · Ayuda.
