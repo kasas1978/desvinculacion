@@ -51,3 +51,6 @@ La letra Inter (variable, 100-900, subconjunto latino) se sirve desde `fonts/int
 `python3 -m http.server` y Playwright a 320 y 360 px, con y sin «A+ Letra grande»: sin errores de consola, enlaces internos válidos,
 nada se sale de la pantalla, botones de 44 px o más, texto oscuro (#1b1330) sobre naranja, anexo y PDF del esquema se descargan,
 funciona sin conexión, y una batería de frases en «Pregúntame».
+
+## Contador GoatCounter (v70)
+`kasas1978.goatcounter.com`: visitas `/desvinculacion` y evento `instalacion-desvinculacion` (una vez, `localStorage` `gcInstalada`). No cuenta los dispositivos con `noContar`.
