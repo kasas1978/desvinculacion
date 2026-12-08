@@ -77,6 +77,8 @@ a { color: var(--purple); }
 html.bigtext { font-size: 118%; }
 html.nohow #howto { display: none; }
 #profbar { min-height: 62px; }
+.micomp .btnrow { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+.micomp .btnrow .copy { margin-left: 0; }
 html.bigtext #profbar { min-height: 63px; }
 .fsbtn { flex-shrink: 0; font: inherit; font-size: 0.8rem; font-weight: 800; color: #fff; background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.45); border-radius: 10px; padding: 6px 10px; min-height: 44px; cursor: pointer; }
 .fsbtn[aria-pressed="true"] { background: #fff; color: #7b2cbf; }
@@ -443,6 +445,10 @@ details.tsec[open] { margin-bottom: 8px; }
     <label class="dl" for="cld-1">Fecha en que termina (la del cese)</label><input class="fld dt" type="date" id="cld-1">
     <label class="dl" for="fs-1">Festivos de tu comunidad o localidad (opcional)</label><input class="fld fs" type="text" id="fs-1" placeholder="Ej. 19/03, 24/06" autocomplete="off">
     <p class="note">La app lo usa para enseñarte solo lo que te toca, calcular tus plazos y avisarte al abrirla de los que venzan en 10 días o menos (con la app cerrada no avisa). Los festivos solo cuentan para los 15 días hábiles del paro; escríbelos como día/mes, separados por comas. Todo se guarda solo en este navegador.</p>
+      <h3 style="margin:14px 0 4px;font-size:1rem">Copia de seguridad</h3>
+    <p class="note">Tus datos solo están en este navegador: si cambias de móvil o borras los datos del navegador, se pierden. La copia guarda todos tus perfiles (motivo, fecha, festivos, pasos marcados y lo escrito en los anexos). Lleva tus datos personales, así que guárdala en un sitio seguro.</p>
+    <div class="btnrow"><button class="copy" type="button" id="bksave">💾 Guardar copia</button><button class="copy" type="button" id="bkload">📂 Recuperar copia</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
+    <p class="note" id="bkmsg" role="status"></p>
   </details>
   <div id="slot1" style="display:flex;flex-direction:column;gap:16px"></div>
   <section class="card" id="must"></section>
@@ -1925,6 +1931,73 @@ details.tsec[open] { margin-bottom: 8px; }
     if (e.key === "Enter" && e.target.id === "pname") { var b = $("pcreate") || $("prdo"); if (b) { b.click(); } }
   });
 
+  /* ---------------- COPIA DE SEGURIDAD DE «MI COMPROMISO» ---------------- */
+  var BKK = /^[A-Za-z0-9_.-]{1,40}$/;
+  function bkMsg(t, bad) { var m = $("bkmsg"); m.textContent = t; m.style.color = bad ? "var(--bad)" : "var(--ink)"; }
+  function bkRead(p) {
+    var g = function (k) { return store("p:" + p.id + ":" + k); }, o = { id: p.id, name: p.name, cld: g("cld") || "", route: g("route") === null ? "r45" : g("route"), fest: g("fest") || "", chk: {}, forms: {} };
+    try { o.chk = JSON.parse(g("chk") || "{}") || {}; } catch (e) { o.chk = {}; }
+    try { o.forms = JSON.parse(g("forms") || "{}") || {}; } catch (e2) { o.forms = {}; }
+    return o;
+  }
+  function bkVacio(o) { return !o.cld && !o.fest && !Object.keys(o.chk).length && !Object.keys(o.forms).length; }
+  function bkClean(p) {
+    if (!p || typeof p !== "object" || typeof p.id !== "string" || !/^[A-Za-z0-9_-]{1,24}$/.test(p.id)) { return null; }
+    var o = { id: p.id, name: (typeof p.name === "string" && p.name.trim() ? p.name.trim() : "Perfil recuperado").slice(0, 30), cld: "", route: "r45", fest: "", chk: {}, forms: {} };
+    var pd = typeof p.cld === "string" && /^\d{4}-\d{2}-\d{2}$/.test(p.cld) ? parseD(p.cld) : null;
+    if (pd && pd.getFullYear() === +p.cld.slice(0, 4) && pd.getMonth() === +p.cld.slice(5, 7) - 1 && pd.getDate() === +p.cld.slice(8, 10)) { o.cld = p.cld; }
+    if (typeof p.route === "string" && ROUTES.some(function (r) { return r[0] === p.route; })) { o.route = p.route; }
+    if (typeof p.fest === "string") { o.fest = p.fest.slice(0, 200); }
+    if (p.chk && typeof p.chk === "object") { Object.keys(p.chk).forEach(function (k) { if (BKK.test(k) && typeof p.chk[k] === "boolean") { o.chk[k] = p.chk[k]; } }); }
+    if (p.forms && typeof p.forms === "object") { Object.keys(p.forms).forEach(function (k) { var v = p.forms[k]; if (BKK.test(k) && (typeof v === "boolean" || typeof v === "number" || (typeof v === "string" && v.length <= 500))) { o.forms[k] = v; } }); }
+    return o;
+  }
+  function bkWrite(id, o) {
+    store("p:" + id + ":cld", o.cld); store("p:" + id + ":route", o.route); store("p:" + id + ":fest", o.fest);
+    store("p:" + id + ":chk", JSON.stringify(o.chk)); store("p:" + id + ":forms", JSON.stringify(o.forms));
+  }
+  $("bksave").addEventListener("click", function () {
+    var lista = profiles.map(bkRead);
+    if (lista.every(bkVacio)) { bkMsg("Aún no hay nada que guardar: pon primero tu fecha o marca algún paso."); return; }
+    var h = new Date(), hoy = h.getFullYear() + "-" + ("0" + (h.getMonth() + 1)).slice(-2) + "-" + ("0" + h.getDate()).slice(-2);
+    saveFile("copia-desvinculacion-" + hoy + ".json", JSON.stringify({ app: "desvinculacion", tipo: "compromiso", version: 1, fecha: hoy, perfiles: lista }, null, 1), "application/json").then(function (r) {
+      bkMsg(r === "ok" ? "Copia descargada. Guárdala en tu móvil o en la nube." : r === "declined" ? "No se ha guardado el archivo." : "No se ha podido descargar la copia.", r !== "ok");
+    });
+  });
+  $("bkload").addEventListener("click", function () { $("bkfile").click(); });
+  $("bkfile").addEventListener("change", function () {
+    var input = this, f = input.files && input.files[0];
+    if (!f) { return; }
+    if (f.size > 2000000) { bkMsg("Ese archivo es demasiado grande para ser una copia de esta app.", true); input.value = ""; return; }
+    var lector = new FileReader();
+    lector.onload = function () {
+      try {
+        var d = JSON.parse(lector.result);
+        if (!d || d.app !== "desvinculacion" || d.tipo !== "compromiso" || !Array.isArray(d.perfiles)) { throw new Error("no es copia"); }
+        var nuevos = d.perfiles.slice(0, 10).map(bkClean).filter(Boolean);
+        if (!nuevos.length) { throw new Error("vacía"); }
+        var add = 0, fill = 0, cop = 0, same = 0, lleno = false;
+        nuevos.forEach(function (q, i) {
+          var ex = profiles.filter(function (p) { return p.id === q.id; })[0];
+          if (!ex) { if (profiles.length >= 20) { lleno = true; return; } profiles.push({ id: q.id, name: q.name }); bkWrite(q.id, q); add++; return; }
+          var loc = bkRead(ex);
+          if (JSON.stringify([loc.cld, loc.route, loc.fest, loc.chk, loc.forms]) === JSON.stringify([q.cld, q.route, q.fest, q.chk, q.forms])) { same++; }
+          else if (bkVacio(loc)) { ex.name = q.name; bkWrite(q.id, q); fill++; }
+          else if (profiles.length >= 20) { lleno = true; }
+          else { var nid = "p" + Date.now().toString(36) + i; profiles.push({ id: nid, name: (q.name.slice(0, 22) + " (copia)") }); bkWrite(nid, q); cop++; }
+        });
+        saveProfiles(); pmode = ""; loadState(); refresh(); renderAnexos();
+        var tot = add + fill + cop;
+        bkMsg(tot ? "Recuperado" + (tot === 1 ? " 1 perfil" : "s " + tot + " perfiles") + (cop ? " (" + cop + " con «(copia)» en el nombre, para no pisar tus datos actuales)" : "") + ". Elígelo arriba en «Perfil»." + (lleno ? " Algunos no caben: el máximo es de 20 perfiles." : "")
+          : lleno ? "No caben más perfiles: el máximo es de 20. Borra alguno y repite." : "Esa copia no tenía nada nuevo: ya lo tienes todo.", false);
+      } catch (e) {
+        bkMsg("Ese archivo no es una copia válida de esta app.", true);
+      }
+      input.value = "";
+    };
+    lector.readAsText(f);
+  });
+
   /* ---------------- CONTACTOS ---------------- */
   var CT = [
     ["monper.militares@mde.es", "Copia urgente de la instancia de suspensión de la asignación y del contrato (Anexo III)", "Guía §9.9 · pág. 12"],
@@ -2772,7 +2845,7 @@ details.tsec[open] { margin-bottom: 8px; }
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 64;
+var APP_VERSION = 65;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -2850,7 +2923,7 @@ var APP_VERSION = 64;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-08-v64',items:['La app ya no «salta» al abrirla: el contenido se queda quieto mientras carga, así no pulsas sin querer otra cosa.','La ventana de novedades se anuncia mejor a quien usa lector de pantalla.','Quien ya cerró «¿Cómo se usa esta guía?» o usa la letra grande lo ve así desde el primer momento, sin parpadeos.']};
+  var NOV={id:'2026-12-08-v65',items:['Nueva copia de seguridad en «Mi compromiso»: «Guardar copia» descarga un archivo con tus perfiles, tu fecha, tus pasos marcados y lo escrito en los anexos, y «Recuperar copia» lo vuelve a poner. Así no lo pierdes si cambias de móvil o borras los datos del navegador.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
