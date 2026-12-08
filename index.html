@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://docs.google.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Guía no oficial de desvinculación para tropa y marinería: pasos, plazos, dinero, papeles y ayudas al terminar el compromiso de larga duración.">
+<script>try{var d=document.documentElement;if(localStorage.getItem("bigtext")==="1")d.classList.add("bigtext");if(localStorage.getItem("howto")==="1")d.classList.add("nohow")}catch(e){}</script>
 <meta name="theme-color" content="#12151f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -73,6 +75,9 @@ a { color: var(--purple); }
 .bigbtn { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--orange-ink); background: var(--orange); border-radius: 18px; padding: 20px 18px; }
 .bigbtn.p { background: var(--grad-a); color: #fff; }
 html.bigtext { font-size: 118%; }
+html.nohow #howto { display: none; }
+#profbar { min-height: 62px; }
+html.bigtext #profbar { min-height: 63px; }
 .fsbtn { flex-shrink: 0; font: inherit; font-size: 0.8rem; font-weight: 800; color: #fff; background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.45); border-radius: 10px; padding: 6px 10px; min-height: 44px; cursor: pointer; }
 .fsbtn[aria-pressed="true"] { background: #fff; color: #7b2cbf; }
 .top { padding-top: max(12px, env(safe-area-inset-top, 0px)); padding-bottom: 10px; text-align: left; }
@@ -389,7 +394,8 @@ details.tsec[open] { margin-bottom: 8px; }
 </style>
 <style>html{background:#12151f}</style>
 </head>
-<body>
+<body data-view="inicio">
+<div id="ia-slot" style="min-height:44px"></div>
 <header class="top">
   <div class="toprow">
     <h1>Guía de desvinculación</h1>
@@ -405,7 +411,7 @@ details.tsec[open] { margin-bottom: 8px; }
 <!-- ============ INICIO ============ -->
 <section class="view" id="v-inicio">
   <div class="big"><a class="bigbtn p" href="#indice"><b>Índice de la app</b><span>Todas las secciones en una lista, para ir directo a la que buscas</span></a></div>
-  <section class="card howto" id="howto" hidden>
+  <section class="card howto" id="howto">
     <h2>¿Cómo se usa esta guía?</h2>
     <ol class="ol-how">
       <li><b>Dinos cómo termina tu compromiso</b> en «Mi compromiso», aquí abajo, y la fecha. Así ves solo lo que te toca y tus plazos.</li>
@@ -2751,7 +2757,7 @@ details.tsec[open] { margin-bottom: 8px; }
   $("totop").addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
   /* ---------------- AYUDA Y LETRA GRANDE ---------------- */
   function setBig(on) { document.documentElement.classList.toggle("bigtext", on); $("fsbtn").setAttribute("aria-pressed", on ? "true" : "false"); }
-  function showHowto(on) { $("howto").hidden = !on; }
+  function showHowto(on) { document.documentElement.classList.remove("nohow"); $("howto").hidden = !on; }
   setBig(store("bigtext") === "1");
   showHowto(store("howto") !== "1");
   $("fsbtn").addEventListener("click", function () { var on = !document.documentElement.classList.contains("bigtext"); setBig(on); store("bigtext", on ? "1" : "0"); });
@@ -2766,7 +2772,7 @@ details.tsec[open] { margin-bottom: 8px; }
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 63;
+var APP_VERSION = 64;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -2814,7 +2820,7 @@ var APP_VERSION = 63;
   + '<h3>🤖 Android (Chrome)</h3><ol><li>Abre la app en <b>Chrome</b>.</li><li>Pulsa el menú <b>⋮</b> (arriba a la derecha).</li><li>Elige <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</li><li>Confirma con <b>Instalar</b>.</li></ol>'
   + '<h3>🍎 iPhone y iPad (Safari)</h3><ol><li>Abre la app en <b>Safari</b> (no desde WhatsApp ni Telegram).</li><li>Pulsa <b>Compartir</b> (cuadrado con flecha hacia arriba).</li><li>Elige <b>Añadir a pantalla de inicio</b>.</li><li>Pulsa <b>Añadir</b>.</li></ol>'
   + '<button id="ia-x" type="button">Cerrar</button></div>';
-  document.body.insertBefore(b, document.body.firstChild); document.body.appendChild(o);
+  var sl = document.getElementById('ia-slot'); if (sl) { sl.appendChild(b); } else { document.body.insertBefore(b, document.body.firstChild); } document.body.appendChild(o);
   var dp = null, go = o.querySelector('#ia-go');
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); dp = e; go.style.display = 'block'; });
   go.onclick = function(){ if (dp) { dp.prompt(); dp = null; go.style.display = 'none'; o.classList.remove('on'); } };
@@ -2844,13 +2850,13 @@ var APP_VERSION = 63;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-08-v63',items:['La app pide al móvil que no borre tus datos guardados (tu compromiso, tus pasos marcados) si se queda sin espacio.','Mejoras para lectores de pantalla: el botón de letra grande y la barra de pasos hechos se anuncian mejor.','La letra de la app ya viene incluida en la propia web: se ve igual aunque no tengas conexión y no se pide nada a Google.','El buscador «Pregúntame» entiende mejor lo que escribes: tolera faltas de ortografía y palabras a medias, y encuentra más resultados.','«Pregúntanos» ya no pierde tu pregunta si no tienes cobertura: se guarda en el móvil y se envía sola cuando vuelve la conexión.','En «Mis pasos» ya solo ves los pasos que te tocan según cómo termina tu compromiso. Por ejemplo, si no pides ser RED no ves los pasos del RED ni el de decidir entre RED y prima.','«Otra causa» se separa en dos: pasar a militar de carrera, de complemento o permanente (sigues en las FAS) y pérdida de nacionalidad, sanción o condena.']};
+  var NOV={id:'2026-12-08-v64',items:['La app ya no «salta» al abrirla: el contenido se queda quieto mientras carga, así no pulsas sin querer otra cosa.','La ventana de novedades se anuncia mejor a quien usa lector de pantalla.','Quien ya cerró «¿Cómo se usa esta guía?» o usa la letra grande lo ve así desde el primer momento, sin parpadeos.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
   setTimeout(function(){
     var o=document.createElement('div');
-    o.setAttribute('role','dialog');
+    o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Novedades');
     o.style.cssText='position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:16px';
     var li=NOV.items.map(function(t){return '<li style="margin:6px 0">'+t+'</li>'}).join('');
     o.innerHTML='<div style="background:#1f2937;color:#fff;border:2px solid #f97316;border-radius:16px;max-width:420px;width:100%;max-height:88vh;overflow:auto;padding:18px;font:15px/1.45 system-ui,-apple-system,Roboto,sans-serif"><h2 style="margin:0 0 8px;font-size:20px">🆕 Novedades</h2><p style="margin:0 0 6px;color:#d1d5db">Se ha actualizado la app. Esto es lo nuevo:</p><ul style="margin:0;padding-left:20px">'+li+'</ul><button type="button" style="width:100%;margin-top:14px;background:#f97316;color:#111;border:0;border-radius:12px;padding:12px;font:700 16px system-ui,sans-serif;cursor:pointer">Entendido</button></div>';
