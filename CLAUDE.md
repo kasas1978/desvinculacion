@@ -33,6 +33,9 @@ Formulario de Google común a las apps (cuenta de Gmail aparte del propietario).
 `https://docs.google.com/forms/d/e/1FAIpQLSc4XzfWEud9PoLEq25ov28etiHOUCStXFGeSAMMOui0YPuqNQ/formResponse`
 con `entry.372053091` = app («Guía de desvinculación»), `entry.2126165734` = pregunta, `entry.192458388` = correo opcional.
 
+## Cola del buzón (v59)
+Si no hay conexión o falla el envío, la pregunta se guarda en `localStorage` (`bzajCola`, máximo 20) y se envía sola al volver la conexión (evento `online`, al abrir la app y al volver a ella). Funciones `bzEncolar`, `bzVaciar`, `bzEnviar`.
+
 ## En cada versión nueva
 1. Subir `APP_VERSION` en index.html y `VERSION` en `sw.js`.
 2. Cambiar `NOV.id` y `NOV.items` en el script `/* novedades */` (lenguaje sencillo).

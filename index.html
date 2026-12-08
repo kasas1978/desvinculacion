@@ -1066,7 +1066,7 @@ details.tsec[open] { margin-bottom: 8px; }
       <li>Los meses y los años se suman o se restan a la fecha de fin del compromiso (3 meses antes, 2 meses después, 4 años después, etc.).</li>
       <li>Los 15 días hábiles del paro no cuentan sábados, domingos ni festivos (art. 30.2 de la Ley 39/2015, que cita la guía). La app descuenta los festivos nacionales: 1 y 6 de enero, Viernes Santo, 1 de mayo, 15 de agosto, 12 de octubre, 1 de noviembre, 6 y 8 de diciembre y 25 de diciembre. Los festivos de tu comunidad o localidad los añades tú. No contempla los festivos que se trasladan al lunes.</li>
       <li>Las fechas son orientativas. El SEPE y tu Mando de Personal tienen la última palabra.</li>
-      <li>Si usas «Pregúntanos», tu pregunta (y tu correo, si lo dejas) se envía a un formulario de Google de los responsables de la app. El correo solo se usa para contestarte y se borra después.</li>
+      <li>Si usas «Pregúntanos», tu pregunta (y tu correo, si lo dejas) se envía a un formulario de Google de los responsables de la app; si no hay cobertura, se guarda en tu móvil hasta poder enviarla. El correo solo se usa para contestarte y se borra después.</li>
       <li>Los perfiles, la fecha, el motivo de fin, los pasos marcados y los datos de los anexos se guardan solo en este navegador y no se envían a ningún sitio. Si borras los datos del navegador se pierden.</li>
     </ul>
   </section>
@@ -2658,6 +2658,24 @@ details.tsec[open] { margin-bottom: 8px; }
 
   /* ---------------- BUZÓN DE PREGUNTAS (formulario de Google) ---------------- */
   var BZ_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc4XzfWEud9PoLEq25ov28etiHOUCStXFGeSAMMOui0YPuqNQ/formResponse", BZ_APP = "Guía de desvinculación";
+  /* cola de reenvío: sin conexión la pregunta se guarda en el móvil y se envía sola al volver la cobertura */
+  var BZ_K = "bzajCola", bzBusy = false;
+  function bzLeer() { try { var x = JSON.parse(localStorage.getItem(BZ_K) || "[]"); return Array.isArray(x) ? x : []; } catch (e) { return []; } }
+  function bzEscribir(x) { try { if (x.length) { localStorage.setItem(BZ_K, JSON.stringify(x)); } else { localStorage.removeItem(BZ_K); } return true; } catch (e) { return false; } }
+  function bzEncolar(it) { var c = bzLeer(); if (c.length >= 20) { c.shift(); } c.push({ t: it.t, m: it.m, f: Date.now() }); return bzEscribir(c); }
+  function bzEnviar(it) {
+    var body = new URLSearchParams();
+    body.append("entry.372053091", BZ_APP); body.append("entry.2126165734", it.t); body.append("entry.192458388", it.m || "");
+    return fetch(BZ_URL, { method: "POST", mode: "no-cors", body: body });
+  }
+  function bzVaciar() {
+    if (bzBusy || !navigator.onLine || !bzLeer().length) { return; }
+    bzBusy = true;
+    (function sig() {
+      var c = bzLeer(); if (!c.length) { bzBusy = false; return; }
+      bzEnviar(c[0]).then(function () { var r = bzLeer(); r.shift(); bzEscribir(r); sig(); }, function () { bzBusy = false; });
+    })();
+  }
   $("bzform").addEventListener("submit", function (e) {
     e.preventDefault();
     var q = $("bzq").value.trim(), m = $("bzm").value.trim(), msg = $("bzmsg"), btn = $("bzsend");
@@ -2665,17 +2683,21 @@ details.tsec[open] { margin-bottom: 8px; }
     if (q.length < 5) { msg.className = "note err-msg"; msg.textContent = "Escribe tu pregunta."; $("bzq").focus(); return; }
     if (m && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { msg.className = "note err-msg"; msg.textContent = "Revisa el correo o déjalo vacío."; $("bzm").focus(); return; }
     if (!$("bzok").checked) { msg.className = "note err-msg"; msg.textContent = "Marca la casilla del aviso para enviar."; return; }
-    if (!navigator.onLine) { msg.className = "note err-msg"; msg.textContent = "No tienes conexión. Tu pregunta sigue escrita: envíala cuando tengas cobertura."; return; }
-    var body = new URLSearchParams();
-    body.append("entry.372053091", BZ_APP); body.append("entry.2126165734", q); body.append("entry.192458388", m);
+    function limpiar() { $("bzq").value = ""; $("bzm").value = ""; $("bzok").checked = false; }
+    function guardar() {
+      if (!bzEncolar({ t: q, m: m })) { msg.className = "note err-msg"; msg.textContent = "No se ha podido guardar en el móvil. Tu pregunta sigue escrita: inténtalo de nuevo en un rato."; return; }
+      msg.className = "note ok-msg"; msg.textContent = "Sin conexión: tu pregunta queda guardada en este móvil y se enviará sola cuando vuelva la cobertura."; limpiar();
+    }
+    if (!navigator.onLine) { guardar(); return; }
     btn.disabled = true; msg.textContent = "Enviando…";
-    fetch(BZ_URL, { method: "POST", mode: "no-cors", body: body }).then(function () {
+    bzEnviar({ t: q, m: m }).then(function () {
       msg.className = "note ok-msg"; msg.textContent = "Recibido, gracias. " + (m ? "Te contestaremos a tu correo." : "Si se repite, añadiremos la respuesta a la app.");
-      $("bzq").value = ""; $("bzm").value = ""; $("bzok").checked = false;
-    }, function () {
-      msg.className = "note err-msg"; msg.textContent = "No se ha podido enviar. Tu pregunta sigue escrita: inténtalo de nuevo en un rato.";
-    }).then(function () { btn.disabled = false; });
+      limpiar(); bzVaciar();
+    }, guardar).then(function () { btn.disabled = false; });
   });
+  bzVaciar();
+  window.addEventListener("online", bzVaciar);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { bzVaciar(); } });
 
   /* ---------------- NAVEGACIÓN ---------------- */
   var VIEWS = ["inicio", "camino", "dinero", "papeles", "red", "ayuda", "guia", "aviso", "indice"];
@@ -2724,7 +2746,7 @@ details.tsec[open] { margin-bottom: 8px; }
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 58;
+var APP_VERSION = 59;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -2798,7 +2820,7 @@ var APP_VERSION = 58;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-07-v58',items:['En «Mis pasos» ya solo ves los pasos que te tocan según cómo termina tu compromiso. Por ejemplo, si no pides ser RED no ves los pasos del RED ni el de decidir entre RED y prima.','«Otra causa» se separa en dos: pasar a militar de carrera, de complemento o permanente (sigues en las FAS) y pérdida de nacionalidad, sanción o condena.']};
+  var NOV={id:'2026-12-08-v59',items:['«Pregúntanos» ya no pierde tu pregunta si no tienes cobertura: se guarda en el móvil y se envía sola cuando vuelve la conexión.','En «Mis pasos» ya solo ves los pasos que te tocan según cómo termina tu compromiso. Por ejemplo, si no pides ser RED no ves los pasos del RED ni el de decidir entre RED y prima.','«Otra causa» se separa en dos: pasar a militar de carrera, de complemento o permanente (sigues en las FAS) y pérdida de nacionalidad, sanción o condena.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
