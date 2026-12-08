@@ -1826,6 +1826,8 @@ details.tsec[open] { margin-bottom: 8px; }
       '<p class="note" id="icsmsg"></p><textarea id="icsta" hidden readonly aria-label="Contenido del archivo .ics"></textarea>' +
       '<h3>O añade cada fecha en Google Calendar</h3><div class="cal">' + (ev.length ? ev.map(function (x) { return '<div class="ev"><b>' + fdate(x.due) + '</b><span>' + esc(x.c.k) + '</span><a href="' + gcal(x) + '" target="_blank" rel="noopener noreferrer">Añadir</a></div>'; }).join("") : '<p class="note">No hay plazos con fecha pendientes.</p>') + '</div>');
   }
+  /* aviso breve (Notyf); si no cargan los avisos, se escribe en el hueco de texto de siempre */
+  function avm(el, t, tipo) { toast(t, tipo || "success", 0, function (x) { if (el) { el.textContent = x; } }); }
   async function saveFile(name, data, mime) {
     try {
       if (window.claude && window.claude.use) {
@@ -1845,11 +1847,11 @@ details.tsec[open] { margin-bottom: 8px; }
       function show(m) { ta.hidden = false; ta.value = ics; ta.focus(); ta.select(); msg.textContent = m; }
       if (t.id === "icsdl") {
         saveFile("plazos-desvinculacion.ics", ics, "text/calendar").then(function (r) {
-          msg.textContent = r === "ok" ? "Si no se ha descargado nada, usa «Copiar el archivo .ics» o los enlaces de Google Calendar." : (r === "declined" ? "Descarga cancelada." : "");
+          if (r !== "fail") { avm(msg, r === "ok" ? "Si no se ha descargado nada, usa «Copiar el archivo .ics» o los enlaces de Google Calendar." : "Descarga cancelada.", "info"); }
           if (r === "fail") { show("No se pudo descargar. El contenido está seleccionado abajo: cópialo y guárdalo como archivo .ics."); }
         });
       } else {
-        try { navigator.clipboard.writeText(ics).then(function () { msg.textContent = "Copiado. Pégalo en un archivo de texto y guárdalo con extensión .ics."; }, function () { show("No se pudo copiar. Copia el texto seleccionado abajo."); }); } catch (err2) { show("No se pudo copiar. Copia el texto seleccionado abajo."); }
+        try { navigator.clipboard.writeText(ics).then(function () { avm(msg, "Copiado. Pégalo en un archivo de texto y guárdalo con extensión .ics."); }, function () { show("No se pudo copiar. Copia el texto seleccionado abajo."); }); } catch (err2) { show("No se pudo copiar. Copia el texto seleccionado abajo."); }
       }
     }
     if (t.id === "toggleall") { e.preventDefault(); showAll = !showAll; refresh(); }
@@ -1933,7 +1935,7 @@ details.tsec[open] { margin-bottom: 8px; }
 
   /* ---------------- COPIA DE SEGURIDAD DE «MI COMPROMISO» ---------------- */
   var BKK = /^[A-Za-z0-9_.-]{1,40}$/;
-  function bkMsg(t, bad) { var m = $("bkmsg"); m.textContent = t; m.style.color = bad ? "var(--bad)" : "var(--ink)"; }
+  function bkMsg(t, bad) { $("bkmsg").textContent = ""; avm($("bkmsg"), t, bad === true ? "error" : (bad === "info" ? "info" : "success")); }
   function bkRead(p) {
     var g = function (k) { return store("p:" + p.id + ":" + k); }, o = { id: p.id, name: p.name, cld: g("cld") || "", route: g("route") === null ? "r45" : g("route"), fest: g("fest") || "", chk: {}, forms: {} };
     try { o.chk = JSON.parse(g("chk") || "{}") || {}; } catch (e) { o.chk = {}; }
@@ -1958,10 +1960,10 @@ details.tsec[open] { margin-bottom: 8px; }
   }
   $("bksave").addEventListener("click", function () {
     var lista = profiles.map(bkRead);
-    if (lista.every(bkVacio)) { bkMsg("Aún no hay nada que guardar: pon primero tu fecha o marca algún paso."); return; }
+    if (lista.every(bkVacio)) { bkMsg("Aún no hay nada que guardar: pon primero tu fecha o marca algún paso.", "info"); return; }
     var h = new Date(), hoy = h.getFullYear() + "-" + ("0" + (h.getMonth() + 1)).slice(-2) + "-" + ("0" + h.getDate()).slice(-2);
     saveFile("copia-desvinculacion-" + hoy + ".json", JSON.stringify({ app: "desvinculacion", tipo: "compromiso", version: 1, fecha: hoy, perfiles: lista }, null, 1), "application/json").then(function (r) {
-      bkMsg(r === "ok" ? "Copia descargada. Guárdala en tu móvil o en la nube." : r === "declined" ? "No se ha guardado el archivo." : "No se ha podido descargar la copia.", r !== "ok");
+      bkMsg(r === "ok" ? "Copia descargada. Guárdala en tu móvil o en la nube." : r === "declined" ? "No se ha guardado el archivo." : "No se ha podido descargar la copia.", r === "ok" ? false : (r === "declined" ? "info" : true));
     });
   });
   $("bkload").addEventListener("click", function () { $("bkfile").click(); });
@@ -1989,7 +1991,7 @@ details.tsec[open] { margin-bottom: 8px; }
         saveProfiles(); pmode = ""; loadState(); refresh(); renderAnexos();
         var tot = add + fill + cop;
         bkMsg(tot ? "Recuperado" + (tot === 1 ? " 1 perfil" : "s " + tot + " perfiles") + (cop ? " (" + cop + " con «(copia)» en el nombre, para no pisar tus datos actuales)" : "") + ". Elígelo arriba en «Perfil»." + (lleno ? " Algunos no caben: el máximo es de 20 perfiles." : "")
-          : lleno ? "No caben más perfiles: el máximo es de 20. Borra alguno y repite." : "Esa copia no tenía nada nuevo: ya lo tienes todo.", false);
+          : lleno ? "No caben más perfiles: el máximo es de 20. Borra alguno y repite." : "Esa copia no tenía nada nuevo: ya lo tienes todo.", "info");
       } catch (e) {
         bkMsg("Ese archivo no es una copia válida de esta app.", true);
       }
@@ -2011,12 +2013,12 @@ details.tsec[open] { margin-bottom: 8px; }
   $("p90").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-copy]"); if (!b) { return; }
     var v = b.getAttribute("data-copy"), m = $("p90msg");
-    try { navigator.clipboard.writeText(v).then(function () { m.textContent = "Copiado: " + v; }, function () { m.textContent = "No se pudo copiar. Selecciona el texto a mano: " + v; }); } catch (err) { m.textContent = "No se pudo copiar. Selecciona el texto a mano: " + v; }
+    try { navigator.clipboard.writeText(v).then(function () { avm(m, "Copiado: " + v); }, function () { avm(m, "No se pudo copiar. Selecciona el texto a mano: " + v, "error"); }); } catch (err) { avm(m, "No se pudo copiar. Selecciona el texto a mano: " + v, "error"); }
   });
   $("contacts").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-copy]"); if (!b) { return; }
     var v = b.getAttribute("data-copy"), m = $("ctmsg");
-    try { navigator.clipboard.writeText(v).then(function () { m.textContent = "Copiado: " + v; }, function () { m.textContent = "No se pudo copiar. Selecciona el texto a mano: " + v; }); } catch (err) { m.textContent = "No se pudo copiar. Selecciona el texto a mano: " + v; }
+    try { navigator.clipboard.writeText(v).then(function () { avm(m, "Copiado: " + v); }, function () { avm(m, "No se pudo copiar. Selecciona el texto a mano: " + v, "error"); }); } catch (err) { avm(m, "No se pudo copiar. Selecciona el texto a mano: " + v, "error"); }
   });
 
   /* ---------------- GUÍA COMPLETA (versión V.10.6, 15/07/2026) ---------------- */
@@ -2283,7 +2285,7 @@ details.tsec[open] { margin-bottom: 8px; }
       var notes = [], out = await window.AnnexFill.fillPdf(window.PDFLib, await pdfBytes(a.pdf), a, vals, notes);
       var who = (vals.nombre || "").replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30);
       var r = await saveFile(a.file + (who ? "-" + who : "") + ".pdf", out, "application/pdf");
-      msg.textContent = r === "ok" ? "PDF listo. Si no se ha guardado, vuelve a pulsar el botón." : (r === "declined" ? "Descarga cancelada." : "No se pudo guardar el PDF en este navegador.");
+      avm(msg, r === "ok" ? "PDF listo. Si no se ha guardado, vuelve a pulsar el botón." : (r === "declined" ? "Descarga cancelada." : "No se pudo guardar el PDF en este navegador."), r === "ok" ? "success" : (r === "declined" ? "info" : "error"));
     } catch (err) { msg.textContent = "No se pudo generar el PDF: " + (err && err.message ? err.message : err); }
     btn.disabled = false;
   }
@@ -2377,7 +2379,7 @@ details.tsec[open] { margin-bottom: 8px; }
     b.disabled = true; if (m) { m.textContent = "Preparando el PDF…"; }
     try {
       var out = await buildSchema(), r = await saveFile(S.route === "r45" ? "Esquema-camino-a-RED.pdf" : "Esquema-desvinculacion.pdf", out, "application/pdf");
-      if (m) { m.textContent = r === "ok" ? "PDF listo. Si no se ha guardado, vuelve a pulsar el botón." : (r === "declined" ? "Descarga cancelada." : "No se pudo guardar el PDF en este navegador."); }
+      avm(m, r === "ok" ? "PDF listo. Si no se ha guardado, vuelve a pulsar el botón." : (r === "declined" ? "Descarga cancelada." : "No se pudo guardar el PDF en este navegador."), r === "ok" ? "success" : (r === "declined" ? "info" : "error"));
     } catch (err) { if (m) { m.textContent = "No se pudo generar el PDF: " + (err && err.message ? err.message : err); } }
     b.disabled = false;
   });
@@ -2845,7 +2847,7 @@ details.tsec[open] { margin-bottom: 8px; }
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 65;
+var APP_VERSION = 66;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -2923,7 +2925,7 @@ var APP_VERSION = 65;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-08-v65',items:['Nueva copia de seguridad en «Mi compromiso»: «Guardar copia» descarga un archivo con tus perfiles, tu fecha, tus pasos marcados y lo escrito en los anexos, y «Recuperar copia» lo vuelve a poner. Así no lo pierdes si cambias de móvil o borras los datos del navegador.']};
+  var NOV={id:'2026-12-08-v66',items:['Nueva copia de seguridad en «Mi compromiso»: «Guardar copia» descarga un archivo con tus perfiles, tu fecha, tus pasos marcados y lo escrito en los anexos, y «Recuperar copia» lo vuelve a poner. Así no lo pierdes si cambias de móvil o borras los datos del navegador.','Los avisos cortos («Copiado», «PDF listo», «Copia descargada») ahora salen arriba como un cartelito que se quita solo, en vez de un texto que se queda debajo del botón.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
@@ -2938,18 +2940,45 @@ var APP_VERSION = 65;
   },700);
 })();
 </script>
+<!-- avisos breves (Notyf, MIT): se cargan la primera vez que hacen falta -->
+<script>
+(function(){
+  var P=null;
+  function carga(){
+    if(P)return P;
+    P=new Promise(function(ok,ko){
+      var st=document.createElement('style');
+      st.textContent='.notyf{padding-top:max(16px,env(safe-area-inset-top));font-family:inherit}.notyf__message{font-size:15px;font-weight:600;line-height:1.35}@media (prefers-reduced-motion:reduce){.notyf__toast,.notyf__ripple,.notyf__wrapper{animation:none!important;transition:none!important}}';
+      var l=document.createElement('link');l.rel='stylesheet';l.href='lib/notyf/notyf.min.css';
+      var s=document.createElement('script');s.src='lib/notyf/notyf.min.js';
+      s.onload=function(){try{ok(new Notyf({duration:3500,ripple:false,dismissible:true,position:{x:'center',y:'top'},types:[
+        {type:'success',background:'#166534',icon:false},
+        {type:'error',background:'#991b1b',icon:false,duration:6000},
+        {type:'info',background:'#1f2937',icon:false}]}))}catch(e){ko(e)}};
+      s.onerror=ko;document.head.appendChild(st);document.head.appendChild(l);document.head.appendChild(s);
+    });
+    P.catch(function(){P=null});
+    return P;
+  }
+  /* toast(texto, 'success'|'error'|'info', milisegundos, qué hacer si no cargan los avisos) */
+  window.toast=function(texto,tipo,ms,alt){
+    carga().then(function(n){var o={type:tipo||'success',message:texto};if(ms)o.duration=ms;n.open(o)},function(){if(alt)alt(texto)});
+  };
+  window.avisoApp=function(t){window.toast(t,'info',4000,function(x){alert(x)})};
+})();
+</script>
 <!-- Cloudflare Web Analytics (no cuenta los dispositivos del propietario) -->
 <script>
 (function(){
   var K='noContar',ls=window.localStorage,off=function(){try{return ls.getItem(K)==='1'}catch(e){return false}};
   function poner(v){try{v?ls.setItem(K,'1'):ls.removeItem(K)}catch(e){}}
   var q=location.search;
-  if(/[?&]yo=no\b/.test(q)){poner(false);alert('Este dispositivo vuelve a contar en las estadísticas.')}
-  else if(/[?&]yo\b/.test(q)){poner(true);alert('Este dispositivo ya no cuenta en las estadísticas.')}
+  if(/[?&]yo=no\b/.test(q)){poner(false);avisoApp('Este dispositivo vuelve a contar en las estadísticas.')}
+  else if(/[?&]yo\b/.test(q)){poner(true);avisoApp('Este dispositivo ya no cuenta en las estadísticas.')}
   var v=document.getElementById('ver'),n=0,t;
   if(v)v.addEventListener('click',function(){
     clearTimeout(t);t=setTimeout(function(){n=0},1500);
-    if(++n>=5){n=0;var x=!off();poner(x);alert(x?'Este dispositivo ya no cuenta en las estadísticas.':'Este dispositivo vuelve a contar en las estadísticas.')}
+    if(++n>=5){n=0;var x=!off();poner(x);avisoApp(x?'Este dispositivo ya no cuenta en las estadísticas.':'Este dispositivo vuelve a contar en las estadísticas.')}
   });
   if(off())return;
   var e=document.createElement('script');e.type='module';e.src='https://static.cloudflareinsights.com/beacon.min.js';
