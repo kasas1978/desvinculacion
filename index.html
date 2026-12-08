@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https://kasas1978.goatcounter.com data: blob:; connect-src 'self' https://docs.google.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https://kasas1978.goatcounter.com data: blob:; connect-src 'self' https://docs.google.com https://cloudflareinsights.com https://kasas1978.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Guía no oficial de desvinculación para tropa y marinería: pasos, plazos, dinero, papeles y ayudas al terminar el compromiso de larga duración.">
 <script>try{var d=document.documentElement;if(localStorage.getItem("bigtext")==="1")d.classList.add("bigtext");if(localStorage.getItem("howto")==="1")d.classList.add("nohow")}catch(e){}</script>
@@ -1085,6 +1085,7 @@ details.tsec[open] { margin-bottom: 8px; }
   </section>
 </section>
 
+<p id="vis" class="foot" hidden style="opacity:.8"></p>
 </main>
 
 <button type="button" class="totop" id="totop" hidden aria-label="Subir al principio">↑</button>
@@ -2863,7 +2864,7 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 70;
+var APP_VERSION = 71;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -2941,7 +2942,7 @@ var APP_VERSION = 70;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-09-v70',items:['Ahora se cuentan de forma anónima las visitas y cuántos dispositivos tienen la app instalada, sin datos personales.','La app abre mucho más rápido: el generador de PDF solo se carga cuando pulsas un botón de PDF. Los anexos y el esquema salen igual, también sin conexión.','La app carga un poco más ligera: la librería de fechas va dentro de la propia página, sin pedir un archivo aparte. Los plazos y fechas salen igual que siempre.']};
+  var NOV={id:'2026-12-09-v71',items:['Al final de la página se ve ahora, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada.','Ahora se cuentan de forma anónima las visitas y cuántos dispositivos tienen la app instalada, sin datos personales.','La app abre mucho más rápido: el generador de PDF solo se carga cuando pulsas un botón de PDF. Los anexos y el esquema salen igual, también sin conexión.','La app carga un poco más ligera: la librería de fechas va dentro de la propia página, sin pedir un archivo aparte. Los plazos y fechas salen igual que siempre.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
@@ -3009,5 +3010,17 @@ var APP_VERSION = 70;
 })();
 </script>
 <!-- End Cloudflare Web Analytics -->
+<script>
+// Contadores de visitas e instalaciones (GoatCounter); sin conexión muestra los últimos números guardados
+(function(){
+  var p=document.getElementById('vis');if(!p)return;
+  var D={v:'',i:''},B='https://kasas1978.goatcounter.com/counter/';
+  try{D.v=localStorage.getItem('gcVisitas')||'';D.i=localStorage.getItem('gcInst')||''}catch(e){}
+  function pinta(){var t=[];if(D.v)t.push('👁 '+D.v+' visitas');if(D.i)t.push('📲 '+D.i+' instalaciones');p.textContent=t.join(' · ');p.hidden=!t.length}
+  function pide(ruta,k,clave){fetch(B+ruta+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    if(!j||!j.count)return;D[k]=j.count;try{localStorage.setItem(clave,j.count)}catch(e){}pinta()}).catch(function(){})}
+  pinta();pide('%2Fdesvinculacion','v','gcVisitas');pide('instalacion-desvinculacion','i','gcInst');
+})();
+</script>
 </body>
 </html>
