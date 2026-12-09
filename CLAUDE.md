@@ -57,3 +57,6 @@ funciona sin conexión, y una batería de frases en «Pregúntame».
 
 ## Contadores visibles (v71)
 Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalaciones» leyendo `kasas1978.goatcounter.com/counter/<ruta>.json` (visitas = la ruta de la app; instalaciones = el evento `instalacion-<app>`). Necesita activar en GoatCounter > Settings «Allow adding visitor counts on your website». Los últimos números se guardan en `localStorage` (`gcVisitas`, `gcInst`) y no se muestra nada si falla. Leer el contador no suma visitas, así que la exclusión `noContar` no cambia. La Content-Security-Policy necesita `connect-src` con `https://kasas1978.goatcounter.com`: no la quites.
+
+## Guía de ayuda del ET 2026 (v75)
+Se añadieron datos de esa guía (Patronato 6 meses, ISFAS 30 días, TFM, número de la SS/TA1, armas, SAPROMIL 2 años) como notas `n` en los pasos, dos plazos con la etiqueta «Guía de ayuda del ET 2026» (`"ET"` en el 7.º campo de `PLAZOS`) y cuatro respuestas de `INTENTS`.
