@@ -410,6 +410,14 @@ details.tsec[open] { margin-bottom: 8px; }
 .tl { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 5px; font-size: 0.92rem; color: #d3d7e3; }
 .step.done .tl { color: var(--muted); }
 .xapp a{display:block;min-height:44px;padding:10px 12px;margin-top:8px;border-radius:10px;background:var(--field);border:1px solid var(--line);color:var(--ink);text-decoration:none}.xapp a b{display:block}.xapp a small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}.xapp button{min-height:44px;padding:0 16px;border-radius:10px;background:var(--orange);color:#1b1330;border:0;font:inherit;font-weight:800;cursor:pointer}.xapp p{margin:6px 0 10px}
+
+@media (max-width:420px){.prof{grid-template-columns:minmax(0,1fr) auto auto}.prof .dl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.prof .copy{margin-left:0;padding:8px 10px}}
+abbr.sg{text-decoration:none;border-bottom:1px dotted var(--orange);cursor:help;-webkit-tap-highlight-color:transparent}
+abbr.sg:focus-visible{outline:2px solid var(--orange);outline-offset:2px;border-radius:3px}
+#sgpop{position:fixed;z-index:9000;max-width:min(300px,calc(100vw - 16px));background:var(--surface);color:var(--ink);border:1px solid var(--orange);border-radius:12px;padding:10px 12px;font-size:.92rem;line-height:1.4;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#sgpop[hidden]{display:none}
+#sgpop b{color:var(--orange)}
+#sgpop a{display:inline-block;margin-top:6px;min-height:44px;line-height:44px;font-weight:700}
 </style>
 <style>html{background:#12151f}</style>
 </head>
@@ -3018,7 +3026,7 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 84;
+var APP_VERSION = 85;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -3096,7 +3104,7 @@ var APP_VERSION = 84;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-13-v84',mostrar:3,items:['Más fácil para empezar: en Dinero, «¿Qué me corresponde?» te dice en dos líneas qué cobras según cómo termines. Los botones del perfil se llaman ahora «+ Añadir» y «Opciones». La copia de seguridad y «Compartir y más apps» están ahora en Ayuda.','Más fácil de usar: Inicio empieza ahora por «Pregúntame» y «Mi compromiso», y las novedades son más cortas. Las antiguas están en Ayuda, en «Novedades anteriores».','Excedencias y años de servicio para ser RED: ahora la app explica cuáles cuentan y cuáles no (Ley 39/2007, art. 110), y qué quiere decir el «apartado f) del artículo 141» de la guía. Está en «Cómputo de años», en el paso de requisitos y en «Pregúntame». Confírmalo con tu Jefatura de Personal.','Nueva sección «Otras cosas que dice la ley» en Siendo RED (Ley 8/2006): ampliar el compromiso hasta los 47 años para llegar a 18 de servicio, jubilación, excedencia, promoción interna, trienios y misiones en el extranjero. Con cinco respuestas nuevas en «Pregúntame».','Plan de pensiones AGE: ahora dice cuándo se puede rescatar (desempleo de larga duración), qué papeles hacen falta, en cuánto tiempo pagan y cómo tributa. Viene de un vídeo no oficial: confírmalo con tu entidad.','Tres respuestas nuevas del plan de pensiones en «Pregúntame».','Los buscadores también aceptan alguna falta de ortografía al escribir.','Los buscadores aceptan varias palabras en cualquier orden, sin importar tildes ni mayúsculas, y no hace falta escribir la palabra entera.','Ahora el botón «atrás» del móvil te lleva a la página anterior dentro de la app, y en la primera página te pregunta antes de cerrarla.','Nuevos datos de la guía de ayuda del Ejército de Tierra: plazo de 6 meses para ser socio voluntario del Patronato de Huérfanos y de 30 días para seguir en el ISFAS.','La Tarjeta de Farmacia Militar, el número de la Seguridad Social (2 meses antes) y la licencia de armas al pasar a RED, ahora en «Pregúntame».','SAPROMIL: puedes seguir inscrito hasta 2 años después de tu baja si estás en paro.','Enlaces a las calculadoras de pruebas físicas (TGCF, baremo y permanencia) en «Más apps para militares».','Nuevo botón «Compartir app» y enlaces a las otras apps para militares, al final de la pantalla de Inicio.','El contador de visitas e instalaciones se ve desde el principio, aunque todavía marque 0.','Al final de la página se ve ahora, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada.','Ahora se cuentan de forma anónima las visitas y cuántos dispositivos tienen la app instalada, sin datos personales.','La app abre mucho más rápido: el generador de PDF solo se carga cuando pulsas un botón de PDF. Los anexos y el esquema salen igual, también sin conexión.','La app carga un poco más ligera: la librería de fechas va dentro de la propia página, sin pedir un archivo aparte. Los plazos y fechas salen igual que siempre.']};
+  var NOV={id:'2026-12-13-v85',mostrar:3,items:['Glosario emergente: toca una sigla subrayada con puntos (RED, TIM, SEPE…) y te dice qué significa, sin salir de la página.','Más fácil para empezar: en Dinero, «¿Qué me corresponde?» te dice en dos líneas qué cobras según cómo termines. Los botones del perfil se llaman ahora «+ Añadir» y «Opciones». La copia de seguridad y «Compartir y más apps» están ahora en Ayuda.','Más fácil de usar: Inicio empieza ahora por «Pregúntame» y «Mi compromiso», y las novedades son más cortas. Las antiguas están en Ayuda, en «Novedades anteriores».','Excedencias y años de servicio para ser RED: ahora la app explica cuáles cuentan y cuáles no (Ley 39/2007, art. 110), y qué quiere decir el «apartado f) del artículo 141» de la guía. Está en «Cómputo de años», en el paso de requisitos y en «Pregúntame». Confírmalo con tu Jefatura de Personal.','Nueva sección «Otras cosas que dice la ley» en Siendo RED (Ley 8/2006): ampliar el compromiso hasta los 47 años para llegar a 18 de servicio, jubilación, excedencia, promoción interna, trienios y misiones en el extranjero. Con cinco respuestas nuevas en «Pregúntame».','Plan de pensiones AGE: ahora dice cuándo se puede rescatar (desempleo de larga duración), qué papeles hacen falta, en cuánto tiempo pagan y cómo tributa. Viene de un vídeo no oficial: confírmalo con tu entidad.','Tres respuestas nuevas del plan de pensiones en «Pregúntame».','Los buscadores también aceptan alguna falta de ortografía al escribir.','Los buscadores aceptan varias palabras en cualquier orden, sin importar tildes ni mayúsculas, y no hace falta escribir la palabra entera.','Ahora el botón «atrás» del móvil te lleva a la página anterior dentro de la app, y en la primera página te pregunta antes de cerrarla.','Nuevos datos de la guía de ayuda del Ejército de Tierra: plazo de 6 meses para ser socio voluntario del Patronato de Huérfanos y de 30 días para seguir en el ISFAS.','La Tarjeta de Farmacia Militar, el número de la Seguridad Social (2 meses antes) y la licencia de armas al pasar a RED, ahora en «Pregúntame».','SAPROMIL: puedes seguir inscrito hasta 2 años después de tu baja si estás en paro.','Enlaces a las calculadoras de pruebas físicas (TGCF, baremo y permanencia) en «Más apps para militares».','Nuevo botón «Compartir app» y enlaces a las otras apps para militares, al final de la pantalla de Inicio.','El contador de visitas e instalaciones se ve desde el principio, aunque todavía marque 0.','Al final de la página se ve ahora, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada.','Ahora se cuentan de forma anónima las visitas y cuántos dispositivos tienen la app instalada, sin datos personales.','La app abre mucho más rápido: el generador de PDF solo se carga cuando pulsas un botón de PDF. Los anexos y el esquema salen igual, también sin conexión.','La app carga un poco más ligera: la librería de fechas va dentro de la propia página, sin pedir un archivo aparte. Los plazos y fechas salen igual que siempre.']};
   var nl=document.getElementById('novlist');if(nl)nl.innerHTML=NOV.items.map(function(t){return '<li>'+t+'</li>'}).join('');
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
@@ -3273,6 +3281,80 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   }
   /* Chrome ignora las entradas de historial creadas sin tocar la pantalla, así que se espera al primer toque. */
   ['click','touchend','pointerup','keydown'].forEach(function(n){addEventListener(n,instalar,true)});
+})();
+</script>
+<script>
+/* glosario emergente: subraya con puntos la primera vez que sale cada sigla en cada tarjeta y, al tocarla, enseña qué significa */
+(function(){
+  var root=document.querySelector('main.wrap'),gl=document.getElementById('glosario-card');
+  if(!root||!gl||!window.MutationObserver)return;
+  var DEF={},names=[];
+  Array.prototype.forEach.call(gl.querySelectorAll('div[id^="gl-"]'),function(d){
+    var dt=d.querySelector('dt'),dd=d.querySelector('dd');if(!dt||!dd)return;
+    var t=dt.textContent.trim();
+    if(!/^[A-ZÁÉÍÓÚ][A-ZÁÉÍÓÚ0-9-]{1,}$/.test(t)||t==='C2'||t==='AGE')return;
+    var c=dd.cloneNode(true);Array.prototype.forEach.call(c.querySelectorAll('a'),function(a){a.remove()});
+    DEF[t]={d:c.textContent.replace(/\s+/g,' ').trim(),id:d.id};names.push(t);
+  });
+  if(!names.length)return;
+  names.sort(function(a,b){return b.length-a.length});
+  var RX=new RegExp('(^|[^A-Za-zÁÉÍÓÚáéíóúñÑ0-9@+-])('+names.map(function(n){return n.replace(/[-]/g,'\\-')}).join('|')+')(?![A-Za-zÁÉÍÓÚáéíóúñÑ0-9@+-])','g');
+  var SKIP='a,button,summary,label,select,option,textarea,input,script,style,h1,h2,h3,h4,th,dt,abbr,nav,.src,#glosario-card,#guia,#gsearch,#profbar,[data-nosg]';
+  var BLOCK='section,details,.alert,.step,article';
+  function run(){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      if(n.nodeValue.length<2||!/[A-Z]{2}/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;
+      var p=n.parentElement;if(!p||p.closest(SKIP))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT}});
+    var list=[],n;while((n=w.nextNode()))list.push(n);
+    list.forEach(function(node){
+      var txt=node.nodeValue,m,last=0,frag=null;RX.lastIndex=0;
+      var box=node.parentElement.closest(BLOCK)||root;
+      while((m=RX.exec(txt))){
+        var term=m[2],start=m.index+m[1].length;
+        if(box.querySelector('abbr.sg[data-t="'+term+'"]'))continue;
+        if(frag&&frag.seen[term])continue;
+        if(!frag)frag={f:document.createDocumentFragment(),seen:{}};
+        frag.f.appendChild(document.createTextNode(txt.slice(last,start)));
+        var a=document.createElement('abbr');a.className='sg';a.setAttribute('data-t',term);a.setAttribute('tabindex','0');a.setAttribute('role','button');
+        a.setAttribute('aria-label',term+': ver qué significa');a.textContent=term;frag.f.appendChild(a);frag.seen[term]=1;
+        last=start+term.length;
+      }
+      if(frag){frag.f.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag.f,node);}
+    });
+  }
+  /* globo */
+  var pop=document.createElement('div');pop.id='sgpop';pop.hidden=true;pop.setAttribute('role','status');document.body.appendChild(pop);
+  var cur=null;
+  function close(){pop.hidden=true;cur=null}
+  function open(el){
+    var t=el.getAttribute('data-t'),d=DEF[t];if(!d)return;
+    if(cur===el){close();return}
+    cur=el;pop.innerHTML='<b></b> · <span></span><br><a></a>';
+    pop.querySelector('b').textContent=t;pop.querySelector('span').textContent=d.d;
+    var a=pop.querySelector('a');a.textContent='Ver en el glosario';a.setAttribute('href','#'+d.id);
+    pop.hidden=false;
+    var r=el.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight,vw=document.documentElement.clientWidth;
+    var left=Math.max(8,Math.min(r.left,vw-pw-8)),top=r.bottom+6;
+    if(top+ph>innerHeight-70&&r.top-ph-6>8)top=r.top-ph-6;
+    pop.style.left=left+'px';pop.style.top=Math.max(8,top)+'px';
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target.closest&&e.target.closest('abbr.sg');
+    if(el){e.preventDefault();open(el);return}
+    if(!pop.hidden&&!e.target.closest('#sgpop'))close();
+    else if(e.target.closest&&e.target.closest('#sgpop a'))close();
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!pop.hidden){var c=cur;close();if(c)c.focus();return}
+    var el=e.target.closest&&e.target.closest('abbr.sg');
+    if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(el)}
+  });
+  window.addEventListener('scroll',function(){if(!pop.hidden)close()},{passive:true});
+  window.addEventListener('hashchange',close);
+  var tm=null;
+  new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,200)}).observe(root,{childList:true,subtree:true});
+  setTimeout(run,400);
 })();
 </script>
 </body>

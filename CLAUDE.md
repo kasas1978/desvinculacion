@@ -24,6 +24,9 @@ Barra inferior de 6 pestañas: Inicio · Mis pasos (`#camino`) · Dinero · Pape
 - Ayuda: #buzon, #asesora, #glosario, #contactos; enlaces a #guia (texto de la guía) y #aviso (aviso y fuentes, #etiquetas).
 - El router abre cualquier `#id` de la página en su pestaña (enlaces antiguos #prima, #ayudas, #anexos… siguen valiendo; #importante → #must).
 
+## Glosario emergente (v85)
+Script `/* glosario emergente */` al final de `index.html`: lee las siglas del glosario (`#glosario-card`, solo términos en mayúsculas, sin `C2` ni `AGE`), subraya con puntos la primera vez que sale cada una en cada tarjeta (`abbr.sg`) y al tocarla abre el globo `#sgpop`. Un `MutationObserver` vuelve a marcar lo que la app redibuja. No toca enlaces, botones, títulos, el texto de la guía (`#guia`), el glosario ni `#gsearch`. Para que una sigla nueva salga, añádela al glosario con `<div id="gl-xxx"><dt>SIGLA</dt><dd>…</dd></div>`.
+
 ## Datos en el JS de index.html
 - `CHK`: los 30 pasos (f = motivos a los que aplica). `PLAZOS`, `MUST`, `SC` (resúmenes de las tarjetas de Papeles/Siendo RED), `INTENTS` (situaciones de «Pregúntame»; la del familiar ingresado se quitó a petición del propietario: no volver a ponerla). Glosario en HTML (`.glos`).
 - Etiquetas de origen: Guía · Del plan, no de la guía · Documento aportado · Blog no oficial · Consulta (SEPE/SS/BOE) · Cálculo de la app · Guía de ayuda del ET 2026 (solo en «¿Quién me asesora?» y algunas respuestas).
