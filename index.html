@@ -429,17 +429,6 @@ details.tsec[open] { margin-bottom: 8px; }
 
 <!-- ============ INICIO ============ -->
 <section class="view" id="v-inicio">
-  <div class="big"><a class="bigbtn p" href="#indice"><b>Índice de la app</b><span>Todas las secciones en una lista, para ir directo a la que buscas</span></a></div>
-  <section class="card howto" id="howto">
-    <h2>¿Cómo se usa esta guía?</h2>
-    <ol class="ol-how">
-      <li><b>Dinos cómo termina tu compromiso</b> en «Mi compromiso», aquí abajo, y la fecha. Así ves solo lo que te toca y tus plazos.</li>
-      <li><b>Mira «Mis pasos».</b> Son los pasos en orden. Marca «Hecho» según avances. Si buscas algo concreto, pregúntalo en «Pregúntame».</li>
-      <li><b>Rellena los anexos en «Papeles».</b> Los descargas en PDF y los llevas a tu unidad. Tus datos se quedan solo en este móvil.</li>
-    </ol>
-    <p class="note">En «Ayuda» tienes el glosario de siglas y puedes volver a ver esto. Con «A+ Letra grande» arriba a la derecha se lee mejor.</p>
-    <div class="btnrow"><button type="button" class="ok" id="howtook">Entendido</button></div>
-  </section>
   <section class="card" id="gsearch">
     <h2>Pregúntame</h2>
     <p class="note">Escribe tu duda con tus palabras y te digo dónde está.</p>
@@ -450,12 +439,6 @@ details.tsec[open] { margin-bottom: 8px; }
     <div class="qchips" id="gchips" aria-label="Búsquedas rápidas"></div>
     <div id="gres" class="gres" aria-live="polite"></div>
   </section>
-  <div class="big two">
-    <a class="bigbtn" href="#camino"><b>Mis pasos</b><span>Qué hacer, en orden, y tus fechas límite</span></a>
-    <a class="bigbtn" href="#dinero"><b>Dinero</b><span>Prima, asignación, paro y plan de pensiones</span></a>
-    <a class="bigbtn p" href="#papeles"><b>Papeles</b><span>Anexos, certificados y qué llevar al SEPE</span></a>
-    <a class="bigbtn p" href="#red"><b>Siendo RED</b><span>Cada año, si te activan, trabajar</span></a>
-  </div>
   <details class="card p micomp" id="micomp">
     <summary><span>Mi compromiso</span><small id="mcsum"></small></summary>
     <label class="dl" for="rt-1">¿Cómo termina tu compromiso?</label><select class="fld rt" id="rt-1"></select>
@@ -467,8 +450,25 @@ details.tsec[open] { margin-bottom: 8px; }
     <div class="btnrow"><button class="copy" type="button" id="bksave">💾 Guardar copia</button><button class="copy" type="button" id="bkload">📂 Recuperar copia</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
     <p class="note" id="bkmsg" role="status"></p>
   </details>
+  <div class="big two">
+    <a class="bigbtn" href="#camino"><b>Mis pasos</b><span>Qué hacer, en orden, y tus fechas límite</span></a>
+    <a class="bigbtn" href="#dinero"><b>Dinero</b><span>Prima, asignación, paro y plan de pensiones</span></a>
+    <a class="bigbtn p" href="#papeles"><b>Papeles</b><span>Anexos, certificados y qué llevar al SEPE</span></a>
+    <a class="bigbtn p" href="#red"><b>Siendo RED</b><span>Cada año, si te activan, trabajar</span></a>
+  </div>
   <div id="slot1" style="display:flex;flex-direction:column;gap:16px"></div>
   <section class="card" id="must"></section>
+  <section class="card howto" id="howto">
+    <h2>¿Cómo se usa esta guía?</h2>
+    <ol class="ol-how">
+      <li><b>Dinos cómo termina tu compromiso</b> en «Mi compromiso» (más arriba) y la fecha. Así ves solo lo que te toca y tus plazos.</li>
+      <li><b>Mira «Mis pasos».</b> Son los pasos en orden. Marca «Hecho» según avances. Si buscas algo concreto, pregúntalo en «Pregúntame».</li>
+      <li><b>Rellena los anexos en «Papeles».</b> Los descargas en PDF y los llevas a tu unidad. Tus datos se quedan solo en este móvil.</li>
+    </ol>
+    <p class="note">En «Ayuda» tienes el glosario de siglas y puedes volver a ver esto. Con «A+ Letra grande» arriba a la derecha se lee mejor.</p>
+    <div class="btnrow"><button type="button" class="ok" id="howtook">Entendido</button></div>
+  </section>
+  <div class="big"><a class="bigbtn p" href="#indice"><b>Índice de la app</b><span>Todas las secciones en una lista, para ir directo a la que buscas</span></a></div>
   <details class="card p inst">
     <summary>Ponla en tu móvil</summary>
     <p>Así la tienes como una aplicación más y funciona <b>sin cobertura</b>, aunque estés en un sitio sin datos.</p>
@@ -1025,6 +1025,7 @@ details.tsec[open] { margin-bottom: 8px; }
     <a href="#asesora"><span>¿Quién me asesora?<small>Dónde preguntar tus dudas</small></span></a>
     <a href="#glosario"><span>Glosario<small>Qué significa cada sigla y palabra</small></span></a>
     <a href="#contactos"><span>Correos de contacto</span></a>
+    <a href="#novedades"><span>Novedades anteriores<small>Todo lo que ha cambiado en la app</small></span></a>
     <a href="#aviso"><span>Aviso importante y fuentes<small>De dónde sale cada dato y qué significa cada etiqueta</small></span></a>
   </nav>
   <h2 class="sec2" id="buzon">Pregúntanos</h2>
@@ -1101,6 +1102,10 @@ details.tsec[open] { margin-bottom: 8px; }
   </section>
   <h2 class="sec2" id="contactos">Correos de contacto</h2>
   <section class="card p" id="contacts"></section>
+  <details class="card p" id="novedades">
+    <summary>Novedades anteriores</summary>
+    <ul id="novlist"></ul>
+  </details>
   <p class="foot"><button type="button" class="help-link" id="howtoopen">Cómo usar esta app</button></p>
 </section>
 
@@ -2990,7 +2995,7 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 82;
+var APP_VERSION = 83;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -3068,7 +3073,8 @@ var APP_VERSION = 82;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-12-v82',items:['Excedencias y años de servicio para ser RED: ahora la app explica cuáles cuentan y cuáles no (Ley 39/2007, art. 110), y qué quiere decir el «apartado f) del artículo 141» de la guía. Está en «Cómputo de años», en el paso de requisitos y en «Pregúntame». Confírmalo con tu Jefatura de Personal.','Nueva sección «Otras cosas que dice la ley» en Siendo RED (Ley 8/2006): ampliar el compromiso hasta los 47 años para llegar a 18 de servicio, jubilación, excedencia, promoción interna, trienios y misiones en el extranjero.','Cinco respuestas nuevas en «Pregúntame» sobre esos temas.','Plan de pensiones AGE: ahora dice cuándo se puede rescatar (desempleo de larga duración), qué papeles hacen falta, en cuánto tiempo pagan y cómo tributa. Viene de un vídeo no oficial: confírmalo con tu entidad.','Tres respuestas nuevas del plan de pensiones en «Pregúntame».','Los buscadores también aceptan alguna falta de ortografía al escribir.','Los buscadores aceptan varias palabras en cualquier orden, sin importar tildes ni mayúsculas, y no hace falta escribir la palabra entera.','Ahora el botón «atrás» del móvil te lleva a la página anterior dentro de la app, y en la primera página te pregunta antes de cerrarla.','Nuevos datos de la guía de ayuda del Ejército de Tierra: plazo de 6 meses para ser socio voluntario del Patronato de Huérfanos y de 30 días para seguir en el ISFAS.','La Tarjeta de Farmacia Militar, el número de la Seguridad Social (2 meses antes) y la licencia de armas al pasar a RED, ahora en «Pregúntame».','SAPROMIL: puedes seguir inscrito hasta 2 años después de tu baja si estás en paro.','Enlaces a las calculadoras de pruebas físicas (TGCF, baremo y permanencia) en «Más apps para militares».','Nuevo botón «Compartir app» y enlaces a las otras apps para militares, al final de la pantalla de Inicio.','El contador de visitas e instalaciones se ve desde el principio, aunque todavía marque 0.','Al final de la página se ve ahora, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada.','Ahora se cuentan de forma anónima las visitas y cuántos dispositivos tienen la app instalada, sin datos personales.','La app abre mucho más rápido: el generador de PDF solo se carga cuando pulsas un botón de PDF. Los anexos y el esquema salen igual, también sin conexión.','La app carga un poco más ligera: la librería de fechas va dentro de la propia página, sin pedir un archivo aparte. Los plazos y fechas salen igual que siempre.']};
+  var NOV={id:'2026-12-13-v83',mostrar:3,items:['Más fácil de usar: Inicio empieza ahora por «Pregúntame» y «Mi compromiso», y las novedades son más cortas. Las antiguas están en Ayuda, en «Novedades anteriores».','Excedencias y años de servicio para ser RED: ahora la app explica cuáles cuentan y cuáles no (Ley 39/2007, art. 110), y qué quiere decir el «apartado f) del artículo 141» de la guía. Está en «Cómputo de años», en el paso de requisitos y en «Pregúntame». Confírmalo con tu Jefatura de Personal.','Nueva sección «Otras cosas que dice la ley» en Siendo RED (Ley 8/2006): ampliar el compromiso hasta los 47 años para llegar a 18 de servicio, jubilación, excedencia, promoción interna, trienios y misiones en el extranjero. Con cinco respuestas nuevas en «Pregúntame».','Plan de pensiones AGE: ahora dice cuándo se puede rescatar (desempleo de larga duración), qué papeles hacen falta, en cuánto tiempo pagan y cómo tributa. Viene de un vídeo no oficial: confírmalo con tu entidad.','Tres respuestas nuevas del plan de pensiones en «Pregúntame».','Los buscadores también aceptan alguna falta de ortografía al escribir.','Los buscadores aceptan varias palabras en cualquier orden, sin importar tildes ni mayúsculas, y no hace falta escribir la palabra entera.','Ahora el botón «atrás» del móvil te lleva a la página anterior dentro de la app, y en la primera página te pregunta antes de cerrarla.','Nuevos datos de la guía de ayuda del Ejército de Tierra: plazo de 6 meses para ser socio voluntario del Patronato de Huérfanos y de 30 días para seguir en el ISFAS.','La Tarjeta de Farmacia Militar, el número de la Seguridad Social (2 meses antes) y la licencia de armas al pasar a RED, ahora en «Pregúntame».','SAPROMIL: puedes seguir inscrito hasta 2 años después de tu baja si estás en paro.','Enlaces a las calculadoras de pruebas físicas (TGCF, baremo y permanencia) en «Más apps para militares».','Nuevo botón «Compartir app» y enlaces a las otras apps para militares, al final de la pantalla de Inicio.','El contador de visitas e instalaciones se ve desde el principio, aunque todavía marque 0.','Al final de la página se ve ahora, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada.','Ahora se cuentan de forma anónima las visitas y cuántos dispositivos tienen la app instalada, sin datos personales.','La app abre mucho más rápido: el generador de PDF solo se carga cuando pulsas un botón de PDF. Los anexos y el esquema salen igual, también sin conexión.','La app carga un poco más ligera: la librería de fechas va dentro de la propia página, sin pedir un archivo aparte. Los plazos y fechas salen igual que siempre.']};
+  var nl=document.getElementById('novlist');if(nl)nl.innerHTML=NOV.items.map(function(t){return '<li>'+t+'</li>'}).join('');
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
@@ -3076,9 +3082,10 @@ var APP_VERSION = 82;
     var o=document.createElement('div');
     o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Novedades');
     o.style.cssText='position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:16px';
-    var li=NOV.items.map(function(t){return '<li style="margin:6px 0">'+t+'</li>'}).join('');
-    o.innerHTML='<div style="background:#1f2937;color:#fff;border:2px solid #f97316;border-radius:16px;max-width:420px;width:100%;max-height:88vh;overflow:auto;padding:18px;font:15px/1.45 system-ui,-apple-system,Roboto,sans-serif"><h2 style="margin:0 0 8px;font-size:20px">🆕 Novedades</h2><p style="margin:0 0 6px;color:#d1d5db">Se ha actualizado la app. Esto es lo nuevo:</p><ul style="margin:0;padding-left:20px">'+li+'</ul><button type="button" style="width:100%;margin-top:14px;background:#f97316;color:#111;border:0;border-radius:12px;padding:12px;font:700 16px system-ui,sans-serif;cursor:pointer">Entendido</button></div>';
+    var li=NOV.items.slice(0,NOV.mostrar||NOV.items.length).map(function(t){return '<li style="margin:6px 0">'+t+'</li>'}).join('');
+    o.innerHTML='<div style="background:#1f2937;color:#fff;border:2px solid #f97316;border-radius:16px;max-width:420px;width:100%;max-height:88vh;overflow:auto;padding:18px;font:15px/1.45 system-ui,-apple-system,Roboto,sans-serif"><h2 style="margin:0 0 8px;font-size:20px">🆕 Novedades</h2><p style="margin:0 0 6px;color:#d1d5db">Se ha actualizado la app. Esto es lo nuevo:</p><ul style="margin:0;padding-left:20px">'+li+'</ul>'+(NOV.items.length>(NOV.mostrar||NOV.items.length)?'<p style="margin:10px 0 0"><a href="#novedades" id="novmas" style="color:#fdba74;font-weight:700">Ver todas las novedades</a></p>':'')+'<button type="button" style="width:100%;margin-top:14px;background:#f97316;color:#111;border:0;border-radius:12px;padding:12px;font:700 16px system-ui,sans-serif;cursor:pointer">Entendido</button></div>';
     o.querySelector('button').onclick=function(){try{localStorage.setItem(key,NOV.id)}catch(e){} o.remove()};
+    var mas=o.querySelector('#novmas');if(mas)mas.onclick=function(){try{localStorage.setItem(key,NOV.id)}catch(e){} o.remove()};
     document.body.appendChild(o);
   },700);
 })();

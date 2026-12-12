@@ -16,7 +16,7 @@ No es oficial: basada en la Guía de desvinculación del Ministerio de Defensa (
 
 ## Estructura (desde la v35, 04/12/2026)
 Barra inferior de 6 pestañas: Inicio · Mis pasos (`#camino`) · Dinero · Papeles · Siendo RED (`#red`) · Ayuda.
-- Inicio: «Pregúntame» (`#gq`), 4 botones de tema, «Mi compromiso» (`#micomp`: motivo de fin, fecha y festivos; solo se rellena aquí), siguiente paso y avisos, «Lo que no puedes olvidar» (`#must`).
+- Inicio (v83): «Pregúntame» (`#gq`), «Mi compromiso» (`#micomp`: motivo de fin, fecha y festivos; solo se rellena aquí), 4 botones de tema, siguiente paso y avisos, «Lo que no puedes olvidar» (`#must`), «¿Cómo se usa?» (`#howto`) y el botón del índice.
 - Mis pasos: resumen del compromiso + subpestañas «Lista de pasos» (`#pasos`) y «Fechas límite» (`#fechas`: plazos + calendario).
 - Dinero: apartados plegables `details.tsec` (#prima, #asignacion, #ayudas con #ay-*, #pensiones).
 - Papeles: #anexos (#a-I…#a-VI), #sepe, #certificados. Siendo RED: #acreditacion, #empleo-publico, #activacion, #condicion, #plazas, #formacion, #proteccion.
@@ -44,7 +44,7 @@ La letra Inter (variable, 100-900, subconjunto latino) se sirve desde `fonts/int
 
 ## En cada versión nueva
 1. Subir `APP_VERSION` en index.html y `VERSION` en `sw.js`.
-2. Cambiar `NOV.id` y `NOV.items` en el script `/* novedades */` (lenguaje sencillo).
+2. Cambiar `NOV.id` y `NOV.items` en el script `/* novedades */` (lenguaje sencillo). Poner la novedad nueva la primera de `NOV.items`. La ventana solo enseña las `NOV.mostrar` primeras (3); todas salen en Ayuda > «Novedades anteriores» (`#novedades`).
 3. Probar y pedir confirmación antes de publicar.
 
 ## Pruebas
