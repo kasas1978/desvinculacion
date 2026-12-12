@@ -17,6 +17,7 @@ No es oficial: basada en la Guía de desvinculación del Ministerio de Defensa (
 ## Estructura (desde la v35, 04/12/2026)
 Barra inferior de 6 pestañas: Inicio · Mis pasos (`#camino`) · Dinero · Papeles · Siendo RED (`#red`) · Ayuda.
 - Inicio (v83): «Pregúntame» (`#gq`), «Mi compromiso» (`#micomp`: motivo de fin, fecha y festivos; solo se rellena aquí), 4 botones de tema, siguiente paso y avisos, «Lo que no puedes olvidar» (`#must`), «¿Cómo se usa?» (`#howto`) y el botón del índice.
+- Dinero abre con «¿Qué me corresponde?» (`#quecorresponde`, textos en `QC` dentro del JS, según el motivo de fin). Perfil: botones «+ Añadir» y «Opciones». Ayuda incluye también «Copia de seguridad» (`#copia`), «Compartir y más apps» (`#compartir`) y «Novedades anteriores» (`#novedades`) (v84).
 - Mis pasos: resumen del compromiso + subpestañas «Lista de pasos» (`#pasos`) y «Fechas límite» (`#fechas`: plazos + calendario).
 - Dinero: apartados plegables `details.tsec` (#prima, #asignacion, #ayudas con #ay-*, #pensiones).
 - Papeles: #anexos (#a-I…#a-VI), #sepe, #certificados. Siendo RED: #acreditacion, #empleo-publico, #activacion, #condicion, #plazas, #formacion, #proteccion.

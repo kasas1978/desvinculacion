@@ -445,10 +445,7 @@ details.tsec[open] { margin-bottom: 8px; }
     <label class="dl" for="cld-1">Fecha en que termina (la del cese)</label><input class="fld dt" type="date" id="cld-1">
     <label class="dl" for="fs-1">Festivos de tu comunidad o localidad (opcional)</label><input class="fld fs" type="text" id="fs-1" placeholder="Ej. 19/03, 24/06" autocomplete="off">
     <p class="note">La app lo usa para enseñarte solo lo que te toca, calcular tus plazos y avisarte al abrirla de los que venzan en 10 días o menos (con la app cerrada no avisa). Los festivos solo cuentan para los 15 días hábiles del paro; escríbelos como día/mes, separados por comas. Todo se guarda solo en este navegador.</p>
-      <h3 style="margin:14px 0 4px;font-size:1rem">Copia de seguridad</h3>
-    <p class="note">Tus datos solo están en este navegador: si cambias de móvil o borras los datos del navegador, se pierden. La copia guarda todos tus perfiles (motivo, fecha, festivos, pasos marcados y lo escrito en los anexos). Lleva tus datos personales, así que guárdala en un sitio seguro.</p>
-    <div class="btnrow"><button class="copy" type="button" id="bksave">💾 Guardar copia</button><button class="copy" type="button" id="bkload">📂 Recuperar copia</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
-    <p class="note" id="bkmsg" role="status"></p>
+      <p class="note">¿Cambias de móvil? Guarda una copia de tus datos en <a href="#copia">Ayuda › Copia de seguridad</a>.</p>
   </details>
   <div class="big two">
     <a class="bigbtn" href="#camino"><b>Mis pasos</b><span>Qué hacer, en orden, y tus fechas límite</span></a>
@@ -478,8 +475,7 @@ details.tsec[open] { margin-bottom: 8px; }
     </ul>
     <p class="note">Si ya la tienes puesta y no ves los cambios nuevos, ciérrala del todo y ábrela otra vez.</p>
   </details>
-  <div class="card xapp"><h2>📲 Comparte la app</h2><p class="m">Si te ha servido, mándasela a un compañero.</p><button type="button" data-share data-title="Guía Desvinculación" data-text="Guía de desvinculación: pasos, plazos, dinero y papeles al terminar el compromiso. App no oficial." data-url="https://desvinculacion.appsfas.com/">↗ Compartir app</button><h2 style="margin-top:12px">Más apps para militares</h2><a href="https://residencias.appsfas.com/"><b>🏖️ Residencias FAS</b><small>Precios, fechas y mapa de las residencias militares</small></a><a href="https://conciliacion.appsfas.com/"><b>👪 Guía Conciliación</b><small>Permisos, reducciones, descansos y calculadoras</small></a><a href="https://compensacion.appsfas.com/"><b>💶 Compensación económica</b><small>Cuantía por cambio de destino (INVIED)</small></a><a href="https://tgcf.appsfas.com/"><b>🏃 Calculadora TGCF</b><small>Puntuación de las pruebas físicas</small></a><a href="https://baremo.appsfas.com/"><b>📊 Baremo permanencia</b><small>Calcula tu puntuación</small></a><a href="https://fisicas.appsfas.com/"><b>⏱️ Pruebas de permanencia</b><small>Calculadora de pruebas físicas</small></a><a href="https://appsfas.com/"><b>📱 Todas las apps</b><small>appsfas.com</small></a></div>
-  <p class="foot"><a href="#ayuda">Ayuda y glosario</a> · <a href="#aviso">Aviso importante y fuentes de la información</a> · Versión <span id="ver"></span></p>
+    <p class="foot"><a href="#ayuda">Ayuda y glosario</a> · <a href="#aviso">Aviso importante y fuentes de la información</a> · Versión <span id="ver"></span></p>
 </section>
 
 <!-- ============ CAMINO ============ -->
@@ -527,6 +523,7 @@ details.tsec[open] { margin-bottom: 8px; }
 <!-- ============ DINERO ============ -->
 <section class="view" id="v-dinero" hidden>
   <h2 class="vt">Dinero</h2>
+  <section class="card" id="quecorresponde" aria-live="polite"></section>
   <p class="note" style="text-align:left">Toca cada apartado para abrirlo.</p>
   <details class="tsec" id="prima">
     <summary><h2 class="sec2">Prima por servicios prestados</h2><small>Pago único si te vas sin ser RED (salvo ingreso en otro cuerpo)</small></summary>
@@ -1011,6 +1008,9 @@ details.tsec[open] { margin-bottom: 8px; }
     <a href="#asesora"><span>¿Quién me asesora?</span></a>
     <a href="#glosario"><span>Glosario<small>Qué significa cada sigla y palabra</small></span></a>
     <a href="#contactos"><span>Correos de contacto</span></a>
+    <a href="#copia"><span>Copia de seguridad</span></a>
+    <a href="#compartir"><span>Compartir y más apps</span></a>
+    <a href="#novedades"><span>Novedades anteriores</span></a>
     <a href="#aviso"><span>Aviso importante y fuentes</span></a>
   </nav>
 </section>
@@ -1025,6 +1025,8 @@ details.tsec[open] { margin-bottom: 8px; }
     <a href="#asesora"><span>¿Quién me asesora?<small>Dónde preguntar tus dudas</small></span></a>
     <a href="#glosario"><span>Glosario<small>Qué significa cada sigla y palabra</small></span></a>
     <a href="#contactos"><span>Correos de contacto</span></a>
+    <a href="#copia"><span>Copia de seguridad<small>Guardar tus datos si cambias de móvil</small></span></a>
+    <a href="#compartir"><span>Compartir y más apps<small>Otras apps para militares</small></span></a>
     <a href="#novedades"><span>Novedades anteriores<small>Todo lo que ha cambiado en la app</small></span></a>
     <a href="#aviso"><span>Aviso importante y fuentes<small>De dónde sale cada dato y qué significa cada etiqueta</small></span></a>
   </nav>
@@ -1102,6 +1104,13 @@ details.tsec[open] { margin-bottom: 8px; }
   </section>
   <h2 class="sec2" id="contactos">Correos de contacto</h2>
   <section class="card p" id="contacts"></section>
+  <details class="card p" id="copia">
+    <summary>Copia de seguridad</summary>
+    <p class="note">Tus datos solo están en este navegador: si cambias de móvil o borras los datos del navegador, se pierden. La copia guarda todos tus perfiles (motivo, fecha, festivos, pasos marcados y lo escrito en los anexos). Lleva tus datos personales, así que guárdala en un sitio seguro.</p>
+    <div class="btnrow"><button class="copy" type="button" id="bksave">💾 Guardar copia</button><button class="copy" type="button" id="bkload">📂 Recuperar copia</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
+    <p class="note" id="bkmsg" role="status"></p>
+  </details>
+  <div class="card xapp" id="compartir"><h2>📲 Comparte la app</h2><p class="m">Si te ha servido, mándasela a un compañero.</p><button type="button" data-share data-title="Guía Desvinculación" data-text="Guía de desvinculación: pasos, plazos, dinero y papeles al terminar el compromiso. App no oficial." data-url="https://desvinculacion.appsfas.com/">↗ Compartir app</button><h2 style="margin-top:12px">Más apps para militares</h2><a href="https://residencias.appsfas.com/"><b>🏖️ Residencias FAS</b><small>Precios, fechas y mapa de las residencias militares</small></a><a href="https://conciliacion.appsfas.com/"><b>👪 Guía Conciliación</b><small>Permisos, reducciones, descansos y calculadoras</small></a><a href="https://compensacion.appsfas.com/"><b>💶 Compensación económica</b><small>Cuantía por cambio de destino (INVIED)</small></a><a href="https://tgcf.appsfas.com/"><b>🏃 Calculadora TGCF</b><small>Puntuación de las pruebas físicas</small></a><a href="https://baremo.appsfas.com/"><b>📊 Baremo permanencia</b><small>Calcula tu puntuación</small></a><a href="https://fisicas.appsfas.com/"><b>⏱️ Pruebas de permanencia</b><small>Calculadora de pruebas físicas</small></a><a href="https://appsfas.com/"><b>📱 Todas las apps</b><small>appsfas.com</small></a></div>
   <details class="card p" id="novedades">
     <summary>Novedades anteriores</summary>
     <ul id="novlist"></ul>
@@ -1699,7 +1708,7 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
   var W_DES = "Ojo: en principio no tienes paro por este cese. ¿Por qué? Para cobrar el paro hay que estar en «situación legal de desempleo». Según el art. 292 de la Ley General de la Seguridad Social, que cita la guía (§11), un militar de tropa y marinería solo lo está cuando su compromiso termina o se resuelve por causas independientes de su voluntad. Si pides tú la baja, es por tu voluntad. Confírmalo en el SEPE antes de contar con el paro.";
   var CHK = [
     /* ---- Antes de pedir nada ---- */
-    { id: "requisitos", ph: "antes", f: ["r45"], k: "Comprueba que cumples los requisitos del RED", t: "Se adquiere voluntariamente al finalizar el compromiso de larga duración por cumplir la edad establecida (45 años) y acreditar al menos 18 años de servicio.", n: "No es de la guía (Ley 8/2006, art. 17.1): si entraste con más de 27 años y a los 45 no llegas a 18 de servicio, puedes ampliar el compromiso hasta cumplir esos 18, siempre que sea antes de los 47 años. Consúltalo con tu Jefatura de Personal. Consulta (BOE): la excedencia voluntaria por interés particular, por agrupación familiar o por trabajar en el sector público no cuenta como tiempo de servicio. Por cuidado de familiares solo cuenta el primer año de cada excedencia (Ley 39/2007, art. 110). Confírmalo con tu Jefatura de Personal.", s: "Guía §9 · pág. 9", r: null },
+    { id: "requisitos", ph: "antes", f: ["r45"], k: "Comprueba que cumples los requisitos del RED", t: "Se adquiere voluntariamente al finalizar el compromiso de larga duración por cumplir la edad establecida (45 años) y acreditar al menos 18 años de servicio.", n: "Si a los 45 no llegas a 18 años de servicio, mira «Ampliar hasta los 47 años» en Siendo RED › Otras cosas que dice la ley. Consulta (BOE): la excedencia voluntaria por interés particular, por agrupación familiar o por trabajar en el sector público no cuenta como tiempo de servicio. Por cuidado de familiares solo cuenta el primer año de cada excedencia (Ley 39/2007, art. 110). Confírmalo con tu Jefatura de Personal.", s: "Guía §9 · pág. 9", r: null },
     { id: "decidir", ph: "antes", f: ["r45"], k: "Decide: RED o prima por servicios prestados", t: "Son incompatibles: quien finaliza el compromiso al cumplir la edad y obtiene la condición de RED no tiene derecho a la prima.", s: "Guía §10.4 · pág. 14", r: null },
     { id: "red", ph: "antes", f: ["r45"], k: "Presenta la solicitud para ser RED", t: "Se puede pedir desde que entra en vigor tu compromiso de larga duración. La guía recomienda cursarla con 3 meses de antelación a la finalización del compromiso, a través de la unidad de destino o de adscripción. Rellena el Anexo II: incluye la fecha en que cumples 45 años, tu residencia y la unidad de incorporación si te activan.", w: "Tu unidad de destino o de adscripción", a: "II", n: "Lo de poder pedirlo desde que entra en vigor el compromiso de larga duración es un dato facilitado para esta app, no de la guía. La guía (§9.1) solo recomienda hacerlo con 3 meses de antelación.", s: "Guía §9.1 · pág. 9", r: { d: 0 } },
     { id: "bod", ph: "antes", f: ["r45"], k: "Comprueba que se publica la resolución del RED en el BOD", t: "Se resuelve mediante una resolución publicada en el BOD, donde figuran las unidades de destino para incorporación en caso de activación y la Subdelegación de Defensa de la que pasas a depender.", s: "Guía §9.1 · pág. 9", r: null },
@@ -1958,7 +1967,7 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
     if (end) { CHK.forEach(function (c) { var st = status(c, end); if (st && !st.done && st.n <= 10) { cnt++; } }); }
     $("dot").hidden = cnt === 0; $("dot").textContent = cnt;
     var rt = $("camtitle"); if (rt) { rt.textContent = "Mis pasos"; }
-    renderStepCards(); renderMust(); renderMiComp(); renderRouteNotes();
+    renderStepCards(); renderMust(); renderMiComp(); renderRouteNotes(); renderQC();
     renderProfiles();
     if (typeof SUELDOS_C2 !== "undefined") { syncSueldo(); }
   }
@@ -1986,7 +1995,7 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
     else if (pmode === "del") { form = '<div class="pform"><span>' + '¿Borrar «' + esc(cp.name) + '»? Se pierden su fecha, su motivo de fin, sus pasos marcados y los datos de sus anexos.' + (profiles.length < 2 ? ' Como es el único, se creará un perfil nuevo y vacío.' : '') + '</span><button class="copy" type="button" id="pdoit">Sí, borrar</button><button class="copy" type="button" id="pcancel">No</button></div>'; }
     else if (pmode === "ren") { form = '<div class="pform"><input class="fld" id="pname" type="text" maxlength="30" value="' + esc(cp.name) + '" aria-label="Nuevo nombre del perfil"><button class="copy" type="button" id="prdo">Guardar</button><button class="copy" type="button" id="pcancel">Cancelar</button></div>'; }
     if (document.activeElement && document.activeElement.id === "pname") { return; }
-    $("profbar").innerHTML = '<div class="prof"><label class="dl" for="prof">Perfil</label><select class="fld" id="prof">' + profiles.map(function (p) { return '<option value="' + p.id + '"' + (p.id === cur ? " selected" : "") + '>' + esc(p.name) + '</option>'; }).join("") + '</select><button class="copy" type="button" id="padd">Nuevo</button><button class="copy" type="button" id="pmore">Más</button></div>' +
+    $("profbar").innerHTML = '<div class="prof"><label class="dl" for="prof">Perfil</label><select class="fld" id="prof">' + profiles.map(function (p) { return '<option value="' + p.id + '"' + (p.id === cur ? " selected" : "") + '>' + esc(p.name) + '</option>'; }).join("") + '</select><button class="copy" type="button" id="padd" title="Crear otro perfil, por ejemplo para otra persona">+ Añadir</button><button class="copy" type="button" id="pmore" title="Cambiar el nombre o borrar este perfil">Opciones</button></div>' +
       (pmode === "more" ? '<div class="pform"><button class="copy" type="button" id="pren">Cambiar nombre</button><button class="copy" type="button" id="pdel">Borrar este perfil</button><button class="copy" type="button" id="pcancel">Cerrar</button></div>' : form);
     var pn = $("pname"); if (pn && !pn.dataset.f) { pn.dataset.f = "1"; pn.focus(); }
   }
@@ -2549,6 +2558,20 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
       return '<li><a href="#' + m[1] + '">' + m[2] + '</a></li>';
     }).join("") + '</ul>' + (S.route ? '' : '<p class="note">Dinos en «Mi compromiso» cómo termina tu compromiso y verás solo lo tuyo.</p>');
   }
+  var QC = {
+    r45: ['Puedes elegir: <b>ser RED</b> (cobras una asignación cada mes) o <b>cobrar la prima</b> (un pago único). No puedes tener las dos.', '#red-o-prima', 'Elige bien: RED o prima'],
+    p45: ['Cobras la <b>prima por servicios prestados</b> si tienes al menos 10 años de servicio. Al no ser RED, no hay asignación mensual.', '#prima', 'Calcular la prima'],
+    pet: ['Si tienes 10 años de servicio y los 2 últimos en activo, cobras la <b>prima por servicios prestados</b>. Pídela antes de tu liquidación.', '#prima', 'Calcular la prima'],
+    insuf: ['Tienes derecho a la <b>prima por servicios prestados</b> si cumples los requisitos (mínimo 10 años de servicio).', '#prima', 'Ver los requisitos'],
+    ingr: ['Con tu forma de terminar <b>no hay prima</b> ni asignación de RED. Mira las ayudas del Estado.', '#ayudas', 'Paro y subsidios'],
+    carr: ['Con tu forma de terminar <b>no hay prima</b> ni asignación de RED. Mira las ayudas del Estado.', '#ayudas', 'Paro y subsidios'],
+    otro: ['Con tu forma de terminar <b>no hay prima</b> ni asignación de RED. Mira las ayudas del Estado.', '#ayudas', 'Paro y subsidios']
+  };
+  function renderQC() {
+    var el = $("quecorresponde"); if (!el) { return; }
+    var q = QC[S.route];
+    el.innerHTML = '<h2>¿Qué me corresponde?</h2>' + (q ? '<p>' + q[0] + '</p><p><a href="' + q[1] + '">' + q[2] + '</a> · <a href="#micomp">Cambiar mi forma de terminar</a></p><p class="src"><b>Guía</b> §9 y §10</p>' : '<p>Dinos en «Mi compromiso» cómo termina tu compromiso y aquí verás qué dinero te corresponde.</p><p><a href="#micomp">Ir a Mi compromiso</a></p>');
+  }
   function renderRouteNotes() {
     var r = ROUTES.filter(function (x) { return x[0] === S.route; })[0];
     Array.prototype.forEach.call(document.querySelectorAll(".rnote"), function (el) {
@@ -2995,7 +3018,7 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
 <div id="upd" hidden role="status" style="position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--orange);color:var(--orange-ink);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.4)"><span>Hay una versión nueva de la guía.</span><button type="button" id="updbtn" style="border:0;border-radius:8px;padding:8px 14px;font-weight:800;background:var(--orange-ink);color:var(--orange);cursor:pointer">Actualizar</button></div>
 <style>#upd[hidden]{display:none !important}</style>
 <script>
-var APP_VERSION = 83;
+var APP_VERSION = 84;
 (function () {
   var v = document.getElementById("ver"); if (v) { v.textContent = APP_VERSION; }
   function check() {
@@ -3073,7 +3096,7 @@ var APP_VERSION = 83;
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-13-v83',mostrar:3,items:['Más fácil de usar: Inicio empieza ahora por «Pregúntame» y «Mi compromiso», y las novedades son más cortas. Las antiguas están en Ayuda, en «Novedades anteriores».','Excedencias y años de servicio para ser RED: ahora la app explica cuáles cuentan y cuáles no (Ley 39/2007, art. 110), y qué quiere decir el «apartado f) del artículo 141» de la guía. Está en «Cómputo de años», en el paso de requisitos y en «Pregúntame». Confírmalo con tu Jefatura de Personal.','Nueva sección «Otras cosas que dice la ley» en Siendo RED (Ley 8/2006): ampliar el compromiso hasta los 47 años para llegar a 18 de servicio, jubilación, excedencia, promoción interna, trienios y misiones en el extranjero. Con cinco respuestas nuevas en «Pregúntame».','Plan de pensiones AGE: ahora dice cuándo se puede rescatar (desempleo de larga duración), qué papeles hacen falta, en cuánto tiempo pagan y cómo tributa. Viene de un vídeo no oficial: confírmalo con tu entidad.','Tres respuestas nuevas del plan de pensiones en «Pregúntame».','Los buscadores también aceptan alguna falta de ortografía al escribir.','Los buscadores aceptan varias palabras en cualquier orden, sin importar tildes ni mayúsculas, y no hace falta escribir la palabra entera.','Ahora el botón «atrás» del móvil te lleva a la página anterior dentro de la app, y en la primera página te pregunta antes de cerrarla.','Nuevos datos de la guía de ayuda del Ejército de Tierra: plazo de 6 meses para ser socio voluntario del Patronato de Huérfanos y de 30 días para seguir en el ISFAS.','La Tarjeta de Farmacia Militar, el número de la Seguridad Social (2 meses antes) y la licencia de armas al pasar a RED, ahora en «Pregúntame».','SAPROMIL: puedes seguir inscrito hasta 2 años después de tu baja si estás en paro.','Enlaces a las calculadoras de pruebas físicas (TGCF, baremo y permanencia) en «Más apps para militares».','Nuevo botón «Compartir app» y enlaces a las otras apps para militares, al final de la pantalla de Inicio.','El contador de visitas e instalaciones se ve desde el principio, aunque todavía marque 0.','Al final de la página se ve ahora, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada.','Ahora se cuentan de forma anónima las visitas y cuántos dispositivos tienen la app instalada, sin datos personales.','La app abre mucho más rápido: el generador de PDF solo se carga cuando pulsas un botón de PDF. Los anexos y el esquema salen igual, también sin conexión.','La app carga un poco más ligera: la librería de fechas va dentro de la propia página, sin pedir un archivo aparte. Los plazos y fechas salen igual que siempre.']};
+  var NOV={id:'2026-12-13-v84',mostrar:3,items:['Más fácil para empezar: en Dinero, «¿Qué me corresponde?» te dice en dos líneas qué cobras según cómo termines. Los botones del perfil se llaman ahora «+ Añadir» y «Opciones». La copia de seguridad y «Compartir y más apps» están ahora en Ayuda.','Más fácil de usar: Inicio empieza ahora por «Pregúntame» y «Mi compromiso», y las novedades son más cortas. Las antiguas están en Ayuda, en «Novedades anteriores».','Excedencias y años de servicio para ser RED: ahora la app explica cuáles cuentan y cuáles no (Ley 39/2007, art. 110), y qué quiere decir el «apartado f) del artículo 141» de la guía. Está en «Cómputo de años», en el paso de requisitos y en «Pregúntame». Confírmalo con tu Jefatura de Personal.','Nueva sección «Otras cosas que dice la ley» en Siendo RED (Ley 8/2006): ampliar el compromiso hasta los 47 años para llegar a 18 de servicio, jubilación, excedencia, promoción interna, trienios y misiones en el extranjero. Con cinco respuestas nuevas en «Pregúntame».','Plan de pensiones AGE: ahora dice cuándo se puede rescatar (desempleo de larga duración), qué papeles hacen falta, en cuánto tiempo pagan y cómo tributa. Viene de un vídeo no oficial: confírmalo con tu entidad.','Tres respuestas nuevas del plan de pensiones en «Pregúntame».','Los buscadores también aceptan alguna falta de ortografía al escribir.','Los buscadores aceptan varias palabras en cualquier orden, sin importar tildes ni mayúsculas, y no hace falta escribir la palabra entera.','Ahora el botón «atrás» del móvil te lleva a la página anterior dentro de la app, y en la primera página te pregunta antes de cerrarla.','Nuevos datos de la guía de ayuda del Ejército de Tierra: plazo de 6 meses para ser socio voluntario del Patronato de Huérfanos y de 30 días para seguir en el ISFAS.','La Tarjeta de Farmacia Militar, el número de la Seguridad Social (2 meses antes) y la licencia de armas al pasar a RED, ahora en «Pregúntame».','SAPROMIL: puedes seguir inscrito hasta 2 años después de tu baja si estás en paro.','Enlaces a las calculadoras de pruebas físicas (TGCF, baremo y permanencia) en «Más apps para militares».','Nuevo botón «Compartir app» y enlaces a las otras apps para militares, al final de la pantalla de Inicio.','El contador de visitas e instalaciones se ve desde el principio, aunque todavía marque 0.','Al final de la página se ve ahora, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada.','Ahora se cuentan de forma anónima las visitas y cuántos dispositivos tienen la app instalada, sin datos personales.','La app abre mucho más rápido: el generador de PDF solo se carga cuando pulsas un botón de PDF. Los anexos y el esquema salen igual, también sin conexión.','La app carga un poco más ligera: la librería de fechas va dentro de la propia página, sin pedir un archivo aparte. Los plazos y fechas salen igual que siempre.']};
   var nl=document.getElementById('novlist');if(nl)nl.innerHTML=NOV.items.map(function(t){return '<li>'+t+'</li>'}).join('');
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
