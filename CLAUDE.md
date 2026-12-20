@@ -30,7 +30,7 @@ Script `/* glosario emergente */` al final de `index.html`: lee las siglas del g
 ## Datos en el JS de index.html
 - `CHK`: los 30 pasos (f = motivos a los que aplica). `PLAZOS`, `MUST`, `SC` (resúmenes de las tarjetas de Papeles/Siendo RED), `INTENTS` (situaciones de «Pregúntame»; la del familiar ingresado se quitó a petición del propietario: no volver a ponerla). Glosario en HTML (`.glos`).
 - Etiquetas de origen: Guía · Del plan, no de la guía · Documento aportado · Blog no oficial · Consulta (SEPE/SS/BOE) · Cálculo de la app · Guía de ayuda del ET 2026 (solo en «¿Quién me asesora?» y algunas respuestas).
-- Cifras de 2026 (IPREM 600, 75 % SMI 915,75, topes del paro, IMV 733,60, sueldo C2 749,58 en 2026 y 783,31 en 2027 (la calculadora elige por la fecha de fin, `SUELDOS_C2`), asignación RED 758,93 brutos/mes, dato del propietario dic. 2026): hay una tarea programada el 18/01/2027 para revisarlas.
+- Cifras de 2026 (IPREM 600, 75 % SMI 915,75, topes del paro, IMV 733,60, sueldo C2 749,58 en 2026 y 783,31 en 2027 (la calculadora elige por la fecha de fin, `SUELDOS_C2`), asignación RED 758,93 brutos/mes, dato del propietario dic. 2026): hay una tarea programada el 18/01/2027 para revisarlas. Desde el 1 de enero de un año posterior a `CIFRAS_ANIO` (script al final de `index.html`, v98), las tarjetas `#asignacion`, `#hacienda` y `#ay-*` con importes, y las respuestas de «Pregúntame» con importes, muestran solas el aviso «Cifras de 2026, pendientes de actualizar» (`.cifras-viejas`). Al actualizar las cifras, sube `CIFRAS_ANIO` y el aviso desaparece.
 
 ## Buzón «Pregúntanos»
 Formulario de Google común a las apps (cuenta de Gmail aparte del propietario). Envío por fetch no-cors a
