@@ -64,3 +64,12 @@ Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalac
 
 ## Guía de ayuda del ET 2026 (v75)
 Se añadieron datos de esa guía (Patronato 6 meses, ISFAS 30 días, TFM, número de la SS/TA1, armas, SAPROMIL 2 años) como notas `n` en los pasos, dos plazos con la etiqueta «Guía de ayuda del ET 2026» (`"ET"` en el 7.º campo de `PLAZOS`) y cuatro respuestas de `INTENTS`.
+
+## La ley, punto por punto (v101, 23/12/2026)
+- `leyes.json`: texto literal de 20 normas del BOE, copiado el 22/12/2026. Formato: `{id, g (grupo), t (título), s (de qué va), f (id del BOE), v (última actualización), todo (¿entera?), n (nota), a: [[ancla, título, html, capítulo]]}`.
+- `normas.js`: visor (`<dialog id="ajn">`). `data-ley="l8/a10"` abre ese artículo; `data-ley=""`, la lista. Sus clases `lart` y `lnor` no se pueden llamar `na` ni `no`: chocan con las de esta app.
+- Vista `#ley` (dentro de Ayuda): explicación punto por punto en `details.tsec` (#ley-compromiso, #ley-fin, #ley-alternativas, #ley-volver, #ley-baja, #ley-red, #ley-prima, #ley-paro, #ley-subsidio, #ley-isfas, #ley-empleo, #ley-impuestos, #ley-recursos).
+- En `INTENTS`, un enlace `["ley:l8/a10", "Leer el artículo"]` abre el texto. En `PLAZOS`, el 7.º campo `"BOE"` pone esa etiqueta.
+- Regla del propietario: no resumir quitando cosas; texto literal aparte y avisar de lo que no se incluya (tarjeta «Lo que no está aquí»). Si el BOE cambia una norma, actualizar `leyes.json` y la explicación.
+- Quitado: «hay que presentar cada año la declaración del IRPF» para cobrar el subsidio (obligación suprimida por el Real Decreto-ley 3/2026).
+- En la prueba de enlaces internos, no contar los `href="#"` con `data-ley`.
